@@ -1,0 +1,24 @@
+# サクッとドリル（sakudori）
+
+広報・総務・人事向け資格の試験対策アプリ集（略称：サクドリ）。非公式の学習サイトです。
+
+- 公開先: https://ukaru.upapp.jp （GitHub Pages）
+- ホスティング: GitHub Pages。`main` への push で `.github/workflows/pages.yml` が `site/` を公開する
+- 将来 S3 + CloudFront へ移す場合も、`site/` の中身をそのまま配信すればよい
+
+## 構成
+
+```
+site/
+  index.html          試験カタログ（トップ）。試験は JS の exams 配列に1件足すだけで増やせる
+  pr-planner/         PRプランナー資格認定検定試験（1次）対策アプリ
+  CNAME               独自ドメイン
+CLAUDE.md             開発ルール（問題作成の型・著作権・表示ルール）
+```
+
+## ローカル確認
+
+```sh
+python3 -m http.server -d site 8000
+# http://localhost:8000/
+```

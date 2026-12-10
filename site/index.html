@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サクッとドリル｜広報・総務の資格をサクッと対策</title>
+<meta name="description" content="広報・総務・人事向け資格の試験対策アプリ集。試験日程・受験料などの基本情報と、無料の対策アプリをまとめています。">
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-soft: #2c3d63;
+    --shu: #e8554d;
+    --kinari: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #1b2a4a;
+    --muted: #5b6478;
+    --line: #dcd8cc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--kinari);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+
+  header {
+    background: var(--navy);
+    color: var(--kinari);
+    padding: 28px 20px 24px;
+    border-bottom: 4px solid var(--shu);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .site-name {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
+  .site-name .dot { color: var(--shu); }
+  .sub-copy { margin: 4px 0 0; font-size: .95rem; opacity: .85; }
+
+  main { padding: 24px 16px 40px; }
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 14px;
+    padding-left: 10px;
+    border-left: 4px solid var(--shu);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    header { padding: 36px 24px 30px; }
+    .site-name { font-size: 2rem; }
+    main { padding: 32px 24px 56px; }
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(27,42,74,.06);
+  }
+  .card h3 { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+  .org { margin: 2px 0 14px; font-size: .82rem; color: var(--muted); }
+
+  .facts { margin: 0 0 12px; font-size: .9rem; }
+  .facts > div {
+    display: grid;
+    grid-template-columns: 6.5em 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px dashed var(--line);
+  }
+  .facts dt { font-weight: 700; color: var(--navy-soft); }
+  .facts dd { margin: 0; }
+  .next { color: var(--shu); font-weight: 700; }
+
+  .checked { margin: 0 0 16px; font-size: .78rem; color: var(--muted); }
+
+  .actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+  @media (min-width: 420px) { .actions { flex-direction: row; } }
+  .btn {
+    flex: 1;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .95rem;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 2px solid var(--navy);
+  }
+  .btn-primary { background: var(--shu); border-color: var(--shu); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-ghost { background: transparent; color: var(--navy); }
+  .btn-ghost:hover { background: var(--navy); color: var(--kinari); }
+
+  .card.soon {
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    background: transparent;
+    border: 2px dashed var(--line);
+    box-shadow: none;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: .05em;
+  }
+
+  footer {
+    background: var(--navy);
+    color: var(--kinari);
+    font-size: .8rem;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  footer p { margin: 2px 0; opacity: .9; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 class="site-name">サクッとドリル<span class="dot">.</span></h1>
+    <p class="sub-copy">広報・総務の資格をサクッと対策</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h2 class="section-title">試験カタログ</h2>
+    <div class="grid" id="exam-list"></div>
+  </div>
+</main>
+
+<footer>
+  <p>本サイトは各試験の実施団体とは無関係の非公式学習サイトです。</p>
+  <p>試験情報は各カードの確認日時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+</footer>
+
+<script>
+/*
+ * 試験データ。試験を増やすときはこの配列に1件追加するだけでよい。
+ * status: "open"（公開中） / "soon"（準備中。label だけ表示）
+ * 日程・受験料等は必ず公式サイトで確認し、checkedAt に確認日を入れる。確認できない項目は載せない（空文字なら行ごと非表示）。
+ */
+const exams = [
+  {
+    status: "open",
+    name: "PRプランナー資格認定検定試験（1次）",
+    org: "公益社団法人 日本パブリックリレーションズ協会",
+    nextExam: "第41回 2027年2月6日（土）〜21日（日）",
+    application: "2026年12月1日開始",
+    format: "CBT択一式",
+    questions: "50問",
+    duration: "80分",
+    passLine: "正答率70%以上",
+    fee: "一般11,000円（学生割引あり）",
+    checkedAt: "2026年12月10日",
+    appUrl: "pr-planner/",
+    officialUrl: "https://pr-shikaku.prsj.or.jp/"
+  },
+  {
+    status: "soon",
+    label: "第2弾 準備中"
+  }
+];
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function factRow(label, value, cls) {
+  if (!value) return "";
+  return `<div><dt>${label}</dt><dd${cls ? ` class="${cls}"` : ""}>${escapeHtml(value)}</dd></div>`;
+}
+
+function renderCard(e) {
+  if (e.status === "soon") {
+    return `<article class="card soon">${escapeHtml(e.label || "準備中")}</article>`;
+  }
+  const spec = [e.format, e.questions, e.duration].filter(Boolean).join("／");
+  return `
+  <article class="card">
+    <h3>${escapeHtml(e.name)}</h3>
+    <p class="org">${escapeHtml(e.org)}</p>
+    <dl class="facts">
+      ${factRow("次回試験", e.nextExam, "next")}
+      ${factRow("申込期間", e.application)}
+      ${factRow("方式・問題", spec)}
+      ${factRow("合格基準", e.passLine)}
+      ${factRow("受験料", e.fee)}
+    </dl>
+    ${e.checkedAt ? `<p class="checked">※ 情報確認日：${escapeHtml(e.checkedAt)}時点</p>` : ""}
+    <div class="actions">
+      ${e.appUrl ? `<a class="btn btn-primary" href="${escapeHtml(e.appUrl)}">対策アプリで学ぶ</a>` : ""}
+      ${e.officialUrl ? `<a class="btn btn-ghost" href="${escapeHtml(e.officialUrl)}" target="_blank" rel="noopener noreferrer">公式サイト</a>` : ""}
+    </div>
+  </article>`;
+}
+
+document.getElementById("exam-list").innerHTML = exams.map(renderCard).join("");
+</script>
+</body>
+</html>
