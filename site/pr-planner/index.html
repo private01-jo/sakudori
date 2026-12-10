@@ -86,6 +86,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .hide{display:none}
 .linkrow{margin-top:8px;font-size:12.5px}
 .linkrow a{color:var(--navy2);font-weight:600}
+.official-links{list-style:none;line-height:2}
+.official-links li::before{content:"→ ";color:var(--accent);font-weight:700}
 .site-foot{display:block;margin-top:28px;font-size:11px;color:var(--sub);text-align:center}
 </style>
 </head>
@@ -278,15 +280,14 @@ function home(){
       <tr><td>受験資格</td><td>制限なし</td></tr>
       <tr><td>主催</td><td>公益社団法人 日本パブリックリレーションズ協会</td></tr>
     </table>
-    <div class="linkrow" style="line-height:2">本物の過去出題にあたる公式参考問題（無料）：<br>
-<a href="https://pr-shikaku.prsj.or.jp/reference/sample_1st_exam" target="_blank" rel="noopener">1次試験</a>　｜　
-<a href="https://pr-shikaku.prsj.or.jp/reference/sample_2nd_exam_a" target="_blank" rel="noopener">2次 科目A</a>　
-<a href="https://pr-shikaku.prsj.or.jp/reference/sample_2nd_exam_b" target="_blank" rel="noopener">科目B</a>　
-<a href="https://pr-shikaku.prsj.or.jp/reference/sample_2nd_exam_c" target="_blank" rel="noopener">科目C</a>　
-<a href="https://pr-shikaku.prsj.or.jp/reference/sample_2nd_exam_d" target="_blank" rel="noopener">科目D</a>　｜　
-<a href="https://pr-shikaku.prsj.or.jp/reference/sample_3rd_exam" target="_blank" rel="noopener">3次試験</a><br>
-過去の出題は公式の参考問題集（書籍）に収録されています：<a href="https://pr-shikaku.prsj.or.jp/reference/book" target="_blank" rel="noopener">公式「広報・PR資格試験 参考問題集」2026年度版（同友館・1,870円）</a></div>
-    <div class="note">本アプリの問題は、協会公表の試験項目（14分野）に沿ったオリジナル問題112問（基礎70問＋細部知識を問う応用42問）です。設問形式と選択肢の作りは公式参考問題の傾向（「最も不適切」を選ぶ形式が約6割、正しい記述の一部だけを変えた紛らわしい誤答）に合わせて調整しています。実際の過去問題は著作権の関係で収録できないため、上のリンクから公式参考問題と公式問題集で必ず本物を確認してください。</div>
+    <div class="note">サクッとドリルの問題は、公式の試験項目に沿って作ったオリジナルです。本番の問題の空気は、公式の教材がいちばん正確に伝えてくれます。受験を決めたら、仕上げは公式テキストと参考問題集でどうぞ。</div>
+    <ul class="linkrow official-links">
+      <!-- TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示 -->
+      <li><a href="https://www.amazon.co.jp/s?k=広報・PR概説" target="_blank" rel="noopener">公式テキスト『広報・PR概説』をAmazonで見る</a></li>
+      <!-- TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示 -->
+      <li><a href="https://www.amazon.co.jp/s?k=広報・PR資格試験+参考問題集" target="_blank" rel="noopener">公式『広報・PR資格試験 参考問題集』をAmazonで見る</a></li>
+      <li><a href="https://pr-shikaku.prsj.or.jp/reference/sample_1st_exam" target="_blank" rel="noopener">無料で読める公式の参考問題</a></li>
+    </ul>
   </div>`;
   $('hdr-badge').textContent='第41回対応';
   window.scrollTo(0,0);
