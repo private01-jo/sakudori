@@ -87,6 +87,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .linkrow{margin-top:8px;font-size:12.5px}
 .linkrow a{color:var(--navy2);font-weight:600}
 .official-links{list-style:none;line-height:2}
+.resume-btn{border:2px solid var(--ok)}
+.resume-discard{background:none;border:none;font-family:inherit;font-size:11.5px;color:var(--sub);text-decoration:underline;cursor:pointer;justify-self:end;margin-top:-4px;padding:2px 4px}
 .official-links li::before{content:"→ ";color:var(--accent);font-weight:700}
 .site-foot{display:block;margin-top:28px;font-size:11px;color:var(--sub);text-align:center}
 </style>
@@ -229,12 +231,77 @@ function saveStats(s){try{localStorage.setItem(LS_KEY,JSON.stringify(s))}catch(e
 let stats=loadStats(); // {qIndex:{r:正解数,w:誤答数,lw:直近誤答}}
 let S=null; // session
 
+/* ---------- 中断・再開 ---------- */
+/* 出題中のセッションを保存し、ホームの「続きから再開」で中断した問題から再開する。
+   模擬試験のタイマーは中断中は止まる（経過秒数を保存して再開時に引き継ぐ）。 */
+const RESUME_KEY='prdojo_resume_v1';
+function resumePos(){return S.pos+(S.answered?1:0)}
+function saveResume(){
+  if(!S)return;
+  const pos=resumePos();
+  if(pos>=S.list.length&&S.mode!=='mock'){clearResume();return}
+  const d={v:1,n:QS.length,mode:S.mode,label:S.label||'',list:S.list,pos:Math.min(pos,S.list.length-1),right:S.right||0,savedAt:Date.now()};
+  if(S.mode==='mock'){d.ans=S.ans;d.limit=S.limit;d.elapsed=Math.floor((Date.now()-S.start)/1000)}
+  try{localStorage.setItem(RESUME_KEY,JSON.stringify(d))}catch(e){}
+}
+function clearResume(){try{localStorage.removeItem(RESUME_KEY)}catch(e){}}
+function loadResume(){
+  try{
+    const d=JSON.parse(localStorage.getItem(RESUME_KEY));
+    const n=QS.length;
+    const okList=d&&Array.isArray(d.list)&&d.list.length>0&&d.list.every(i=>Number.isInteger(i)&&i>=0&&i<n);
+    if(!okList||d.v!==1||d.n!==n||!(d.pos>=0&&d.pos<d.list.length))return null;
+    if(d.mode==='mock'&&!(Array.isArray(d.ans)&&d.ans.length===d.list.length&&d.limit>0&&d.elapsed>=0))return null;
+    if(d.mode!=='mock'&&d.mode!=='practice')return null;
+    return d;
+  }catch(e){return null}
+}
+function resumeSession(){
+  const d=loadResume();
+  if(!d){clearResume();home();return}
+  S={mode:d.mode,label:d.label,list:d.list,pos:d.pos,right:d.right||0,answered:false};
+  if(d.mode==='mock'){
+    S.ans=d.ans;S.limit=d.limit;S.start=Date.now()-d.elapsed*1000;
+    S.timerId=setInterval(tick,1000);
+  }
+  render();
+}
+function discardResume(){
+  if(!confirm('中断中の学習データを削除しますか？'))return;
+  clearResume();home();
+}
+/* 新しく始めるときに中断データがあれば確認する */
+function okToStartNew(){
+  if(!loadResume())return true;
+  if(!confirm('中断中の学習があります。新しく始めると、続きから再開できなくなります。よろしいですか？'))return false;
+  clearResume();return true;
+}
+function resumeCard(){
+  const d=loadResume();
+  if(!d)return '';
+  let desc;
+  if(d.mode==='mock'){
+    const rem=Math.max(0,d.limit-d.elapsed),done=d.ans.filter(a=>a!==null).length;
+    desc=`模擬試験　${d.pos+1}/${d.list.length}問目から（解答済み${done}問・残り${Math.floor(rem/60)}分${String(rem%60).padStart(2,'0')}秒）`;
+  }else{
+    desc=`${d.label}　${d.pos+1}/${d.list.length}問目から（正解${d.right}問）`;
+  }
+  return `
+    <button class="mode-btn resume-btn" onclick="resumeSession()">
+      <div class="mode-ic" style="background:var(--ok)">&#9654;</div>
+      <div><b>続きから再開</b><small>${desc}</small></div>
+    </button>
+    <button class="resume-discard" onclick="discardResume()">中断データを削除</button>`;
+}
+window.addEventListener('pagehide',saveResume);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveResume()});
+
 const $=id=>document.getElementById(id);
 const app=$('app');
 
 /* ---------- ホーム ---------- */
 function home(){
-  if(S&&S.timerId)clearInterval(S.timerId);
+  if(S){saveResume();if(S.timerId)clearInterval(S.timerId)}
   S=null;
   let answered=0,right=0,weak=0;
   QS.forEach((q,i)=>{const st=stats[i];if(st){const n=(st.r||0)+(st.w||0);if(n>0){answered++;right+=(st.r||0)>0&&!st.lw?1:0}if(st.lw)weak++}});
@@ -253,6 +320,7 @@ function home(){
     <div class="stat"><b>${weak}</b><small>要復習</small></div>
   </div>
   <div class="modes">
+    ${resumeCard()}
     <button class="mode-btn" onclick="startMock()">
       <div class="mode-ic" style="background:var(--accent)">&#9201;</div>
       <div><b>模擬試験（本番形式）</b><small>50問・80分タイマー・合格ライン70%で判定</small></div>
@@ -296,19 +364,25 @@ function home(){
 /* ---------- セッション開始 ---------- */
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function startMock(){
+  if(!okToStartNew())return;
   const idx=shuffle(QS.map((_,i)=>i)).slice(0,50);
   S={mode:'mock',list:idx,pos:0,ans:new Array(idx.length).fill(null),start:Date.now(),limit:80*60,timerId:null};
   S.timerId=setInterval(tick,1000);
   render();
 }
-function startAll(){S={mode:'practice',label:'全問ランダム',list:shuffle(QS.map((_,i)=>i)),pos:0,right:0};render()}
+function startAll(){
+  if(!okToStartNew())return;
+  S={mode:'practice',label:'全問ランダム',list:shuffle(QS.map((_,i)=>i)),pos:0,right:0};render();
+}
 function startChapter(c){
+  if(!okToStartNew())return;
   const idx=QS.map((q,i)=>q.c===c?i:-1).filter(i=>i>=0);
   S={mode:'practice',label:'第'+c+'章',list:idx,pos:0,right:0};render();
 }
 function startWeak(){
   const idx=QS.map((q,i)=>stats[i]&&stats[i].lw?i:-1).filter(i=>i>=0);
   if(!idx.length)return;
+  if(!okToStartNew())return;
   S={mode:'practice',label:'弱点復習',list:shuffle(idx),pos:0,right:0};render();
 }
 
@@ -318,6 +392,7 @@ function tick(){
   const el=$('tm');if(!el)return;
   const rem=S.limit-Math.floor((Date.now()-S.start)/1000);
   if(rem<=0){clearInterval(S.timerId);finishMock();return}
+  if(rem%5===0)saveResume();
   const m=Math.floor(rem/60),s=rem%60;
   el.textContent=m+':'+String(s).padStart(2,'0');
   el.classList.toggle('warn',rem<600);
@@ -328,6 +403,8 @@ function render(){
   const qi=S.list[S.pos],q=QS[qi];
   const mock=S.mode==='mock';
   const picked=mock?S.ans[S.pos]:null;
+  S.answered=false;
+  saveResume();
   app.innerHTML=`
   <div class="topbar">
     <span>${mock?'模擬試験':S.label}　${S.pos+1} / ${S.list.length}問</span>
@@ -344,6 +421,7 @@ function render(){
     <div class="actions" id="acts">
       ${mock?`
         <button class="btn ghost" onclick="nav(-1)" ${S.pos===0?'disabled':''}>前へ</button>
+        <button class="btn ghost" onclick="home()">中断</button>
         ${S.pos===S.list.length-1
           ?'<button class="btn accent" onclick="confirmFinish()">採点する</button>'
           :'<button class="btn primary" onclick="nav(1)">次へ</button>'}
@@ -357,6 +435,7 @@ function pick(i){
   const qi=S.list[S.pos],q=QS[qi];
   if(S.mode==='mock'){
     S.ans[S.pos]=i;
+    saveResume();
     document.querySelectorAll('#opts .opt').forEach((b,bi)=>b.classList.toggle('sel',bi===i));
     if(S.pos<S.list.length-1)setTimeout(()=>nav(1),250);
     return;
@@ -367,6 +446,7 @@ function pick(i){
   const st=stats[qi]||{r:0,w:0,lw:false};
   if(ok){st.r++;st.lw=false}else{st.w++;st.lw=true}
   stats[qi]=st;saveStats(stats);
+  S.answered=true;saveResume(); /* 解答済みの問題は再開時に次の問題から */
   document.querySelectorAll('#opts .opt').forEach((b,bi)=>{
     b.disabled=true;
     if(bi===q.a)b.classList.add('correct');
@@ -389,6 +469,7 @@ function confirmFinish(){
 
 /* ---------- 結果 ---------- */
 function practiceDone(){
+  clearResume();
   const n=S.list.length,r=S.right,p=Math.round(r/n*100);
   app.innerHTML=`
   <div class="card">
@@ -403,6 +484,7 @@ function practiceDone(){
 }
 function finishMock(){
   if(S.timerId)clearInterval(S.timerId);
+  clearResume();
   const used=Math.min(S.limit,Math.floor((Date.now()-S.start)/1000));
   let right=0;const wrongs=[];const byCh={};
   S.list.forEach((qi,pos)=>{
