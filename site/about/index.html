@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運営者情報｜サクッとドリル</title>
+<meta name="description" content="サクッとドリルの運営者情報とお問い合わせ先です。">
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-soft: #2c3d63;
+    --shu: #e8554d;
+    --kinari: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #1b2a4a;
+    --muted: #5b6478;
+    --line: #dcd8cc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--kinari);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--navy-soft); }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header {
+    background: var(--navy);
+    color: var(--kinari);
+    padding: 20px 20px 18px;
+    border-bottom: 4px solid var(--shu);
+  }
+  .site-name { font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--kinari); text-decoration: none; }
+  .site-name .dot { color: var(--shu); }
+  main { padding: 24px 16px 40px; }
+  h1 {
+    font-size: 1.3rem;
+    margin: 0 0 16px;
+    padding-left: 10px;
+    border-left: 4px solid var(--shu);
+    line-height: 1.5;
+  }
+  .doc {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 18px 8px;
+    font-size: .95rem;
+  }
+  .doc h2 { font-size: 1.05rem; margin: 0 0 6px; color: var(--navy); }
+  .doc h2::before { content: "■ "; color: var(--shu); font-size: .8em; }
+  .doc section { margin-bottom: 22px; }
+  .doc p, .doc ul { margin: 0 0 10px; }
+  .doc ul { padding-left: 1.3em; }
+  .info { width: 100%; border-collapse: collapse; }
+  .info th, .info td { text-align: left; vertical-align: top; padding: 10px 4px; border-bottom: 1px dashed var(--line); }
+  .info th { width: 7.5em; color: var(--navy-soft); white-space: nowrap; }
+  .info tr:last-child th, .info tr:last-child td { border-bottom: none; }
+  @media (min-width: 760px) {
+    header { padding: 24px 24px 20px; }
+    main { padding: 36px 24px 56px; }
+    .doc { padding: 30px 32px 14px; font-size: 1rem; }
+  }
+  footer {
+    background: var(--navy);
+    color: var(--kinari);
+    font-size: .8rem;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  footer p { margin: 2px 0; opacity: .9; }
+  .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="site-name" href="../">サクッとドリル<span class="dot">.</span></a></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>運営者情報</h1>
+    <div class="doc">
+      <section>
+        <table class="info">
+          <tr><th>サイト名</th><td>サクッとドリル</td></tr>
+          <tr><th>URL</th><td>https://ukaru.upapp.jp/</td></tr>
+          <tr><th>運営者</th><td>サクッとドリル運営（個人運営）</td></tr>
+          <tr><th>お問い合わせ</th><td>
+            <!-- TODO: 公開用メールアドレスを決めて差し替え -->
+            <span class="mail">［お問い合わせ用メールアドレス］</span>
+          </td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>サイトの目的</h2>
+        <p>サクッとドリルは、広報・総務・人事の仕事に役立つ資格の試験対策を、無料の学習アプリで手軽に進められるようにするためのサイトです。スキマ時間に少しずつ練習できることを大切にしています。</p>
+      </section>
+
+      <section>
+        <h2>掲載内容について</h2>
+        <p>本サイトは各試験の実施団体とは無関係の非公式学習サイトです。アプリの問題は公式の試験項目に沿って作ったオリジナルで、過去問題や公式テキストの転載はしていません。</p>
+        <p>試験の日程・受験料などの情報は、掲載時点で公式サイトを確認したものです。変更されることがあるため、受験の際は必ず各試験の公式サイトで最新情報をご確認ください。</p>
+      </section>
+
+      <section>
+        <h2>関連ページ</h2>
+        <p><a href="../privacy/">プライバシーポリシー</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>本サイトは各試験の実施団体とは無関係の非公式学習サイトです。</p>
+  <nav class="foot-nav" aria-label="サイト情報">
+    <a href="../">トップ</a><a href="./">運営者情報</a><a href="../privacy/">プライバシーポリシー</a>
+  </nav>
+</footer>
+</body>
+</html>

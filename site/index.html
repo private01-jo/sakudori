@@ -128,6 +128,8 @@
     text-align: center;
   }
   footer p { margin: 2px 0; opacity: .9; }
+  .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
   .intro { margin-top: 40px; }
   .intro-body {
     background: var(--paper);
@@ -237,6 +239,9 @@
 <footer>
   <p>本サイトは各試験の実施団体とは無関係の非公式学習サイトです。</p>
   <p>試験情報は各カードの確認日時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+  <nav class="foot-nav" aria-label="サイト情報">
+    <a href="./">トップ</a><a href="about/">運営者情報</a><a href="privacy/">プライバシーポリシー</a>
+  </nav>
 </footer>
 
 <script>
