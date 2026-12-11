@@ -97,6 +97,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .lastmod{font-size:11px;color:var(--sub);margin-top:10px}
 .book{border-top:1px solid var(--line);padding:12px 0}
 .book:first-of-type{border-top:none;padding-top:4px}
+.book-target{display:inline-block;font-size:10.5px;font-weight:700;line-height:1.4;padding:1px 8px;border-radius:999px;margin-bottom:4px;background:#e8edf5;color:var(--navy)}
+.book-target.new{background:#fde9e7;color:#b8322b}
 .book-t{font-weight:800;color:var(--navy);font-size:14px}
 .book-p{font-size:11px;color:var(--sub);margin-top:1px}
 .book p{font-size:13px;line-height:1.75;margin:6px 0}
@@ -133,6 +135,7 @@ function popularBooksCard(){
   if(!list.length&&!notes.length)return '';
   const items=list.map(b=>`
       <div class="book">
+        ${b.target?`<span class="book-target${/新試験/.test(b.target)?' new':''}">${escB(b.target)}</span>`:''}
         <div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div>
         <div class="book-p">${escB(b.publisher)}</div>
         <p>${escB(b.blurb)}</p>
