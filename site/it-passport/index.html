@@ -113,6 +113,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .book-p{font-size:11px;color:var(--sub);margin-top:1px}
 .book p{font-size:13px;line-height:1.75;margin:6px 0}
 .book a{font-size:12.5px;color:var(--navy2);font-weight:600}
+.report{display:block;margin-top:8px;text-align:right;font-size:11px;color:var(--sub);text-decoration:underline}
 </style>
 <!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ITパスポート過去問アプリ（無料・292問・解説つき）｜サクッとドリル", "url": "https://ukaru.upapp.jp/it-passport/", "dateModified": "2026-12-11", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
 </head>
@@ -131,6 +132,16 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 
 <script>
 'use strict';
+const APP_NAME='ITパスポート過去問';
+/* ---------- 問題の報告（mailto） ---------- */
+const REPORT_TO='sakudori.contact@gmail.com';
+function reportLink(q){
+  const plain=String(q.q).replace(/<rt>.*?<\/rt>/g,'').replace(/<[^>]*>/g,'').replace(/\{\{(TBL|PRE)\}\}/g,'').replace(/\s+/g,' ').trim();
+  const head=[...plain].slice(0,30).join('')+([...plain].length>30?'…':'');
+  const subject=`【サクッとドリル】問題の報告：${APP_NAME} ${q.id}`;
+  const body=`問題ID：${q.id}\r\n問題文：${head}\r\n\r\nどこが違うと感じましたか？\r\n`;
+  return `<a class="report" href="mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">この問題を報告</a>`;
+}
 /* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
 /*__BOOKS__*/const BOOKS=[{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"ITパスポート試験には、IPAが指定する公式テキストはありません。市販の参考書のなかから、よく選ばれているものを紹介します。"},{"kind":"popular","title":"いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集","edition":"令和8年度","publisher":"SBクリエイティブ","isbn13":"9784815638207","isbn10":"4815638209","url":"https://www.amazon.co.jp/dp/4815638209","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る","blurb":"ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"キタミ式イラストIT塾 ITパスポート","edition":"令和08年","publisher":"技術評論社","isbn13":"9784297152994","isbn10":"4297152991","url":"https://www.amazon.co.jp/dp/4297152991","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る","blurb":"ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室","edition":"令和09年","publisher":"技術評論社","isbn13":"9784297160876","isbn10":"4297160870","url":"https://www.amazon.co.jp/dp/4297160870","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る","blurb":"2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。","target":"新試験（2027年度〜）向け"}];/*__/BOOKS__*/
 /* TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示（bookUrl で url に tag を付ける） */
@@ -444,7 +455,7 @@ function pick(i){
   });
   const exp=$('exp');
   exp.className='exp show '+(ok?'good':'bad');
-  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+KANA[q.a]}</span>${rich(q.e)}`;
+  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+KANA[q.a]}</span>${rich(q.e)}${reportLink(q)}`;
   $('acts').innerHTML=S.pos===S.list.length-1
     ?'<button class="btn ghost" onclick="home()">ホームへ</button><button class="btn primary" onclick="practiceDone()">結果を見る</button>'
     :'<button class="btn ghost" onclick="home()">中断</button><button class="btn primary" onclick="nav(1)">次の問題</button>';
@@ -496,7 +507,7 @@ function finishMock(){
   const pass=p>=60&&fieldsOk;
   const fieldRows=['S','M','T'].map(f=>bar(FIELDS[f],byF[f].r,byF[f].n,30)).join('');
   const brk=Object.keys(byCh).map(Number).sort((a,b)=>a-b).map(m=>bar(chName(m),byCh[m].r,byCh[m].n,60)).join('');
-  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${chName(w.q.m)}】${rich(w.q.q.replace(/\{\{(TBL|PRE)\}\}/g,'（表・図は出題画面を参照）'))}</div><div class="ra">正解：${KANA[w.q.a]}. ${rich(optText(w.q,w.q.a))}${w.a===null?'（未解答）':''}</div><div class="re">${rich(w.q.e)}</div><div class="re">${srcLine(w.q)}</div></div>`).join('');
+  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${chName(w.q.m)}】${rich(w.q.q.replace(/\{\{(TBL|PRE)\}\}/g,'（表・図は出題画面を参照）'))}</div><div class="ra">正解：${KANA[w.q.a]}. ${rich(optText(w.q,w.q.a))}${w.a===null?'（未解答）':''}</div><div class="re">${rich(w.q.e)}</div><div class="re">${srcLine(w.q)}</div>${reportLink(w.q)}</div>`).join('');
   const mm=Math.floor(used/60),ss=used%60;
   let msg;
   if(pass)msg='合格の目安をクリア！';
