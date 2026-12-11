@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRプランナー試験の無料対策アプリと試験情報｜サクッとドリル</title>
-<meta name="description" content="PRプランナー1次試験を無料で対策できるオリジナル問題112問のアプリと、日程・合格基準・独学のコツ。広報・総務の資格対策はサクッとドリル。">
+<title>サクッとドリル｜ITパスポート・PRプランナーの無料試験対策アプリ</title>
+<meta name="description" content="ITパスポートとPRプランナーの試験対策を無料で。IPA公開の過去問292問と、オリジナル問題112問を収録。試験日程や合格基準も最新の情報でまとめています。">
 <style>
   :root {
     --navy: #1b2a4a;
@@ -128,6 +128,17 @@
     text-align: center;
   }
   footer p { margin: 2px 0; opacity: .9; }
+  .updates { margin-top: 40px; }
+  .updated { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
+  .update-list {
+    list-style: none; margin: 0; padding: 14px 18px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    font-size: .92rem; line-height: 1.8;
+  }
+  .update-list li { display: grid; grid-template-columns: 1fr; gap: 0 16px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .update-list li:last-child { border-bottom: none; }
+  .update-list time { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+  @media (min-width: 760px) { .update-list li { grid-template-columns: 9em 1fr; } }
   .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
   .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
   .intro { margin-top: 40px; }
@@ -287,6 +298,14 @@
           </dl>
         </section>
       </div>
+    </section>
+
+    <section class="updates" id="updates">
+      <h2 class="section-title">更新情報</h2>
+      <p class="updated">最終更新日：<time datetime="2026-12-11">2026年12月11日</time></p>
+      <ul class="update-list">
+        <li><time datetime="2026-12-11">2026年12月11日</time>ITパスポート過去問アプリを公開（令和6〜8年度・292問）</li>
+      </ul>
     </section>
   </div>
 </main>

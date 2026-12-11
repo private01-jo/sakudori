@@ -27,6 +27,17 @@ python3 tools/build_it_passport.py   # データを検証して site/it-passport
 ```
 
 正解が IPA の解答例と一致しない、選択肢が4つでない、問番号の抜けや重複がある、などがあれば何も書き出さずに失敗します。
+title・description などの問題数と収録年度も、収録データから自動で埋めます。
+
+## 問題数の確認
+
+```sh
+python3 tools/check_counts.py   # 手書きの文言（トップ・pr-planner）の問題数・年度が実際の収録数と合っているか
+```
+
+## レビュー状況
+
+受験経験者レビュー未実施：PRプランナー、ITパスポート（詳細は CLAUDE.md）
 
 ## ローカル確認
 

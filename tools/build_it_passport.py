@@ -93,8 +93,13 @@ def main():
     payload = json.dumps(qs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     tpl = open(TEMPLATE, encoding="utf-8").read()
     assert tpl.count("/*__QS__*/[]") == 1
+    # title・description・バッジの問題数と収録年度は、収録データから埋める（手で数字を書かない）
+    nums = sorted(int(y[1:]) for y in YEARS if any(q["y"] == y for q in qs))
+    years = f"令和{nums[0]}〜{nums[-1]}年度" if len(nums) > 1 else f"令和{nums[0]}年度"
+    html = tpl.replace("/*__QS__*/[]", payload).replace("{{IP_COUNT}}", str(len(qs))).replace("{{IP_YEARS}}", years)
+    assert "{{IP_" not in html
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, "w", encoding="utf-8").write(tpl.replace("/*__QS__*/[]", payload))
+    open(OUT, "w", encoding="utf-8").write(html)
 
     names = ["企業活動", "法務", "経営戦略マネジメント", "技術戦略マネジメント", "ビジネスインダストリ", "システム戦略",
              "システム企画", "システム開発技術", "ソフトウェア開発管理技術", "プロジェクトマネジメント", "サービスマネジメント",

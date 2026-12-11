@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>ITパスポート 過去問道場｜サクッとドリル</title>
-<meta name="description" content="ITパスポート試験の公開過去問題（令和6〜8年度）を分野別・中分類別に練習できる無料アプリ。本番形式の模擬試験、弱点復習、続きから再開に対応。">
-<!-- このファイルは tools/build_it_passport.py が生成する。直接編集せず、テンプレート（tools/it-passport.template.html）と data/it-passport/*.json を編集してビルドすること -->
+<title>ITパスポート過去問アプリ（無料・{{IP_COUNT}}問・解説つき）｜サクッとドリル</title>
+<meta name="description" content="IPA公開のITパスポート試験の過去問（{{IP_YEARS}}）{{IP_COUNT}}問を解説つきで練習でき、本番と同じ100問・120分の模擬試験や、中断した問題から再開できる機能もある無料アプリです。">
+<!-- このファイルは tools/build_it_passport.py が生成する（{{IP_COUNT}} {{IP_YEARS}} は収録データから自動で埋める）。直接編集せず、テンプレート（tools/it-passport.template.html）と data/it-passport/*.json を編集してビルドすること -->
 <style>
 :root{
   --navy:#1b2a4a; --navy2:#24365e; --accent:#e8554d; --gold:#d9a53c;
@@ -109,7 +109,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <body>
 <header><div class="wrap">
   <div class="logo">ITパスポート 過去問道場<span>IT PASSPORT EXAM TRAINER</span></div>
-  <div class="badge">令和6〜8年度</div>
+  <div class="badge">{{IP_YEARS}}</div>
 </div></header>
 
 <div class="wrap" id="app"></div>
@@ -308,7 +308,7 @@ function home(){
       <tr><td>お知らせ</td><td>システム更新のため2026年12月28日から一時休止し、2027年1月下旬に再開予定（IPA発表）。2027年度からは新しい試験制度に変わる予定です。</td></tr>
     </table>
     <div class="note">2026年12月11日にIPAの公式サイトで確認した情報です。最新の情報は必ず公式サイトでご確認ください。</div>
-    <div class="note">サクッとドリルの問題は、IPAが公開している令和6〜8年度のITパスポート試験の過去問題です。図がないと解けない問題は収録していません。解説はすべてサクッとドリルのオリジナルです。出題範囲の全体像は、公式のシラバスで確かめるのがいちばん確実です。受験を決めたら、ここに載せていない図の問題も含めて、公式の過去問題で仕上げをどうぞ。</div>
+    <div class="note">サクッとドリルの問題は、IPAが公開している{{IP_YEARS}}のITパスポート試験の過去問題です。図がないと解けない問題は収録していません。解説はすべてサクッとドリルのオリジナルです。出題範囲の全体像は、公式のシラバスで確かめるのがいちばん確実です。受験を決めたら、ここに載せていない図の問題も含めて、公式の過去問題で仕上げをどうぞ。</div>
     <ul class="linkrow official-links">
       <li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/questions.html" target="_blank" rel="noopener">IPA公式の過去問題（公開問題）</a></li>
       <li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/about/range.html" target="_blank" rel="noopener">IPA公式の試験内容・出題範囲とシラバス</a></li>
