@@ -68,6 +68,8 @@ def main():
     if updates and updates[0]["date"] != last:
         sys.exit(f"lastModified {last} が更新履歴の最新日 {updates[0]['date']} と合わない")
     for b in books:
+        if b["kind"] == "note":
+            continue
         if not re.fullmatch(r"https://www\.amazon\.co\.jp/dp/[0-9X]{10}", b["url"]) or not b["url"].endswith(b["isbn10"]):
             sys.exit(f"Amazonリンクが /dp/ISBN-10 になっていない: {b['title']}")
 
