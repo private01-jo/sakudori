@@ -114,6 +114,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .book p{font-size:13px;line-height:1.75;margin:6px 0}
 .book a{font-size:12.5px;color:var(--navy2);font-weight:600}
 .report{display:block;margin-top:8px;text-align:right;font-size:11px;color:var(--sub);text-decoration:underline}
+.qtext .neg{color:var(--accent);font-weight:800}
+.neg-note{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
 </style>
 <!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ITパスポート過去問アプリ（無料・{{IP_COUNT}}問・解説つき）｜サクッとドリル", "url": "https://ukaru.upapp.jp/it-passport/", "dateModified": "2026-12-11", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
 </head>
@@ -133,6 +135,12 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <script>
 'use strict';
 const APP_NAME='ITパスポート過去問';
+/* ---------- 「不適切なもの」を選ぶ問題（練習モードで強調・誤答時に注記） ---------- */
+const NEG_RE=/(不適切|誤っている|適切でない)(?=な?もの)/;
+function isNeg(q){return NEG_RE.test(String(q.q))}
+/* 練習モードだけ強調。模擬試験は本番に合わせて強調しない */
+function negMark(html,q){return isNeg(q)?html.replace(new RegExp(NEG_RE.source,'g'),'<strong class="neg">$1</strong>'):html}
+function negNote(q,picked){return isNeg(q)&&picked!==null&&picked!==undefined&&picked!==q.a?'<span class="neg-note">この問題は『不適切なもの』を選ぶ問題です。選んだ記述は正しい内容でした。</span>':''}
 /* ---------- 問題の報告（mailto） ---------- */
 const REPORT_TO='sakudori.contact@gmail.com';
 function reportLink(q){
@@ -191,9 +199,9 @@ function tblHtml(t){
 }
 function preHtml(p){return p?`<div class="qpre">${esc(p).replace(/&lt;(\/?)(sup|sub|u|ruby|rt)&gt;/g,'<$1$2>')}</div>`:''}
 /* 問題文中の {{TBL}} {{PRE}} の位置に表・整形ブロックを差し込む（なければ問題文の後ろ） */
-function qHtml(q){
+function qHtml(q,mark){
   const T=tblHtml(q.tbl),P=preHtml(q.pre);
-  let h='<div class="qtext">'+rich(q.q)+'</div>';
+  let h='<div class="qtext">'+(mark?negMark(rich(q.q),q):rich(q.q))+'</div>';
   h=h.replace('{{TBL}}','</div>'+T+'<div class="qtext">').replace('{{PRE}}','</div>'+P+'<div class="qtext">');
   if(!q.q.includes('{{TBL}}'))h+=T;
   if(!q.q.includes('{{PRE}}'))h+=P;
@@ -413,7 +421,7 @@ function render(){
   <div class="prog"><i style="width:${(S.pos)/S.list.length*100}%"></i></div>
   <div class="card">
     <div class="qmeta">${FIELDS[q.f]}　${chName(q.m)}</div>
-    ${qHtml(q)}
+    ${qHtml(q,S.mode!=='mock')}
     <div class="qsrc">${srcLine(q)}</div>
     <div class="opts" id="opts">
       ${q.o.map((_,i)=>`<button class="opt ${picked===i?'sel':''}" onclick="pick(${i})"><span class="num">${KANA[i]}</span>${optBody(q,i)}</button>`).join('')}
@@ -455,7 +463,7 @@ function pick(i){
   });
   const exp=$('exp');
   exp.className='exp show '+(ok?'good':'bad');
-  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+KANA[q.a]}</span>${rich(q.e)}${reportLink(q)}`;
+  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+KANA[q.a]}</span>${ok?'':negNote(q,i)}${rich(q.e)}${reportLink(q)}`;
   $('acts').innerHTML=S.pos===S.list.length-1
     ?'<button class="btn ghost" onclick="home()">ホームへ</button><button class="btn primary" onclick="practiceDone()">結果を見る</button>'
     :'<button class="btn ghost" onclick="home()">中断</button><button class="btn primary" onclick="nav(1)">次の問題</button>';
@@ -507,7 +515,7 @@ function finishMock(){
   const pass=p>=60&&fieldsOk;
   const fieldRows=['S','M','T'].map(f=>bar(FIELDS[f],byF[f].r,byF[f].n,30)).join('');
   const brk=Object.keys(byCh).map(Number).sort((a,b)=>a-b).map(m=>bar(chName(m),byCh[m].r,byCh[m].n,60)).join('');
-  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${chName(w.q.m)}】${rich(w.q.q.replace(/\{\{(TBL|PRE)\}\}/g,'（表・図は出題画面を参照）'))}</div><div class="ra">正解：${KANA[w.q.a]}. ${rich(optText(w.q,w.q.a))}${w.a===null?'（未解答）':''}</div><div class="re">${rich(w.q.e)}</div><div class="re">${srcLine(w.q)}</div>${reportLink(w.q)}</div>`).join('');
+  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${chName(w.q.m)}】${rich(w.q.q.replace(/\{\{(TBL|PRE)\}\}/g,'（表・図は出題画面を参照）'))}</div><div class="ra">正解：${KANA[w.q.a]}. ${rich(optText(w.q,w.q.a))}${w.a===null?'（未解答）':''}</div><div class="re">${negNote(w.q,w.a)}${rich(w.q.e)}</div><div class="re">${srcLine(w.q)}</div>${reportLink(w.q)}</div>`).join('');
   const mm=Math.floor(used/60),ss=used%60;
   let msg;
   if(pass)msg='合格の目安をクリア！';

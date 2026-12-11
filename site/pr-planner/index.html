@@ -104,6 +104,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .book p{font-size:13px;line-height:1.75;margin:6px 0}
 .book a{font-size:12.5px;color:var(--navy2);font-weight:600}
 .report{display:block;margin-top:8px;text-align:right;font-size:11px;color:var(--sub);text-decoration:underline}
+.qtext .neg{color:var(--accent);font-weight:800}
+.neg-note{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
 </style>
 <!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PRプランナー1次試験 対策アプリ（無料・112問）｜サクッとドリル", "url": "https://ukaru.upapp.jp/pr-planner/", "dateModified": "2026-12-11", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
 </head>
@@ -123,6 +125,12 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <script>
 'use strict';
 const APP_NAME='PRプランナー1次対策';
+/* ---------- 「不適切なもの」を選ぶ問題（練習モードで強調・誤答時に注記） ---------- */
+const NEG_RE=/(不適切|誤っている|適切でない)(?=な?もの)/;
+function isNeg(q){return NEG_RE.test(String(q.q))}
+/* 練習モードだけ強調。模擬試験は本番に合わせて強調しない */
+function negMark(html,q){return isNeg(q)?html.replace(new RegExp(NEG_RE.source,'g'),'<strong class="neg">$1</strong>'):html}
+function negNote(q,picked){return isNeg(q)&&picked!==null&&picked!==undefined&&picked!==q.a?'<span class="neg-note">この問題は『不適切なもの』を選ぶ問題です。選んだ記述は正しい内容でした。</span>':''}
 /* ---------- 問題の報告（mailto） ---------- */
 const REPORT_TO='sakudori.contact@gmail.com';
 function reportLink(q){
@@ -462,7 +470,7 @@ function render(){
   <div class="prog"><i style="width:${(S.pos)/S.list.length*100}%"></i></div>
   <div class="card">
     <div class="qmeta">第${q.c}章　${CHAPTERS[q.c-1]}${q.d===2?'　<span style="color:var(--accent)">応用</span>':''}</div>
-    <div class="qtext">${q.q}</div>
+    <div class="qtext">${mock?q.q:negMark(q.q,q)}</div>
     <div class="opts" id="opts">
       ${q.o.map((t,i)=>`<button class="opt ${picked===i?'sel':''}" onclick="pick(${i})"><span class="num">${i+1}</span><span>${t}</span></button>`).join('')}
     </div>
@@ -503,7 +511,7 @@ function pick(i){
   });
   const exp=$('exp');
   exp.className='exp show '+(ok?'good':'bad');
-  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+(q.a+1)+' 番'}</span>${q.e}${reportLink(q)}`;
+  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+(q.a+1)+' 番'}</span>${ok?'':negNote(q,i)}${q.e}${reportLink(q)}`;
   $('acts').innerHTML=S.pos===S.list.length-1
     ?'<button class="btn ghost" onclick="home()">ホームへ</button><button class="btn primary" onclick="practiceDone()">結果を見る</button>'
     :'<button class="btn ghost" onclick="home()">中断</button><button class="btn primary" onclick="nav(1)">次の問題</button>';
@@ -549,7 +557,7 @@ function finishMock(){
     const b=byCh[c],pct=Math.round(b.r/b.n*100);
     return `<div class="brk-row"><span class="bn">第${c}章 ${CHAPTERS[c-1]}</span><div class="brk-bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--accent)'}"></i></div><span style="width:52px;text-align:right">${b.r}/${b.n}問</span></div>`;
   }).join('');
-  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【第${w.q.c}章】${w.q.q}</div><div class="ra">正解：${w.q.a+1}. ${w.q.o[w.q.a]}${w.a===null?'（未解答）':''}</div><div class="re">${w.q.e}</div>${reportLink(w.q)}</div>`).join('');
+  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【第${w.q.c}章】${w.q.q}</div><div class="ra">正解：${w.q.a+1}. ${w.q.o[w.q.a]}${w.a===null?'（未解答）':''}</div><div class="re">${negNote(w.q,w.a)}${w.q.e}</div>${reportLink(w.q)}</div>`).join('');
   const mm=Math.floor(used/60),ss=used%60;
   app.innerHTML=`
   <div class="card">
