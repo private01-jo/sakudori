@@ -20,7 +20,7 @@ def read(rel):
 def main():
     pr_html = read("site/pr-planner/index.html")
     pr_qs = re.search(r"const QS=\[(.*?)\n\];", pr_html, re.S).group(1)
-    pr_count = len(re.findall(r"^\{c:\d+", pr_qs, re.M))
+    pr_count = len(re.findall(r"^\{(?:id:\"PR-\d+-\d+\",)?c:\d+", pr_qs, re.M))
 
     ip_html = read("site/it-passport/index.html")
     ip_qs = json.loads(re.search(r"const QS=(\[.*?\]);\n", ip_html, re.S).group(1))
