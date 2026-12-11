@@ -12,9 +12,21 @@
 site/
   index.html          試験カタログ（トップ）。試験は JS の exams 配列に1件足すだけで増やせる
   pr-planner/         PRプランナー資格認定検定試験（1次）対策アプリ
+  it-passport/        ITパスポート試験 過去問アプリ（ビルドで生成。直接編集しない）
+  about/ privacy/     運営者情報・プライバシーポリシー
   CNAME               独自ドメイン
+data/it-passport/     ITパスポートの問題データ（IPA公開問題の書き起こし＋オリジナル解説）と解答例
+tools/                it-passport のテンプレートとビルドスクリプト
 CLAUDE.md             開発ルール（問題作成の型・著作権・表示ルール）
 ```
+
+## ITパスポートのビルド
+
+```sh
+python3 tools/build_it_passport.py   # データを検証して site/it-passport/index.html を生成
+```
+
+正解が IPA の解答例と一致しない、選択肢が4つでない、問番号の抜けや重複がある、などがあれば何も書き出さずに失敗します。
 
 ## ローカル確認
 

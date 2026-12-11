@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ITパスポート 過去問道場｜サクッとドリル</title>
+<meta name="description" content="ITパスポート試験の公開過去問題（令和6〜8年度）を分野別・中分類別に練習できる無料アプリ。本番形式の模擬試験、弱点復習、続きから再開に対応。">
+<!-- このファイルは tools/build_it_passport.py が生成する。直接編集せず、テンプレート（tools/it-passport.template.html）と data/it-passport/*.json を編集してビルドすること -->
+<style>
+:root{
+  --navy:#1b2a4a; --navy2:#24365e; --accent:#e8554d; --gold:#d9a53c;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#22242a; --sub:#6b6f7a;
+  --ok:#2e8b57; --ng:#c0392b; --line:#e3ded2;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:40px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:18px 0 14px}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between}
+.logo{font-weight:800;font-size:18px;letter-spacing:.04em}
+.logo span{color:var(--gold);font-size:11px;font-weight:600;display:block;letter-spacing:.12em}
+.badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 1px 3px rgba(27,42,74,.06)}
+h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var(--accent);padding-left:8px}
+.stats{display:flex;gap:8px;margin-top:14px}
+.stat{flex:1;background:var(--navy);color:#fff;border-radius:12px;padding:12px 8px;text-align:center}
+.stat b{font-size:22px;display:block;line-height:1.2}
+.stat small{font-size:10px;opacity:.75}
+.modes{display:grid;gap:10px;margin-top:14px}
+.mode-btn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;font-family:inherit;width:100%;box-shadow:0 1px 3px rgba(27,42,74,.06)}
+.mode-btn:active{transform:scale(.985)}
+.mode-ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;color:#fff}
+.mode-btn b{font-size:15px;color:var(--navy);display:block}
+.mode-btn small{font-size:12px;color:var(--sub)}
+.resume-btn{border:2px solid var(--ok)}
+.resume-discard{background:none;border:none;font-family:inherit;font-size:11.5px;color:var(--sub);text-decoration:underline;cursor:pointer;justify-self:end;margin-top:-4px;padding:2px 4px}
+.field-h{font-size:13px;font-weight:800;color:var(--navy);margin:14px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.field-h:first-of-type{margin-top:4px}
+.field-h small{font-weight:600;color:var(--sub);font-size:11px}
+.ch-list{display:grid;gap:8px;margin-top:8px}
+.ch-btn{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;text-align:left;width:100%}
+.ch-btn .nm{font-weight:600;color:var(--ink)}
+.ch-btn .pg{font-size:11px;color:var(--sub);flex-shrink:0;margin-left:8px}
+.ch-btn .pg.done{color:var(--ok);font-weight:700}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--sub)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy);font-size:16px}
+.timer.warn{color:var(--accent)}
+.prog{height:6px;background:#e7e3d8;border-radius:99px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--accent));border-radius:99px;transition:width .3s}
+.qmeta{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:6px}
+.qtext{font-size:15px;font-weight:700;line-height:1.75}
+.qtext rt,.opt rt{font-size:.55em;font-weight:400}
+.qsrc{font-size:11px;color:var(--sub);margin-top:8px}
+.qtbl{border-collapse:collapse;margin:10px 0;font-size:13px;font-weight:400;width:auto;max-width:100%;display:block;overflow-x:auto}
+.qtbl th,.qtbl td{border:1px solid #c9c3b4;padding:5px 8px;text-align:left;vertical-align:top}
+.qtbl th{background:#f1eee6;font-weight:700}
+.qpre{background:#f7f5ef;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:12.5px;font-weight:400;line-height:1.6;overflow-x:auto;white-space:pre;font-family:"SFMono-Regular",Menlo,Consolas,"Hiragino Sans",monospace}
+.opts{display:grid;gap:9px;margin-top:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#fbfaf6;border:1.5px solid var(--line);border-radius:11px;padding:12px;font-family:inherit;font-size:14px;text-align:left;cursor:pointer;width:100%;line-height:1.6;color:var(--ink)}
+.opt .num{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.opt .cells{display:flex;flex-wrap:wrap;gap:4px 14px}
+.opt .cells b{color:var(--sub);font-weight:700;margin-right:4px}
+.opt.sel{border-color:var(--navy);background:#eef1f8}
+.opt.correct{border-color:var(--ok);background:#ecf7f0}
+.opt.correct .num{background:var(--ok)}
+.opt.wrong{border-color:var(--ng);background:#fdeeec}
+.opt.wrong .num{background:var(--ng)}
+.opt:disabled{opacity:1;color:var(--ink)}
+.exp{margin-top:12px;border-radius:11px;padding:12px;font-size:13px;line-height:1.75;display:none}
+.exp.show{display:block}
+.exp.good{background:#ecf7f0;border:1px solid #bfe3cb}
+.exp.bad{background:#fdeeec;border:1px solid #f0c4be}
+.exp .verdict{font-weight:800;font-size:14px;display:block;margin-bottom:4px}
+.exp.good .verdict{color:var(--ok)} .exp.bad .verdict{color:var(--ng)}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:none;border-radius:11px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--sub);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4}
+.score-ring{text-align:center;padding:10px 0}
+.score-ring b{font-size:46px;color:var(--navy);line-height:1}
+.score-ring .pct{font-size:20px;color:var(--sub)}
+.verdict-big{font-size:20px;font-weight:800;text-align:center;margin-top:6px}
+.verdict-big.pass{color:var(--ok)} .verdict-big.fail{color:var(--ng)}
+.verdict-note{text-align:center;font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+.brk{margin-top:10px}
+.brk-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.brk-row .bn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brk-bar{width:90px;height:7px;background:#e7e3d8;border-radius:99px;overflow:hidden;flex-shrink:0}
+.brk-bar i{display:block;height:100%;border-radius:99px}
+.rev-q{border-top:1px solid var(--line);padding:12px 0;font-size:13px}
+.rev-q .rq{font-weight:700}
+.rev-q .ra{color:var(--ok);margin-top:4px}
+.rev-q .re{color:var(--sub);margin-top:2px;font-size:12px}
+.info-tbl{font-size:12.5px;width:100%;border-collapse:collapse;margin-top:6px}
+.info-tbl td{padding:6px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+.info-tbl td:first-child{color:var(--sub);white-space:nowrap;width:82px;font-weight:600}
+.note{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6}
+.linkrow{margin-top:8px;font-size:12.5px}
+.linkrow a{color:var(--navy2);font-weight:600}
+.official-links{list-style:none;line-height:2}
+.official-links li::before{content:"→ ";color:var(--accent);font-weight:700}
+.site-foot{display:block;margin-top:28px;font-size:11px;color:var(--sub);text-align:center}
+.foot-nav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12px}
+.foot-nav a{color:var(--navy2);padding:4px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">ITパスポート 過去問道場<span>IT PASSPORT EXAM TRAINER</span></div>
+  <div class="badge">令和6〜8年度</div>
+</div></header>
+
+<div class="wrap" id="app"></div>
+
+<footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。収録問題の著作権は独立行政法人情報処理推進機構（IPA）に帰属します。
+  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
+</footer>
+
+<script>
+'use strict';
+/* ---------- 問題データ（IPA公開問題を出典つきで収録。解説はオリジナル） ----------
+   id:一意キー y:年度(R8等) n:問番号 f:分野(S/M/T) m:中分類(1-23) q:問題文 tbl:表 pre:整形済みブロック
+   o:選択肢(ア〜エ) ohead:選択肢が表形式のときの列見出し a:正解index e:解説 mod:一部改変 */
+const QS=/*__QS__*/[];
+
+const FIELDS={S:'ストラテジ系',M:'マネジメント系',T:'テクノロジ系'};
+const CHAPTERS=["企業活動","法務","経営戦略マネジメント","技術戦略マネジメント","ビジネスインダストリ","システム戦略","システム企画","システム開発技術","ソフトウェア開発管理技術","プロジェクトマネジメント","サービスマネジメント","システム監査","基礎理論","アルゴリズムとプログラミング","コンピュータ構成要素","システム構成要素","ソフトウェア","ハードウェア","情報デザイン","情報メディア","データベース","ネットワーク","セキュリティ"];
+const CH_FIELD=m=>m<=7?'S':m<=12?'M':'T';
+const YEARS={R8:'令和8年度',R7:'令和7年度',R6:'令和6年度'};
+const KANA=['ア','イ','ウ','エ'];
+/* 本番：100問（ストラテジ系35問程度・マネジメント系20問程度・テクノロジ系45問程度）、120分 */
+const MOCK_MIX={S:35,M:20,T:45};
+const MOCK_LIMIT=120*60;
+const BY_ID={};QS.forEach((q,i)=>{BY_ID[q.id]=i});
+
+/* ---------- 表示用ヘルパー ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+/* 許可タグ（上付き・下付き・下線・ふりがな）だけ戻す */
+function rich(s){return esc(s).replace(/&lt;(\/?)(sup|sub|u|ruby|rt)&gt;/g,'<$1$2>').replace(/\n/g,'<br>')}
+function tblHtml(t){
+  if(!t)return '';
+  const head=t.head?`<tr>${t.head.map(h=>`<th>${rich(h)}</th>`).join('')}</tr>`:'';
+  return `<table class="qtbl">${head}${t.rows.map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+function preHtml(p){return p?`<div class="qpre">${esc(p).replace(/&lt;(\/?)(sup|sub|u|ruby|rt)&gt;/g,'<$1$2>')}</div>`:''}
+/* 問題文中の {{TBL}} {{PRE}} の位置に表・整形ブロックを差し込む（なければ問題文の後ろ） */
+function qHtml(q){
+  const T=tblHtml(q.tbl),P=preHtml(q.pre);
+  let h='<div class="qtext">'+rich(q.q)+'</div>';
+  h=h.replace('{{TBL}}','</div>'+T+'<div class="qtext">').replace('{{PRE}}','</div>'+P+'<div class="qtext">');
+  if(!q.q.includes('{{TBL}}'))h+=T;
+  if(!q.q.includes('{{PRE}}'))h+=P;
+  return h.replace(/<div class="qtext">(<br>)*<\/div>/g,'').replace(/<div class="qtext">(<br>)+/g,'<div class="qtext">');
+}
+function optBody(q,i){
+  const o=q.o[i];
+  if(q.ohead&&Array.isArray(o))return `<span class="cells">${o.map((c,ci)=>`<span><b>${rich(q.ohead[ci])}</b>${rich(c)}</span>`).join('')}</span>`;
+  return `<span>${rich(o)}</span>`;
+}
+function optText(q,i){
+  const o=q.o[i];
+  if(q.ohead&&Array.isArray(o))return o.map((c,ci)=>q.ohead[ci]+'：'+c).join('　');
+  return o;
+}
+function srcLine(q){return '出典：'+YEARS[q.y]+' ITパスポート試験 問'+q.n+(q.mod?'（一部改変）':'')}
+function chName(m){return '中分類'+m+' '+CHAPTERS[m-1]}
+
+/* ---------- 状態・ストレージ ---------- */
+const LS_KEY='ipdojo_v1';
+function loadStats(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){return {}}}
+function saveStats(s){try{localStorage.setItem(LS_KEY,JSON.stringify(s))}catch(e){}}
+let stats=loadStats(); // {問題id:{r:正解数,w:誤答数,lw:直近誤答}}
+let S=null; // session（list は QS のindex）
+
+/* ---------- 中断・再開 ---------- */
+/* 出題中のセッションを保存し、ホームの「続きから再開」で中断した問題から再開する。
+   保存は問題id単位（問題の追加・並べ替えがあっても壊れない）。模擬試験のタイマーは中断中は止まる。 */
+const RESUME_KEY='ipdojo_resume_v1';
+function resumePos(){return S.pos+(S.answered?1:0)}
+function saveResume(){
+  if(!S)return;
+  const pos=resumePos();
+  if(pos>=S.list.length&&S.mode!=='mock'){clearResume();return}
+  const d={v:1,mode:S.mode,label:S.label||'',ids:S.list.map(i=>QS[i].id),pos:Math.min(pos,S.list.length-1),right:S.right||0,savedAt:Date.now()};
+  if(S.mode==='mock'){d.ans=S.ans;d.limit=S.limit;d.elapsed=Math.floor((Date.now()-S.start)/1000)}
+  try{localStorage.setItem(RESUME_KEY,JSON.stringify(d))}catch(e){}
+}
+function clearResume(){try{localStorage.removeItem(RESUME_KEY)}catch(e){}}
+function loadResume(){
+  try{
+    const d=JSON.parse(localStorage.getItem(RESUME_KEY));
+    if(!d||d.v!==1||!Array.isArray(d.ids)||!d.ids.length)return null;
+    if(!d.ids.every(id=>id in BY_ID))return null;
+    if(!(d.pos>=0&&d.pos<d.ids.length))return null;
+    if(d.mode==='mock'&&!(Array.isArray(d.ans)&&d.ans.length===d.ids.length&&d.limit>0&&d.elapsed>=0))return null;
+    if(d.mode!=='mock'&&d.mode!=='practice')return null;
+    return d;
+  }catch(e){return null}
+}
+function resumeSession(){
+  const d=loadResume();
+  if(!d){clearResume();home();return}
+  S={mode:d.mode,label:d.label,list:d.ids.map(id=>BY_ID[id]),pos:d.pos,right:d.right||0,answered:false};
+  if(d.mode==='mock'){
+    S.ans=d.ans;S.limit=d.limit;S.start=Date.now()-d.elapsed*1000;
+    S.timerId=setInterval(tick,1000);
+  }
+  render();
+}
+function discardResume(){
+  if(!confirm('中断中の学習データを削除しますか？'))return;
+  clearResume();home();
+}
+function okToStartNew(){
+  if(!loadResume())return true;
+  if(!confirm('中断中の学習があります。新しく始めると、続きから再開できなくなります。よろしいですか？'))return false;
+  clearResume();return true;
+}
+function resumeCard(){
+  const d=loadResume();
+  if(!d)return '';
+  let desc;
+  if(d.mode==='mock'){
+    const rem=Math.max(0,d.limit-d.elapsed),done=d.ans.filter(a=>a!==null).length;
+    desc=`模擬試験　${d.pos+1}/${d.ids.length}問目から（解答済み${done}問・残り${Math.floor(rem/60)}分${String(rem%60).padStart(2,'0')}秒）`;
+  }else{
+    desc=`${esc(d.label)}　${d.pos+1}/${d.ids.length}問目から（正解${d.right}問）`;
+  }
+  return `
+    <button class="mode-btn resume-btn" onclick="resumeSession()">
+      <div class="mode-ic" style="background:var(--ok)">&#9654;</div>
+      <div><b>続きから再開</b><small>${desc}</small></div>
+    </button>
+    <button class="resume-discard" onclick="discardResume()">中断データを削除</button>`;
+}
+window.addEventListener('pagehide',saveResume);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveResume()});
+
+const $=id=>document.getElementById(id);
+const app=$('app');
+
+/* ---------- ホーム ---------- */
+function home(){
+  if(S){saveResume();if(S.timerId)clearInterval(S.timerId)}
+  S=null;
+  let answered=0,weak=0;
+  QS.forEach(q=>{const st=stats[q.id];if(st){if((st.r||0)+(st.w||0)>0)answered++;if(st.lw)weak++}});
+  const total=QS.length;
+  const mastered=q=>{const st=stats[q.id];return st&&(st.r||0)>0&&!st.lw};
+  let chHtml='';
+  for(const f of ['S','M','T']){
+    const fq=QS.filter(q=>q.f===f);
+    chHtml+=`<div class="field-h">${FIELDS[f]}<small>${fq.filter(mastered).length}/${fq.length}問</small></div><div class="ch-list">`;
+    for(let m=1;m<=23;m++){
+      if(CH_FIELD(m)!==f)continue;
+      const qs=QS.filter(q=>q.m===m);
+      if(!qs.length)continue;
+      const mast=qs.filter(mastered).length;
+      chHtml+=`<button class="ch-btn" onclick="startChapter(${m})"><span class="nm">${chName(m)}</span><span class="pg ${mast===qs.length?'done':''}">${mast}/${qs.length}</span></button>`;
+    }
+    chHtml+='</div>';
+  }
+  const yearBtns=Object.keys(YEARS).map(y=>{
+    const n=QS.filter(q=>q.y===y).length;
+    return n?`<button class="ch-btn" onclick="startYear('${y}')"><span class="nm">${YEARS[y]} 公開問題（問番号順）</span><span class="pg">${n}問</span></button>`:'';
+  }).join('');
+  app.innerHTML=`
+  <div class="stats">
+    <div class="stat"><b>${total}</b><small>収録問題数</small></div>
+    <div class="stat"><b>${answered}</b><small>学習済み</small></div>
+    <div class="stat"><b>${weak}</b><small>要復習</small></div>
+  </div>
+  <div class="modes">
+    ${resumeCard()}
+    <button class="mode-btn" onclick="startMock()">
+      <div class="mode-ic" style="background:var(--accent)">&#9201;</div>
+      <div><b>模擬試験（本番形式）</b><small>100問・120分タイマー・分野別にも合格目安を判定</small></div>
+    </button>
+    <button class="mode-btn" onclick="startAll()">
+      <div class="mode-ic" style="background:var(--navy)">&#9997;</div>
+      <div><b>全問ランダム練習</b><small>1問ごとに解説表示。スキマ時間に</small></div>
+    </button>
+    <button class="mode-btn" onclick="startWeak()" ${weak===0?'disabled style="opacity:.45"':''}>
+      <div class="mode-ic" style="background:var(--gold)">&#128293;</div>
+      <div><b>弱点復習</b><small>直近で間違えた問題だけ（${weak}問）</small></div>
+    </button>
+  </div>
+  <div class="card">
+    <h2>中分類別練習（シラバスの中分類に対応）</h2>
+    ${chHtml}
+  </div>
+  <div class="card">
+    <h2>年度別練習</h2>
+    <div class="ch-list">${yearBtns}</div>
+  </div>
+  <div class="card">
+    <h2>ITパスポート試験の概要</h2>
+    <table class="info-tbl">
+      <tr><td>実施方式</td><td>CBT方式（全国の試験会場のPCで受験。随時実施）</td></tr>
+      <tr><td>出題</td><td>四肢択一式 100問／120分（ストラテジ系35問程度・マネジメント系20問程度・テクノロジ系45問程度）</td></tr>
+      <tr><td>合格基準</td><td>総合評価点600点以上（1,000点満点）かつ、3分野の分野別評価点がそれぞれ300点以上（1,000点満点）</td></tr>
+      <tr><td>採点</td><td>IRT（項目応答理論）で評価点を算出。100問のうち8問は今後の出題のための評価用で、採点対象は92問</td></tr>
+      <tr><td>受験料</td><td>7,500円（税込）</td></tr>
+      <tr><td>受験資格</td><td>特になし</td></tr>
+      <tr><td>実施機関</td><td>独立行政法人 情報処理推進機構（IPA）</td></tr>
+      <tr><td>お知らせ</td><td>システム更新のため2026年12月28日から一時休止し、2027年1月下旬に再開予定（IPA発表）。2027年度からは新しい試験制度に変わる予定です。</td></tr>
+    </table>
+    <div class="note">2026年12月11日にIPAの公式サイトで確認した情報です。最新の情報は必ず公式サイトでご確認ください。</div>
+    <div class="note">サクッとドリルの問題は、IPAが公開している令和6〜8年度のITパスポート試験の過去問題です。図がないと解けない問題は収録していません。解説はすべてサクッとドリルのオリジナルです。出題範囲の全体像は、公式のシラバスで確かめるのがいちばん確実です。受験を決めたら、ここに載せていない図の問題も含めて、公式の過去問題で仕上げをどうぞ。</div>
+    <ul class="linkrow official-links">
+      <li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/questions.html" target="_blank" rel="noopener">IPA公式の過去問題（公開問題）</a></li>
+      <li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/about/range.html" target="_blank" rel="noopener">IPA公式の試験内容・出題範囲とシラバス</a></li>
+      <li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener">ITパスポート試験 公式サイト</a></li>
+    </ul>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- セッション開始 ---------- */
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function idxWhere(fn){return QS.map((q,i)=>fn(q)?i:-1).filter(i=>i>=0)}
+function startMock(){
+  if(!okToStartNew())return;
+  /* 本番と同じ分野構成・並び（ストラテジ→マネジメント→テクノロジ）で100問 */
+  let idx=[];
+  for(const f of ['S','M','T'])idx=idx.concat(shuffle(idxWhere(q=>q.f===f)).slice(0,MOCK_MIX[f]));
+  S={mode:'mock',list:idx,pos:0,ans:new Array(idx.length).fill(null),start:Date.now(),limit:MOCK_LIMIT,timerId:null};
+  S.timerId=setInterval(tick,1000);
+  render();
+}
+function startPractice(label,list){
+  if(!list.length)return;
+  if(!okToStartNew())return;
+  S={mode:'practice',label,list,pos:0,right:0};render();
+}
+function startAll(){startPractice('全問ランダム',shuffle(QS.map((_,i)=>i)))}
+function startChapter(m){startPractice(chName(m),shuffle(idxWhere(q=>q.m===m)))}
+function startYear(y){startPractice(YEARS[y],idxWhere(q=>q.y===y))}
+function startWeak(){startPractice('弱点復習',shuffle(idxWhere(q=>stats[q.id]&&stats[q.id].lw)))}
+
+/* ---------- タイマー ---------- */
+function tick(){
+  if(!S||S.mode!=='mock')return;
+  const el=$('tm');if(!el)return;
+  const rem=S.limit-Math.floor((Date.now()-S.start)/1000);
+  if(rem<=0){clearInterval(S.timerId);finishMock();return}
+  if(rem%5===0)saveResume();
+  const m=Math.floor(rem/60),s=rem%60;
+  el.textContent=m+':'+String(s).padStart(2,'0');
+  el.classList.toggle('warn',rem<900);
+}
+
+/* ---------- 出題画面 ---------- */
+function render(){
+  const qi=S.list[S.pos],q=QS[qi];
+  const mock=S.mode==='mock';
+  const picked=mock?S.ans[S.pos]:null;
+  S.answered=false;
+  saveResume();
+  app.innerHTML=`
+  <div class="topbar">
+    <span>${mock?'模擬試験':esc(S.label)}　${S.pos+1} / ${S.list.length}問</span>
+    ${mock?'<span class="timer" id="tm">120:00</span>':`<span>正解 ${S.right}問</span>`}
+  </div>
+  <div class="prog"><i style="width:${(S.pos)/S.list.length*100}%"></i></div>
+  <div class="card">
+    <div class="qmeta">${FIELDS[q.f]}　${chName(q.m)}</div>
+    ${qHtml(q)}
+    <div class="qsrc">${srcLine(q)}</div>
+    <div class="opts" id="opts">
+      ${q.o.map((_,i)=>`<button class="opt ${picked===i?'sel':''}" onclick="pick(${i})"><span class="num">${KANA[i]}</span>${optBody(q,i)}</button>`).join('')}
+    </div>
+    <div class="exp" id="exp"></div>
+    <div class="actions" id="acts">
+      ${mock?`
+        <button class="btn ghost" onclick="nav(-1)" ${S.pos===0?'disabled':''}>前へ</button>
+        <button class="btn ghost" onclick="home()">中断</button>
+        ${S.pos===S.list.length-1
+          ?'<button class="btn accent" onclick="confirmFinish()">採点する</button>'
+          :'<button class="btn primary" onclick="nav(1)">次へ</button>'}
+      `:`<button class="btn ghost" onclick="home()">中断して戻る</button>`}
+    </div>
+  </div>`;
+  if(mock)tick();
+  window.scrollTo(0,0);
+}
+function pick(i){
+  const qi=S.list[S.pos],q=QS[qi];
+  if(S.mode==='mock'){
+    S.ans[S.pos]=i;
+    saveResume();
+    document.querySelectorAll('#opts .opt').forEach((b,bi)=>b.classList.toggle('sel',bi===i));
+    if(S.pos<S.list.length-1)setTimeout(()=>nav(1),250);
+    return;
+  }
+  /* practice: 即時判定 */
+  const ok=i===q.a;
+  if(ok)S.right++;
+  const st=stats[q.id]||{r:0,w:0,lw:false};
+  if(ok){st.r++;st.lw=false}else{st.w++;st.lw=true}
+  stats[q.id]=st;saveStats(stats);
+  S.answered=true;saveResume(); /* 解答済みの問題は再開時に次の問題から */
+  document.querySelectorAll('#opts .opt').forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===q.a)b.classList.add('correct');
+    else if(bi===i&&!ok)b.classList.add('wrong');
+  });
+  const exp=$('exp');
+  exp.className='exp show '+(ok?'good':'bad');
+  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+KANA[q.a]}</span>${rich(q.e)}`;
+  $('acts').innerHTML=S.pos===S.list.length-1
+    ?'<button class="btn ghost" onclick="home()">ホームへ</button><button class="btn primary" onclick="practiceDone()">結果を見る</button>'
+    :'<button class="btn ghost" onclick="home()">中断</button><button class="btn primary" onclick="nav(1)">次の問題</button>';
+  exp.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function nav(d){S.pos+=d;render()}
+function confirmFinish(){
+  const blank=S.ans.filter(a=>a===null).length;
+  if(blank>0&&!confirm('未解答が'+blank+'問あります。採点しますか？'))return;
+  finishMock();
+}
+
+/* ---------- 結果 ---------- */
+function practiceDone(){
+  clearResume();
+  const n=S.list.length,r=S.right,p=Math.round(r/n*100);
+  app.innerHTML=`
+  <div class="card">
+    <h2>${esc(S.label)}の結果</h2>
+    <div class="score-ring"><b>${r}</b><span class="pct"> / ${n}問（${p}%）</span></div>
+    <div class="actions">
+      <button class="btn ghost" onclick="home()">ホームへ</button>
+      <button class="btn primary" onclick="startWeak()">間違えた問題を復習</button>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+function bar(label,r,n,line){
+  const pct=n?Math.round(r/n*100):0;
+  return `<div class="brk-row"><span class="bn">${label}</span><div class="brk-bar"><i style="width:${pct}%;background:${pct>=line?'var(--ok)':'var(--accent)'}"></i></div><span style="width:64px;text-align:right">${r}/${n}問</span></div>`;
+}
+function finishMock(){
+  if(S.timerId)clearInterval(S.timerId);
+  clearResume();
+  const used=Math.min(S.limit,Math.floor((Date.now()-S.start)/1000));
+  let right=0;const wrongs=[];const byCh={};const byF={S:{r:0,n:0},M:{r:0,n:0},T:{r:0,n:0}};
+  S.list.forEach((qi,pos)=>{
+    const q=QS[qi],a=S.ans[pos],ok=a===q.a;
+    const st=stats[q.id]||{r:0,w:0,lw:false};
+    if(ok){st.r++;st.lw=false;right++}else{st.w++;st.lw=true;wrongs.push({q,a})}
+    stats[q.id]=st;
+    const b=byCh[q.m]||{r:0,n:0};b.n++;if(ok)b.r++;byCh[q.m]=b;
+    byF[q.f].n++;if(ok)byF[q.f].r++;
+  });
+  saveStats(stats);
+  const n=S.list.length,p=Math.round(right/n*100);
+  const fPct=f=>byF[f].n?byF[f].r/byF[f].n*100:0;
+  const fieldsOk=['S','M','T'].every(f=>fPct(f)>=30);
+  const pass=p>=60&&fieldsOk;
+  const fieldRows=['S','M','T'].map(f=>bar(FIELDS[f],byF[f].r,byF[f].n,30)).join('');
+  const brk=Object.keys(byCh).map(Number).sort((a,b)=>a-b).map(m=>bar(chName(m),byCh[m].r,byCh[m].n,60)).join('');
+  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${chName(w.q.m)}】${rich(w.q.q.replace(/\{\{(TBL|PRE)\}\}/g,'（表・図は出題画面を参照）'))}</div><div class="ra">正解：${KANA[w.q.a]}. ${rich(optText(w.q,w.q.a))}${w.a===null?'（未解答）':''}</div><div class="re">${rich(w.q.e)}</div><div class="re">${srcLine(w.q)}</div></div>`).join('');
+  const mm=Math.floor(used/60),ss=used%60;
+  let msg;
+  if(pass)msg='合格の目安をクリア！';
+  else if(p<60)msg='合格の目安（正答率60%）まであと'+(Math.ceil(n*0.6)-right)+'問';
+  else msg='総合はクリア。分野別で30%未満があります';
+  app.innerHTML=`
+  <div class="card">
+    <div class="score-ring"><b>${right}</b><span class="pct"> / ${n}問（${p}%）</span></div>
+    <div class="verdict-big ${pass?'pass':'fail'}">${msg}</div>
+    <div class="verdict-note">所要時間 ${mm}分${ss}秒 / 120分<br>本番はIRT（項目応答理論）で採点され、総合600点以上かつ各分野300点以上（いずれも1,000点満点）で合格です。この判定は正答率（総合60%・各分野30%）による目安です。</div>
+  </div>
+  <div class="card"><h2>分野別の成績</h2><div class="brk">${fieldRows}</div></div>
+  <div class="card"><h2>中分類別の成績</h2><div class="brk">${brk}</div></div>
+  ${wrongs.length?`<div class="card"><h2>間違えた問題（${wrongs.length}問）</h2>${rev}</div>`:''}
+  <div class="actions" style="margin-top:14px">
+    <button class="btn ghost" onclick="home()">ホームへ</button>
+    <button class="btn accent" onclick="startMock()">もう一度挑戦</button>
+  </div>`;
+  S=null;
+  window.scrollTo(0,0);
+}
+
+home();
+</script>
+</body>
+</html>
