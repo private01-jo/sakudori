@@ -42,6 +42,7 @@
   }
   .site-name .dot { color: var(--shu); }
   .sub-copy { margin: 4px 0 0; font-size: .95rem; opacity: .85; }
+  .lastmod { margin: 8px 0 0; font-size: .75rem; opacity: .7; }
 
   main { padding: 24px 16px 40px; }
   .section-title {
@@ -139,6 +140,9 @@
   .update-list li:last-child { border-bottom: none; }
   .update-list time { color: var(--muted); font-size: .85rem; white-space: nowrap; }
   @media (min-width: 760px) { .update-list li { grid-template-columns: 9em 1fr; } }
+  .update-more { margin-top: 8px; }
+  .update-more summary { cursor: pointer; color: var(--navy-soft); font-size: .9rem; font-weight: 700; padding: 6px 2px; }
+  .update-more[open] summary { margin-bottom: 6px; }
   .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
   .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
   .intro { margin-top: 40px; }
@@ -224,12 +228,14 @@
   ]
 }
 </script>
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "サクッとドリル｜ITパスポート・PRプランナーの無料試験対策アプリ", "url": "https://ukaru.upapp.jp/", "dateModified": "2026-12-11", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
 </head>
 <body>
 <header>
   <div class="wrap">
     <h1 class="site-name">サクッとドリル<span class="dot">.</span></h1>
     <p class="sub-copy">広報・総務の資格をサクッと対策</p>
+    <p class="lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-11">2026年12月11日</time><!--/LASTMOD--></p>
   </div>
 </header>
 
@@ -302,10 +308,22 @@
 
     <section class="updates" id="updates">
       <h2 class="section-title">更新情報</h2>
-      <p class="updated">最終更新日：<time datetime="2026-12-11">2026年12月11日</time></p>
+      <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-11">2026年12月11日</time><!--/LASTMOD--></p>
+      <!--UPDATES-->
       <ul class="update-list">
+        <li><time datetime="2026-12-11">2026年12月11日</time>公式教材のリンクを最新版（2026年度版）に更新し、PRプランナーの試験日程に年度・期を表記</li>
         <li><time datetime="2026-12-11">2026年12月11日</time>ITパスポート過去問アプリを公開（令和6〜8年度・292問）</li>
+        <li><time datetime="2026-12-11">2026年12月11日</time>運営者情報・プライバシーポリシーを公開</li>
+        <li><time datetime="2026-12-11">2026年12月11日</time>PRプランナー1次対策アプリに「続きから再開」機能を追加</li>
+        <li><time datetime="2026-12-11">2026年12月11日</time>トップページにPRプランナーの紹介とよくある質問を掲載</li>
       </ul>
+      <details class="update-more">
+        <summary>すべて見る（ほか1件）</summary>
+        <ul class="update-list">
+          <li><time datetime="2026-12-11">2026年12月11日</time>サクッとドリルを公開（PRプランナー1次対策アプリ112問）</li>
+        </ul>
+      </details>
+      <!--/UPDATES-->
     </section>
   </div>
 </main>
@@ -329,7 +347,7 @@ const exams = [
     status: "open",
     name: "PRプランナー資格認定検定試験（1次）",
     org: "公益社団法人 日本パブリックリレーションズ協会",
-    nextExam: "第41回 2027年2月6日（土）〜21日（日）",
+    nextExam: "第41回 2027年度前期　2027年2月6日（土）〜21日（日）",
     application: "2026年12月1日開始",
     format: "CBT択一式",
     questions: "50問",

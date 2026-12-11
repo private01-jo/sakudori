@@ -1,0 +1,25 @@
+{
+  "_comment": "書籍データの一元管理。kind=official（公式教材）/ popular（よく選ばれている参考書）。url は Amazon の /dp/ISBN-10 直リンク。価格・順位・星の数・レビューは載せない。checked は書誌（書名・版・ISBN）を確認した日",
+  "books": [
+    {
+      "exam": "pr-planner", "kind": "official",
+      "title": "広報・PR概説", "edition": "2026年度版", "publisher": "同友館",
+      "isbn13": "9784496058233", "isbn10": "4496058235",
+      "url": "https://www.amazon.co.jp/dp/4496058235",
+      "checked": "2026-12-11",
+      "basis": "日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認",
+      "linkText": "公式テキスト『2026年度版 広報・PR概説』をAmazonで見る",
+      "blurb": ""
+    },
+    {
+      "exam": "pr-planner", "kind": "official",
+      "title": "広報・PR資格試験 参考問題集", "edition": "2026年度版", "publisher": "同友館",
+      "isbn13": "9784496058424", "isbn10": "4496058421",
+      "url": "https://www.amazon.co.jp/dp/4496058421",
+      "checked": "2026-12-11",
+      "basis": "日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認（協会ページ記載のISBNは誤植のため国立国会図書館の記録に合わせた）",
+      "linkText": "公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る",
+      "blurb": ""
+    }
+  ]
+}

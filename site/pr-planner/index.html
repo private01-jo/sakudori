@@ -94,7 +94,15 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .site-foot{display:block;margin-top:28px;font-size:11px;color:var(--sub);text-align:center}
 .foot-nav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12px}
 .foot-nav a{color:var(--navy2);padding:4px 0}
+.lastmod{font-size:11px;color:var(--sub);margin-top:10px}
+.book{border-top:1px solid var(--line);padding:12px 0}
+.book:first-of-type{border-top:none;padding-top:4px}
+.book-t{font-weight:800;color:var(--navy);font-size:14px}
+.book-p{font-size:11px;color:var(--sub);margin-top:1px}
+.book p{font-size:13px;line-height:1.75;margin:6px 0}
+.book a{font-size:12.5px;color:var(--navy2);font-weight:600}
 </style>
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PRプランナー1次試験 対策アプリ（無料・112問）｜サクッとドリル", "url": "https://ukaru.upapp.jp/pr-planner/", "dateModified": "2026-12-11", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
 </head>
 <body>
 <header><div class="wrap">
@@ -102,6 +110,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
   <div class="badge" id="hdr-badge">第41回対応</div>
 </div></header>
 
+<div class="wrap lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-11">2026年12月11日</time><!--/LASTMOD--></div>
 <div class="wrap" id="app"></div>
 
 <footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。
@@ -110,6 +119,28 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 
 <script>
 'use strict';
+/* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
+/*__BOOKS__*/const BOOKS=[{"kind":"official","title":"広報・PR概説","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058233","isbn10":"4496058235","url":"https://www.amazon.co.jp/dp/4496058235","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認","linkText":"公式テキスト『2026年度版 広報・PR概説』をAmazonで見る","blurb":""},{"kind":"official","title":"広報・PR資格試験 参考問題集","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058424","isbn10":"4496058421","url":"https://www.amazon.co.jp/dp/4496058421","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認（協会ページ記載のISBNは誤植のため国立国会図書館の記録に合わせた）","linkText":"公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る","blurb":""}];/*__/BOOKS__*/
+/* TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示（bookUrl で url に tag を付ける） */
+function bookUrl(b){return b.url}
+function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+function officialBookLinks(){
+  return BOOKS.filter(b=>b.kind==='official').map(b=>`<li><a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">${escB(b.linkText)}</a></li>`).join('');
+}
+/* 「よく選ばれている参考書」。popular が無く note も無ければ表示しない */
+function popularBooksCard(){
+  const list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
+  if(!list.length&&!notes.length)return '';
+  const items=list.map(b=>`
+      <div class="book">
+        <div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div>
+        <div class="book-p">${escB(b.publisher)}</div>
+        <p>${escB(b.blurb)}</p>
+        <a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">『${escB(b.title)}』をAmazonで見る</a>
+      </div>`).join('');
+  const basis=list.length?`<div class="note">${escB(list[0].basis)}。紹介文はサクッとドリルのオリジナルです。</div>`:'';
+  return `<div class="card"><h2>よく選ばれている参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}${basis}</div>`;
+}
 /* ---------- 問題バンク（公式試験項目14章に沿ったオリジナル問題） ---------- */
 const CHAPTERS=["広報・PRの基本","企業経営と広報・PR","広報・PR活動のマネジメント","コミュニケーションの基礎理論","メディアリレーションズ","マーケティングの基礎理論","マーケティングと広報・PR","ブランドとマーケティング","CSR（企業の社会的責任）","インターナル・コミュニケーション","IR（インベスターリレーションズ）","グローバル広報","危機管理広報","行政・団体等の広報・PR"];
 /* c:章(1-14) q:問題 o:選択肢 a:正解index e:解説 */
@@ -356,12 +387,11 @@ function home(){
     <div class="note">サクッとドリルの問題は、公式の試験項目に沿って作ったオリジナルです。本番でどんな問題がどのくらいの難しさで出るかは、公式の教材で確かめるのがいちばん確実です。受験を決めたら、仕上げは公式テキストと参考問題集でどうぞ。</div>
     <ul class="linkrow official-links">
       <!-- TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示 -->
-      <li><a href="https://www.amazon.co.jp/s?k=広報・PR概説" target="_blank" rel="noopener">公式テキスト『広報・PR概説』をAmazonで見る</a></li>
-      <!-- TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示 -->
-      <li><a href="https://www.amazon.co.jp/s?k=広報・PR資格試験+参考問題集" target="_blank" rel="noopener">公式『広報・PR資格試験 参考問題集』をAmazonで見る</a></li>
+      ${officialBookLinks()}
       <li><a href="https://pr-shikaku.prsj.or.jp/reference/sample_1st_exam" target="_blank" rel="noopener">無料で読める公式の参考問題</a></li>
     </ul>
-  </div>`;
+  </div>
+  ${popularBooksCard()}`;
   $('hdr-badge').textContent='第41回対応';
   window.scrollTo(0,0);
 }

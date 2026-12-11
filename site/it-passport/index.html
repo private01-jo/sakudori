@@ -104,7 +104,15 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .site-foot{display:block;margin-top:28px;font-size:11px;color:var(--sub);text-align:center}
 .foot-nav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12px}
 .foot-nav a{color:var(--navy2);padding:4px 0}
+.lastmod{font-size:11px;color:var(--sub);margin-top:10px}
+.book{border-top:1px solid var(--line);padding:12px 0}
+.book:first-of-type{border-top:none;padding-top:4px}
+.book-t{font-weight:800;color:var(--navy);font-size:14px}
+.book-p{font-size:11px;color:var(--sub);margin-top:1px}
+.book p{font-size:13px;line-height:1.75;margin:6px 0}
+.book a{font-size:12.5px;color:var(--navy2);font-weight:600}
 </style>
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ITパスポート過去問アプリ（無料・292問・解説つき）｜サクッとドリル", "url": "https://ukaru.upapp.jp/it-passport/", "dateModified": "2026-12-11", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
 </head>
 <body>
 <header><div class="wrap">
@@ -112,6 +120,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
   <div class="badge">令和6〜8年度</div>
 </div></header>
 
+<div class="wrap lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-11">2026年12月11日</time><!--/LASTMOD--></div>
 <div class="wrap" id="app"></div>
 
 <footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。収録問題の著作権は独立行政法人情報処理推進機構（IPA）に帰属します。
@@ -120,6 +129,28 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 
 <script>
 'use strict';
+/* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
+/*__BOOKS__*/const BOOKS=[];/*__/BOOKS__*/
+/* TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示（bookUrl で url に tag を付ける） */
+function bookUrl(b){return b.url}
+function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+function officialBookLinks(){
+  return BOOKS.filter(b=>b.kind==='official').map(b=>`<li><a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">${escB(b.linkText)}</a></li>`).join('');
+}
+/* 「よく選ばれている参考書」。popular が無く note も無ければ表示しない */
+function popularBooksCard(){
+  const list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
+  if(!list.length&&!notes.length)return '';
+  const items=list.map(b=>`
+      <div class="book">
+        <div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div>
+        <div class="book-p">${escB(b.publisher)}</div>
+        <p>${escB(b.blurb)}</p>
+        <a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">『${escB(b.title)}』をAmazonで見る</a>
+      </div>`).join('');
+  const basis=list.length?`<div class="note">${escB(list[0].basis)}。紹介文はサクッとドリルのオリジナルです。</div>`:'';
+  return `<div class="card"><h2>よく選ばれている参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}${basis}</div>`;
+}
 /* ---------- 問題データ（IPA公開問題を出典つきで収録。解説はオリジナル） ----------
    id:一意キー y:年度(R8等) n:問番号 f:分野(S/M/T) m:中分類(1-23) q:問題文 tbl:表 pre:整形済みブロック
    o:選択肢(ア〜エ) ohead:選択肢が表形式のときの列見出し a:正解index e:解説 mod:一部改変 */
@@ -314,7 +345,8 @@ function home(){
       <li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/about/range.html" target="_blank" rel="noopener">IPA公式の試験内容・出題範囲とシラバス</a></li>
       <li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener">ITパスポート試験 公式サイト</a></li>
     </ul>
-  </div>`;
+  </div>
+  ${popularBooksCard()}`;
   window.scrollTo(0,0);
 }
 

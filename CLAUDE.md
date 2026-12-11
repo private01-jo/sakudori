@@ -28,7 +28,10 @@
 - 問題数・収録年度は文言にも出てくる。問題を増減したら次をそろえ、`python3 tools/check_counts.py` で確認してから push する
   - ITパスポート：title・description・バッジ・注意書きの収録数と年度は `tools/build_it_passport.py` が収録データから自動で埋める（手で数字を書かない）
   - 手書きの箇所：トップの description（両試験の問題数）、トップのITパスポートFAQ（収録年度）、トップの更新情報、pr-planner の title・description（問題数）
-- トップの「更新情報」に日付つきで1行追加し、最終更新日を更新する
+- サイトを更新したら更新日と更新履歴を必ず更新する（tools/site_meta.json の updates 先頭に利用者向けの言葉で1件足し、lastModified を合わせて `python3 tools/stamp_site.py`。トップ・各アプリ上部の最終更新日、JSON-LD の dateModified、更新履歴がまとめて書き換わる）
+- 書籍は tools/books.json で一元管理し、`python3 tools/stamp_site.py` で各アプリに反映する。Amazonリンクは /dp/ISBN-10 の直リンク
+- 公式教材は毎年版が変わる。PRプランナーのテキストは例年3〜4月頃、参考問題集は例年6〜7月頃に新版を確認する
+- 人気書籍は根拠（ランキング確認日）を明記し、紹介文はオリジナル。価格・順位・レビューは表示しない。年2回見直す
 
 ## マネタイズ方針
 - 無料公開＋公式教材アフィリエイト（審査後）＋将来、履歴管理等の月300円課金
