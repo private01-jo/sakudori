@@ -44,6 +44,8 @@ PAGES = [
     ("site/privacy/index.html", SITE_URL + "privacy/", "static"),
 ]
 SITE_NAME = "サクッとドリル"
+# Amazonアソシエイト・プログラムの規約で求められる表示。全ページのフッターに入れる（stamp_site.py が確認する）
+ASSOCIATE_NOTE = "Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。"
 # シェア画像 site/og.png は python3 tools/make_og.py で作る（tools/og/og.html が原稿）
 OG_ALT = "サクッとドリル：PRプランナー1次試験対策アプリの問題画面"
 
@@ -178,7 +180,10 @@ def sitemap(last):
 
 def main():
     meta = json.load(open(os.path.join(ROOT, "tools/site_meta.json"), encoding="utf-8"))
-    books = json.load(open(os.path.join(ROOT, "tools/books.json"), encoding="utf-8"))["books"]
+    books_json = json.load(open(os.path.join(ROOT, "tools/books.json"), encoding="utf-8"))
+    books, tag = books_json["books"], books_json["associateTag"]
+    if not re.fullmatch(r"[a-z0-9]+-22", tag):
+        sys.exit(f"associateTag の形式が正しくない: {tag}")
     catalog = json.load(open(os.path.join(ROOT, "tools/catalog.json"), encoding="utf-8"))
     last = meta["lastModified"]
     updates = sorted(meta["updates"], key=lambda u: u["date"], reverse=True)
@@ -198,6 +203,8 @@ def main():
         # it-passport・ma-kentei のテンプレートの {{IP_COUNT}} {{MA_COUNT}} などは build_*.py が埋める（OGP内も同じく置換される）
         title = html.unescape(re.search(r"<title>(.*?)</title>", s).group(1))
         desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', s).group(1))
+        if ASSOCIATE_NOTE not in s:
+            sys.exit(f"{rel}: フッターにAmazonアソシエイトの表示がない")
         if not re.search(r'<html lang="ja">', s):
             sys.exit(f"{rel}: <html lang=\"ja\"> がない")
         s = replace_block(s, "<!--HEAD_META-->", "<!--/HEAD_META-->", head_meta(title, desc, url, exam is None), rel)
@@ -213,7 +220,9 @@ def main():
         elif exam in ("article", "static"):
             pass  # 解説ページ・運営者情報など：書籍なし
         else:
-            mine = [{k: v for k, v in b.items() if k != "exam"} for b in books if b["exam"] == exam]
+            # Amazonリンクには、書き込むときにアソシエイトのトラッキングIDを付ける（books.json の url には付けない）
+            mine = [{k: (f"{v}?tag={tag}" if k == "url" and v else v) for k, v in b.items() if k != "exam"}
+                    for b in books if b["exam"] == exam]
             payload = json.dumps(mine, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
             s = replace_block(s, "/*__BOOKS__*/", "/*__/BOOKS__*/", f"const BOOKS={payload};", rel)
         open(path, "w", encoding="utf-8").write(s)

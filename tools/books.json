@@ -1,5 +1,6 @@
 {
-  "_comment": "書籍データの一元管理。kind=official（公式教材）/ popular（よく選ばれている参考書）。url は Amazon の /dp/ISBN-10 直リンク。価格・順位・星の数・レビューは載せない。checked は書誌（書名・版・ISBN）を確認した日。target は対象試験のラベル（小さなバッジで表示。空なら出さない）",
+  "_comment": "書籍データの一元管理。kind=official（公式教材）/ popular（よく選ばれている参考書）。url は Amazon の /dp/ISBN-10 直リンク。価格・順位・星の数・レビューは載せない。checked は書誌（書名・版・ISBN）を確認した日。target は対象試験のラベル（小さなバッジで表示。空なら出さない）。associateTag は AmazonアソシエイトのトラッキングID。url には tag を書かず、tools/stamp_site.py が各アプリに書き込むときに ?tag= を付ける（今後追加するリンクにも自動で付く）",
+  "associateTag": "upapp0a-22",
   "books": [
     {
       "exam": "pr-planner",

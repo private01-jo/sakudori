@@ -165,7 +165,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <div class="wrap lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></div>
 <div class="wrap" id="app"></div>
 
-<footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。中小企業M&amp;A実務能力・倫理検定試験の主催者（中小企業庁）とも関係ありません。問題はすべてサクッとドリルのオリジナルです。
+<footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。中小企業M&amp;A実務能力・倫理検定試験の主催者（中小企業庁）とも関係ありません。問題はすべてサクッとドリルのオリジナルです。<br>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。
   <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
 </footer>
 
@@ -183,12 +183,13 @@ function reportLink(q){
 }
 /* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
 /*__BOOKS__*/const BOOKS=[];/*__/BOOKS__*/
+/* Amazonリンク：url には tools/stamp_site.py がアソシエイトのトラッキングID（?tag=）を付けて書き込む */
 function bookUrl(b){return b.url}
 function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 function popularBooksCard(){
   const list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
   if(!list.length&&!notes.length)return '';
-  const items=list.map(b=>`<div class="book"><div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div><div class="book-p">${escB(b.publisher)}</div><p>${escB(b.blurb)}</p><a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">${escB(b.linkText)}</a></div>`).join('');
+  const items=list.map(b=>`<div class="book"><div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div><div class="book-p">${escB(b.publisher)}</div><p>${escB(b.blurb)}</p><a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a></div>`).join('');
   return `<div class="card"><h2>よく選ばれている参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}</div>`;
 }
 /* ---------- 問題データ（サクッとドリルのオリジナル問題。data/ma-kentei/questions.json を build_ma_kentei.py が埋め込む） ----------

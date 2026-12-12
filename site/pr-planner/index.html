@@ -139,7 +139,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <div class="wrap lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></div>
 <div class="wrap" id="app"></div>
 
-<footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。
+<footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。<br>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。
   <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
 </footer>
 
@@ -162,12 +162,12 @@ function reportLink(q){
   return `<a class="report" href="mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">この問題を報告</a>`;
 }
 /* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
-/*__BOOKS__*/const BOOKS=[{"kind":"official","title":"広報・PR概説","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058233","isbn10":"4496058235","url":"https://www.amazon.co.jp/dp/4496058235","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認","linkText":"公式テキスト『2026年度版 広報・PR概説』をAmazonで見る","blurb":""},{"kind":"official","title":"広報・PR資格試験 参考問題集","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058424","isbn10":"4496058421","url":"https://www.amazon.co.jp/dp/4496058421","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認（協会ページ記載のISBNは誤植のため国立国会図書館の記録に合わせた）","linkText":"公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る","blurb":""},{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"PRプランナーの対策本は、日本パブリックリレーションズ協会の公式教材（上のリンク）がほぼすべてです。2026年12月11日にAmazonで確認したところ、ほかには個人で出版された問題集がいくつかある程度で、定番として紹介できる市販の参考書は見当たりませんでした。まずは公式テキストと参考問題集をおすすめします。"}];/*__/BOOKS__*/
-/* TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示（bookUrl で url に tag を付ける） */
+/*__BOOKS__*/const BOOKS=[{"kind":"official","title":"広報・PR概説","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058233","isbn10":"4496058235","url":"https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認","linkText":"公式テキスト『2026年度版 広報・PR概説』をAmazonで見る","blurb":""},{"kind":"official","title":"広報・PR資格試験 参考問題集","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058424","isbn10":"4496058421","url":"https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認（協会ページ記載のISBNは誤植のため国立国会図書館の記録に合わせた）","linkText":"公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る","blurb":""},{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"PRプランナーの対策本は、日本パブリックリレーションズ協会の公式教材（上のリンク）がほぼすべてです。2026年12月11日にAmazonで確認したところ、ほかには個人で出版された問題集がいくつかある程度で、定番として紹介できる市販の参考書は見当たりませんでした。まずは公式テキストと参考問題集をおすすめします。"}];/*__/BOOKS__*/
+/* Amazonリンク：url には tools/stamp_site.py がアソシエイトのトラッキングID（?tag=）を付けて書き込む */
 function bookUrl(b){return b.url}
 function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 function officialBookLinks(){
-  return BOOKS.filter(b=>b.kind==='official').map(b=>`<li><a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">${escB(b.linkText)}</a></li>`).join('');
+  return BOOKS.filter(b=>b.kind==='official').map(b=>`<li><a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a></li>`).join('');
 }
 /* 「よく選ばれている参考書」。popular が無く note も無ければ表示しない */
 function popularBooksCard(){
@@ -179,7 +179,7 @@ function popularBooksCard(){
         <div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div>
         <div class="book-p">${escB(b.publisher)}</div>
         <p>${escB(b.blurb)}</p>
-        <a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">${escB(b.linkText)}</a>
+        <a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a>
       </div>`).join('');
   const basis=list.length?`<div class="note">${escB(list[0].basis)}。紹介文はサクッとドリルのオリジナルです。</div>`:'';
   return `<div class="card"><h2>よく選ばれている参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}${basis}</div>`;
@@ -429,7 +429,6 @@ function home(){
     </table>
     <div class="note">サクッとドリルの問題は、公式の試験項目に沿って作ったオリジナルです。本番でどんな問題がどのくらいの難しさで出るかは、公式の教材で確かめるのがいちばん確実です。受験を決めたら、仕上げは公式テキストと参考問題集でどうぞ。</div>
     <ul class="linkrow official-links">
-      <!-- TODO: アソシエイト審査通過後にtagパラメータ付与＋開示文言を表示 -->
       ${officialBookLinks()}
       <li><a href="https://pr-shikaku.prsj.or.jp/reference/sample_1st_exam" target="_blank" rel="noopener">無料で読める公式の参考問題</a></li>
     </ul>
