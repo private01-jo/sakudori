@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>OGP画像の原稿（1200×630）</title>
+<!--
+  シェア画像 site/og.png の原稿。実際のアプリ画面（site/ の各アプリ）を iframe で読み込み、問題を表示した状態でスマホ枠に入れる。
+  作り方: python3 tools/make_og.py （リポジトリ直下をローカルで配信し、ヘッドレスChromeで 1200×630 を撮影する）
+-->
+<style>
+  :root { --navy:#1b2a4a; --navy-soft:#2c3d63; --shu:#e8554d; --kinari:#f4f2ec; --line:#dcd8cc; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: var(--kinari);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    color: var(--navy);
+    position: relative;
+  }
+  .stage { position: fixed; left: 0; top: 0; width: 1200px; height: 630px; overflow: clip; } /* はみ出したスマホでページがスクロールしないように固定。clip は scrollIntoView でもスクロールしない */
+  .panel {
+    position: absolute; top: 0; right: 0; width: 560px; height: 630px;
+    background: var(--navy);
+    clip-path: polygon(90px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--shu); }
+  .copy { position: absolute; left: 72px; top: 92px; width: 600px; }
+  .logo { font-size: 74px; font-weight: 800; letter-spacing: .03em; line-height: 1.1; }
+  .logo .dot { color: var(--shu); }
+  .lead { margin-top: 22px; font-size: 31px; font-weight: 700; line-height: 1.5; }
+  .lead em { font-style: normal; color: var(--shu); }
+  .tags { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .tag { font-size: 22px; font-weight: 700; padding: 8px 20px; border-radius: 999px; border: 2.5px solid var(--navy); background: #fff; }
+  .tag.more { border-style: dashed; background: transparent; color: var(--navy-soft); }
+  .feat { margin-top: 30px; font-size: 21px; color: var(--navy-soft); font-weight: 700; }
+  .url { position: absolute; left: 72px; bottom: 44px; font-size: 22px; font-weight: 700; color: var(--navy-soft); letter-spacing: .04em; }
+
+  .phone {
+    position: absolute; width: 300px; height: 640px;
+    background: #10182b; border-radius: 46px; padding: 12px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.35), inset 0 0 0 2px #3a4664;
+  }
+  .phone .screen { width: 276px; height: 616px; border-radius: 35px; overflow: clip; background: var(--kinari); position: relative; padding-top: 36px; }
+  .phone .screen::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 36px; background: var(--navy); }
+  .phone .notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #10182b; border-radius: 14px; z-index: 2; }
+  .phone iframe { width: 390px; height: 870px; border: 0; transform: scale(.7077); transform-origin: 0 0; padding-top: 0; }
+  .back { left: 690px; top: 30px; transform: rotate(-5deg); }
+  .front { left: 860px; top: 74px; transform: rotate(4deg); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="panel"></div>
+  <div class="copy">
+    <div class="logo">サクッとドリル<span class="dot">.</span></div>
+    <p class="lead">仕事に効く資格を、<br><em>スキマ時間で</em>サクッと対策</p>
+    <div class="tags"><span class="tag">ITパスポート</span><span class="tag">PRプランナー</span><span class="tag more">ほか</span></div>
+    <p class="feat">無料の問題演習アプリ　解説つき・模擬試験つき</p>
+  </div>
+  <div class="url">ukaru.upapp.jp</div>
+
+  <div class="phone back"><div class="screen"><div class="notch"></div><iframe id="back" src="/site/pr-planner/"></iframe></div></div>
+  <div class="phone front"><div class="screen"><div class="notch"></div><iframe id="front" src="/site/pr-planner/"></iframe></div></div>
+  <div class="bar"></div>
+</div>
+
+<script>
+/* 問題を表示した状態にする（奥：エンバーゴの問題、手前：広聴の問題を正解した状態）。
+   どちらもPRプランナーのオリジナル問題。IPA過去問の画面を使う場合は、出典（令和○年度 ITパスポート試験 問○）が画像内で読める大きさで写ること */
+function setup(id, qi, answer) {
+  const f = document.getElementById(id);
+  f.addEventListener('load', () => {
+    const w = f.contentWindow, d = f.contentDocument;
+    const st = d.createElement('style');
+    st.textContent = '.kbd-hint{display:none!important} html{scroll-behavior:auto!important}';
+    d.head.appendChild(st);
+    /* S はアプリ内の let 変数なので、iframe 内で eval して操作する */
+    /* 2つの iframe は同じ保存領域を使うため、確認ダイアログで止まらないようにする */
+    w.confirm = () => true; w.alert = () => {};
+    w.eval(`localStorage.clear(); startAll(); S.list=[${qi}].concat(S.list.filter(x=>x!==${qi})); S.pos=0; render();${answer !== null ? ` pick(${answer});` : ''}`);
+    if (d.activeElement) d.activeElement.blur();
+    w.scrollTo(0, 0);
+    window.scrollTo(0, 0); /* 解説の scrollIntoView が外側のページまでスクロールさせるため戻す */
+    setTimeout(() => { w.scrollTo(0, 0); window.scrollTo(0, 0); }, 300);
+  });
+}
+setup('back', 23, null);
+setup('front', 65, 0);
+</script>
+</body>
+</html>

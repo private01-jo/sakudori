@@ -42,6 +42,8 @@ PAGES = [
     ("site/privacy/index.html", SITE_URL + "privacy/", "static"),
 ]
 SITE_NAME = "サクッとドリル"
+# シェア画像 site/og.png は python3 tools/make_og.py で作る（tools/og/og.html が原稿）
+OG_ALT = "サクッとドリル：PRプランナー1次試験対策アプリの問題画面"
 
 
 def ja_date(iso):
@@ -85,7 +87,11 @@ def head_meta(title, desc, url, is_top):
         f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:url" content="{esc(url)}">',
         '<meta property="og:locale" content="ja_JP">',
-        '<meta name="twitter:card" content="summary">',
+        f'<meta property="og:image" content="{SITE_URL}og.png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{OG_ALT}">',
+        '<meta name="twitter:card" content="summary_large_image">',
     ]
     return "\n" + "\n".join(tags) + "\n"
 

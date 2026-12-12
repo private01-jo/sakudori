@@ -4,6 +4,7 @@
 ## 構成ルール
 - 公開物はすべて site/ 配下。トップは試験カタログ（site/index.html）。カードのデータは tools/catalog.json の exams / upcoming 配列で管理し、`python3 tools/stamp_site.py` でJavaScriptなしで読める静的HTMLとして書き込む（index.html のカードを手で書かない）
 - ページを増やしたら tools/stamp_site.py の PAGES に足す。canonical・OGP（<!--HEAD_META-->）と site/sitemap.xml はそこから作られる。各ページに <html lang="ja"> とフッターの「編集方針」リンクを入れる
+- シェア画像 site/og.png（1200×630）は実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/og/og.html、`python3 tools/make_og.py` で撮り直す。アプリの見た目を大きく変えたら撮り直す。人物の写真・イラストは使わない。IPA過去問の画面を写す場合は、出典（令和○年度 ITパスポート試験 問○）が画像内で読める大きさで写ること（読めないならPRプランナーのオリジナル問題の画面にする）
 - site/robots.txt：検索・回答用クローラー（OAI-SearchBot、Claude-SearchBot など）は許可、AI学習用（GPTBot、ClaudeBot、Google-Extended など）は不許可
 - 編集方針（site/editorial-policy/）に書いた内容（AIで作成し人が確認、誤り報告と訂正の方針）と運用をそろえる。正解・解説を変える訂正は更新履歴に載せる
 - 試験ごとに site/<slug>/index.html の自己完結1ファイル（外部依存なし）
