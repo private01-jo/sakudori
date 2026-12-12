@@ -117,6 +117,16 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .foot-nav a{color:var(--navy2);padding:4px 0}
 .lastmod{font-size:11px;color:var(--sub);margin-top:10px}
 .book{border-top:1px solid var(--line);padding:12px 0}
+/* 本のカード：表紙画像の代わりに、紺地に朱の帯で書名・出版社・年度版を文字で組む（サイト独自。実物の表紙は模さない）。books.json の cover に画像URLがあればそちらを出す */
+.book{display:flex;gap:14px;align-items:flex-start}
+.book-cover{flex:0 0 84px;position:relative;width:84px;height:128px;border-radius:3px 6px 6px 3px;background:var(--navy);color:#fff;overflow:hidden;box-shadow:inset 5px 0 0 rgba(0,0,0,.22),0 2px 6px rgba(27,42,74,.25);display:flex;flex-direction:column;padding:9px 7px 0 11px}
+.book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bc-ed{font-size:8.5px;font-weight:700;line-height:1.2;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:10px}
+.bc-t{margin-top:5px;font-size:10px;font-weight:800;line-height:1.35;letter-spacing:.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}
+.bc-band{position:absolute;left:5px;right:0;bottom:12px;min-height:18px;background:#d9482e;display:flex;align-items:center;padding:3px 4px 3px 6px;font-size:10px;letter-spacing:-.02em;font-weight:700;line-height:1.15}
+.bc-band span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.bc-foot{position:absolute;left:11px;right:6px;bottom:4px;height:2px;background:rgba(255,255,255,.35)}
+.book-b{flex:1;min-width:0}
 .book:first-of-type{border-top:none;padding-top:4px}
 .book-target{display:inline-block;font-size:10.5px;font-weight:700;line-height:1.4;padding:1px 8px;border-radius:999px;margin-bottom:4px;background:#e8edf5;color:var(--navy)}
 .book-target.new{background:#fde9e7;color:#b8322b}
@@ -162,27 +172,36 @@ function reportLink(q){
   return `<a class="report" href="mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">この問題を報告</a>`;
 }
 /* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
-/*__BOOKS__*/const BOOKS=[{"kind":"official","title":"広報・PR概説","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058233","isbn10":"4496058235","url":"https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認","linkText":"公式テキスト『2026年度版 広報・PR概説』をAmazonで見る","blurb":""},{"kind":"official","title":"広報・PR資格試験 参考問題集","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058424","isbn10":"4496058421","url":"https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認（協会ページ記載のISBNは誤植のため国立国会図書館の記録に合わせた）","linkText":"公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る","blurb":""},{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"PRプランナーの対策本は、日本パブリックリレーションズ協会の公式教材（上のリンク）がほぼすべてです。2026年12月11日にAmazonで確認したところ、ほかには個人で出版された問題集がいくつかある程度で、定番として紹介できる市販の参考書は見当たりませんでした。まずは公式テキストと参考問題集をおすすめします。"}];/*__/BOOKS__*/
+/*__BOOKS__*/const BOOKS=[{"kind":"official","title":"広報・PR概説","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058233","isbn10":"4496058235","url":"https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22","cover":"","coverTitle":"","coverEdition":"","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認","linkText":"公式テキスト『2026年度版 広報・PR概説』をAmazonで見る","blurb":""},{"kind":"official","title":"広報・PR資格試験 参考問題集","edition":"2026年度版","publisher":"同友館","isbn13":"9784496058424","isbn10":"4496058421","url":"https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22","cover":"","coverTitle":"","coverEdition":"","checked":"2026-12-11","basis":"日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。書誌は協会の参考図書ページと国立国会図書館の書誌データで確認（協会ページ記載のISBNは誤植のため国立国会図書館の記録に合わせた）","linkText":"公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る","blurb":""},{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"PRプランナーの対策本は、日本パブリックリレーションズ協会の公式教材（上のリンク）がほぼすべてです。2026年12月11日にAmazonで確認したところ、ほかには個人で出版された問題集がいくつかある程度で、定番として紹介できる市販の参考書は見当たりませんでした。まずは公式テキストと参考問題集をおすすめします。"}];/*__/BOOKS__*/
 /* Amazonリンク：url には tools/stamp_site.py がアソシエイトのトラッキングID（?tag=）を付けて書き込む */
 function bookUrl(b){return b.url}
 function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+/* 本のカード（表紙の代わり）。cover があれば画像、なければ文字で組んだカード */
+function bookCover(b){
+  if(b.cover)return `<div class="book-cover" aria-hidden="true"><img src="${escB(b.cover)}" alt="" width="84" height="128" loading="lazy"></div>`;
+  return `<div class="book-cover" aria-hidden="true"><div class="bc-ed">${escB(b.coverEdition||b.edition||'')}</div><div class="bc-t">${escB(b.coverTitle||b.title)}</div><div class="bc-band"><span>${escB(b.publisher)}</span></div><div class="bc-foot"></div></div>`;
+}
 function officialBookLinks(){
   return BOOKS.filter(b=>b.kind==='official').map(b=>`<li><a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a></li>`).join('');
 }
 /* 「よく選ばれている参考書」。popular が無く note も無ければ表示しない */
 function popularBooksCard(){
-  const list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
-  if(!list.length&&!notes.length)return '';
-  const items=list.map(b=>`
+  const official=BOOKS.filter(b=>b.kind==='official'),list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
+  if(!official.length&&!list.length&&!notes.length)return '';
+  const item=b=>`
       <div class="book">
+        ${bookCover(b)}
+        <div class="book-b">
         ${b.target?`<span class="book-target${/新試験/.test(b.target)?' new':''}">${escB(b.target)}</span>`:''}
         <div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div>
         <div class="book-p">${escB(b.publisher)}</div>
-        <p>${escB(b.blurb)}</p>
+        ${b.blurb?`<p>${escB(b.blurb)}</p>`:''}
         <a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a>
-      </div>`).join('');
+        </div>
+      </div>`;
+  const items=list.map(item).join(''),officialItems=official.map(item).join('');
   const basis=list.length?`<div class="note">${escB(list[0].basis)}。紹介文はサクッとドリルのオリジナルです。</div>`:'';
-  return `<div class="card"><h2>よく選ばれている参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}${basis}</div>`;
+  return `<div class="card"><h2>公式教材と参考書</h2>${officialItems}${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}${basis}</div>`;
 }
 /* ---------- 問題バンク（公式試験項目14章に沿ったオリジナル問題） ---------- */
 const CHAPTERS=["広報・PRの基本","企業経営と広報・PR","広報・PR活動のマネジメント","コミュニケーションの基礎理論","メディアリレーションズ","マーケティングの基礎理論","マーケティングと広報・PR","ブランドとマーケティング","CSR（企業の社会的責任）","インターナル・コミュニケーション","IR（インベスターリレーションズ）","グローバル広報","危機管理広報","行政・団体等の広報・PR"];

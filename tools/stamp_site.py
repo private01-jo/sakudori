@@ -194,6 +194,8 @@ def main():
             continue
         if not re.fullmatch(r"https://www\.amazon\.co\.jp/dp/[0-9X]{10}", b["url"]) or not b["url"].endswith(b["isbn10"]):
             sys.exit(f"Amazonリンクが /dp/ISBN-10 になっていない: {b['title']}")
+        if b.get("cover", "") and not b["cover"].startswith("https://"):
+            sys.exit(f"cover は https の画像URLか空にする: {b['title']}")
         if b.get("errataUrl") and not b["errataUrl"].startswith("https://"):
             sys.exit(f"正誤表のURLが https でない: {b['title']}")
 

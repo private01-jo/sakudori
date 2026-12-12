@@ -40,6 +40,7 @@
 - 書籍は tools/books.json で一元管理し、`python3 tools/stamp_site.py` で各アプリに反映する。Amazonリンクは /dp/ISBN-10 の直リンクで、url にはタグを書かない（stamp_site.py が ?tag= を付ける）。リンクは rel="sponsored noopener"・target="_blank"。全ページのフッターにアソシエイトの表示（stamp_site.py の ASSOCIATE_NOTE、ないとエラー）。価格・ランキング・レビューの星は表示しない
 - 公式教材は毎年版が変わる。PRプランナーのテキストは例年3〜4月頃、参考問題集は例年6〜7月頃に新版を確認する
 - 中小M&A検定の参考書（books.json の exam=ma-kentei）は2026年12月12日に掲載。「公式テキスト未刊行」の1行は試験の公式FAQ（https://www.ginken.biz/ma/question.html）が根拠なので、公式テキストが出たら差し替える。正誤表は errataUrl（出版社のPDF。ファイル名に日付が入るので、改訂されたらURLを更新する）
+- 表紙画像は使わない（Amazonの商品画像の保存は規約違反。版元ドットコム・openBD・出版社の利用許諾は2026年12月12日時点で確認できず、Creators API は適格販売の実績が要件）。代わりに各アプリの「本のカード」（紺地に朱の帯、書名・出版社・版を文字で組む。HTML/CSSのみ。84×128px で全冊そろえる。出版社名は10px・2行まで、書名は4行まで）。books.json の coverTitle（カード用の短い書名。副題を除くなど。空なら title）、coverEdition（カード上部の版。空なら edition）、cover（利用が認められた書影のURL。入れると画像に差し替わる。いまは空。https 以外は stamp_site.py がエラー）
 - 人気書籍は根拠（ランキング確認日）を明記し、紹介文はオリジナル。価格・順位・レビューは表示しない。年2回見直す
 
 ## マネタイズ方針
