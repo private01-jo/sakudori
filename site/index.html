@@ -290,9 +290,11 @@
   .sp-shu { background: #d9482e; }
   .sp-kinari { background: #f4f2ec; color: var(--navy); box-shadow: inset 2px 0 0 #fff, inset -3px 0 0 rgba(27,42,74,.12), inset 0 0 0 1px #d8d2c0; }
   .sp-gold { background: #d9a53c; color: var(--navy); }
-  .shelf-text { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px 16px; line-height: 1.6; }
-  .shelf-t { font-weight: 800; font-size: 1.02rem; letter-spacing: .03em; }
-  .shelf-d { font-size: .85rem; color: var(--muted); }
+  .shelf-text { display: flex; flex-direction: column; padding: 18px 20px 20px; line-height: 1.7; }
+  .shelf-t { font-weight: 800; font-size: 1.05rem; letter-spacing: .03em; }
+  .shelf-lead { margin-top: 8px; font-size: .98rem; font-weight: 700; color: var(--navy); line-height: 1.6; }
+  .shelf-d { margin-top: 4px; font-size: .85rem; color: var(--muted); line-height: 1.8; }
+  .shelf-count { margin-top: 12px; font-size: .78rem; font-weight: 700; color: var(--navy-soft); letter-spacing: .03em; }
   .shelf-arr { color: var(--shu); font-weight: 800; white-space: nowrap; }
   .shelf-nw { white-space: nowrap; }
   .shelf-link:focus-visible { outline: 3px solid var(--shu); outline-offset: 3px; }
@@ -300,9 +302,11 @@
     .shelf-link { flex-direction: row-reverse; }
     .shelf { flex: none; padding: 18px 40px 0 32px; border-left: 1px solid var(--line); }
     .shelf-row { gap: 0 4px; }
-    .shelf-text { flex: 1; justify-content: center; padding: 24px 32px; }
+    .shelf-text { flex: 1; justify-content: center; padding: 24px 36px; }
     .shelf-t { font-size: 1.25rem; }
-    .shelf-d { font-size: .95rem; }
+    .shelf-lead { margin-top: 10px; font-size: 1.1rem; }
+    .shelf-d { font-size: .92rem; }
+    .shelf-count { margin-top: 14px; font-size: .82rem; }
   }
   @media (hover: hover) {
     /* 本が手前に引き出される：少し上へ・少し大きく・影が濃く */
@@ -518,7 +522,7 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
       </article>
     <!--/CATALOG--></div>
     <!--BOOKS_BANNER-->
-    <a class="shelf-link" href="books/"><span class="shelf" aria-hidden="true"><span class="shelf-row"><span class="spine sp-navy" style="--h:186;--w:0;--i:0"><span class="sp-t"><span>広報・PR概説</span></span><span class="sp-p">同友館</span></span><span class="spine sp-shu" style="--h:204;--w:4;--i:1"><span class="sp-t"><span>広報・PR資格試験</span><span>参考問題集</span></span><span class="sp-p">同友館</span></span><span class="spine sp-navy" style="--h:178;--w:2;--i:2"><span class="sp-t"><span>いちばんやさしい</span><span>ITパスポート</span></span><span class="sp-p">SBクリエイティブ</span></span><span class="spine sp-kinari" style="--h:210;--w:0;--i:3"><span class="sp-t"><span>キタミ式イラストIT塾</span><span>ITパスポート</span></span><span class="sp-p">技術評論社</span></span><span class="spine sp-navy2" style="--h:194;--w:3;--i:4"><span class="sp-t"><span>かやのき先生の</span><span>ITパスポート教室</span></span><span class="sp-p">技術評論社</span></span><span class="spine sp-gold" style="--h:172;--w:1;--i:5"><span class="sp-t"><span>中小M&amp;A実務の基本</span></span><span class="sp-p">税務経理協会</span></span><span class="spine sp-navy" style="--h:200;--w:4;--i:6"><span class="sp-t"><span>中小企業M&amp;A</span><span>マニュアルQ&amp;A</span></span><span class="sp-p">中央経済社</span></span></span></span><span class="shelf-text"><span class="shelf-t">試験別 参考書ガイド</span><span class="shelf-d">公式教材と参考書を、<span class="shelf-nw">試験ごとにまとめました<span class="shelf-arr" aria-hidden="true"> →</span></span></span></span></a>
+    <a class="shelf-link" href="books/"><span class="shelf" aria-hidden="true"><span class="shelf-row"><span class="spine sp-navy" style="--h:186;--w:0;--i:0"><span class="sp-t"><span>広報・PR概説</span></span><span class="sp-p">同友館</span></span><span class="spine sp-shu" style="--h:204;--w:4;--i:1"><span class="sp-t"><span>広報・PR資格試験</span><span>参考問題集</span></span><span class="sp-p">同友館</span></span><span class="spine sp-navy" style="--h:178;--w:2;--i:2"><span class="sp-t"><span>いちばんやさしい</span><span>ITパスポート</span></span><span class="sp-p">SBクリエイティブ</span></span><span class="spine sp-kinari" style="--h:210;--w:0;--i:3"><span class="sp-t"><span>キタミ式イラストIT塾</span><span>ITパスポート</span></span><span class="sp-p">技術評論社</span></span><span class="spine sp-navy2" style="--h:194;--w:3;--i:4"><span class="sp-t"><span>かやのき先生の</span><span>ITパスポート教室</span></span><span class="sp-p">技術評論社</span></span><span class="spine sp-gold" style="--h:172;--w:1;--i:5"><span class="sp-t"><span>中小M&amp;A実務の基本</span></span><span class="sp-p">税務経理協会</span></span><span class="spine sp-navy" style="--h:200;--w:4;--i:6"><span class="sp-t"><span>中小企業M&amp;A</span><span>マニュアルQ&amp;A</span></span><span class="sp-p">中央経済社</span></span></span></span><span class="shelf-text"><span class="shelf-t">試験別 参考書ガイド</span><span class="shelf-lead">どの本から始めればいいか、<span class="shelf-nw">迷ったときに。</span></span><span class="shelf-d">公式テキストの有無や、どんな人に向く本かを、試験ごとにまとめました。</span><span class="shelf-count">3試験・7冊を掲載<span class="shelf-arr" aria-hidden="true"> →</span></span></span></a>
     <!--/BOOKS_BANNER-->
 
     <h2 class="section-title">近日対応予定</h2>
@@ -649,13 +653,14 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
       <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-13">2026年12月13日</time><!--/LASTMOD--></p>
       <!--UPDATES-->
       <ul class="update-list">
+        <li><time datetime="2026-12-13">2026年12月13日</time>トップの「試験別 参考書ガイド」の入口に、どんな内容をまとめたページかの説明と、掲載している試験数・冊数を追加</li>
         <li><time datetime="2026-12-13">2026年12月13日</time>トップページをすっきり見やすく整理（資格の紹介はカードから開く形に、よくある質問は質問を押すと答えが開く形に、更新情報は最新3件を表示。PCの広い画面では試験カタログを3列に）。試験の詳細の開閉をなめらかにし、参考書ガイドへの入口を本の背表紙が並ぶ本棚風のバナーに。全ページに画面上部へ戻るボタンを追加</li>
         <li><time datetime="2026-12-13">2026年12月13日</time>すべてのページの左上からトップに戻れるようにし、練習モードで正解したときに紙吹雪の演出を追加。参考書は本のカードと書名からもAmazonのページを開けるように</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>新しいページ「試験別 参考書ガイド」を公開。試験ごとに公式教材と参考書、教材選びのポイントをまとめました</li>
       </ul>
       <details class="update-more">
-        <summary>すべて見る（ほか24件）</summary>
+        <summary>すべて見る（ほか25件）</summary>
         <ul class="update-list">
+          <li><time datetime="2026-12-12">2026年12月12日</time>新しいページ「試験別 参考書ガイド」を公開。試験ごとに公式教材と参考書、教材選びのポイントをまとめました</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>各試験の参考書の紹介に、書名・出版社・版を文字で組んだ「本のカード」を追加（PRプランナーは公式教材も同じ形で掲載）</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>中小M&amp;A検定のページに参考書を2冊追加（公式テキストは未刊行である旨と、正誤表へのリンクもあわせて掲載）</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>Amazonアソシエイト・プログラムに参加。書籍の紹介リンクと全ページのフッターにその旨を表示し、プライバシーポリシーを改定</li>

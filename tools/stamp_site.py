@@ -207,6 +207,7 @@ def book_cover_html(b):
 
 # 背表紙の色（紺を基本に、朱・生成り・金を少し混ぜる）と高さ・幅（本棚らしく少しずつ変える）。7冊を超えたら繰り返す
 SPINE_STYLES = [("navy", 186, 0), ("shu", 204, 4), ("navy", 178, 2), ("kinari", 210, 0), ("navy2", 194, 3), ("gold", 172, 1), ("navy", 200, 4)]
+BANNER_NG = r"人気|おすすめ|オススメ|売れ筋|ランキング"  # トップの参考書バナーで使わない言葉
 SPINE_MAX = 11  # 背の1行の文字数の上限（英数字は0.6文字で数える）。超えたら books.json の spineLines で行を分ける
 
 
@@ -229,10 +230,17 @@ def books_banner(books):
         t = "".join(f'<span>{esc(ln)}</span>' for ln in spine_lines(b))
         spines += (f'<span class="spine sp-{color}" style="--h:{h};--w:{w};--i:{i}">'
                    f'<span class="sp-t">{t}</span><span class="sp-p">{esc(b["publisher"])}</span></span>')
+    listed = [x for x in books if x["kind"] != "note"]
+    n_exams, n_books = len({x["exam"] for x in listed}), len(listed)
+    text = ('<span class="shelf-text"><span class="shelf-t">試験別 参考書ガイド</span>'
+            '<span class="shelf-lead">どの本から始めればいいか、<span class="shelf-nw">迷ったときに。</span></span>'
+            '<span class="shelf-d">公式テキストの有無や、どんな人に向く本かを、試験ごとにまとめました。</span>'
+            f'<span class="shelf-count">{n_exams}試験・{n_books}冊を掲載<span class="shelf-arr" aria-hidden="true"> →</span></span></span>')
+    if re.search(BANNER_NG, text):
+        sys.exit("参考書ガイドのバナーに根拠を示せない言葉（人気・おすすめ・売れ筋など）がある")
     return ('\n    <a class="shelf-link" href="books/">'
             f'<span class="shelf" aria-hidden="true"><span class="shelf-row">{spines}</span></span>'
-            '<span class="shelf-text"><span class="shelf-t">試験別 参考書ガイド</span>'
-            '<span class="shelf-d">公式教材と参考書を、<span class="shelf-nw">試験ごとにまとめました<span class="shelf-arr" aria-hidden="true"> →</span></span></span></span></a>\n    ')
+            + text + '</a>\n    ')
 
 
 def guide_book_html(b, tag):
