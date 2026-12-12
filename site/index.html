@@ -29,7 +29,9 @@
     --ink: #1b2a4a;
     --muted: #5b6478;
     --line: #dcd8cc;
+    --section-gap: 32px; /* セクション見出しの上の余白（「近日対応予定」・各試験の紹介・更新情報で共通） */
   }
+  @media (min-width: 760px) { :root { --section-gap: 48px; } }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -59,6 +61,7 @@
   .lastmod { margin: 8px 0 0; font-size: .75rem; opacity: .7; }
 
   main { padding: 24px 16px 40px; }
+  .grid + .section-title { margin-top: var(--section-gap); }
   .section-title {
     font-size: 1rem;
     font-weight: 700;
@@ -147,7 +150,7 @@
     text-align: center;
   }
   footer p { margin: 2px 0; opacity: .9; }
-  .updates { margin-top: 40px; }
+  .updates { margin-top: var(--section-gap); }
   .updated { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
   .update-list {
     list-style: none; margin: 0; padding: 14px 18px;
@@ -163,7 +166,7 @@
   .update-more[open] summary { margin-bottom: 6px; }
   .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
   .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
-  .intro { margin-top: 40px; }
+  .intro { margin-top: var(--section-gap); }
   .intro-body {
     background: var(--paper);
     border: 1px solid var(--line);
