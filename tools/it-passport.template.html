@@ -505,7 +505,8 @@ function tick(){
    - 「○ 正解！」が画面に全部見えてから弾ける（回答後に解説へスクロールしている途中、画面の外で弾けて見えない、ということがないように）。
      3秒たっても見えなければ出さない
    - canvas はページ上の位置（position:absolute）に置くので、スクロール中も「○ 正解！」の文字と一緒に動く
-   - 発射点が画面の端に近い（スマホでは「○ 正解！」が左寄り）ときは、左右とも同じだけ横の広がりを縮め、片側だけ画面の外へ消えないようにする
+   - 左右の広がりはスマホもPCも同じ（左右均等な角度・速さ）。スマホでは「○ 正解！」が左寄りなので左側の一部は画面の外へ出るが、
+     canvas は画面の幅の中に置いて切り取るので、横スクロールは出ない
    - 小さな canvas（幅は最大420px・画面幅まで、高さ320px）だけに描く。画面全体は覆わず、pointer-events:none でタップも邪魔しない
    - 連続で正解したら前の演出を止めて描き直す（canvas は常に1枚・粒は36個まで）。画面を切り替えると止まる（render・home が stop を呼ぶ）
    - prefers-reduced-motion がオンなら何もしない。音は出さない。外部ライブラリなし */
@@ -541,13 +542,11 @@ const Confetti=(()=>{
     document.body.appendChild(cv);
     const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
     const sx=cx-left,sy=OY,ps=[];
-    /* 左右均等に見せる：発射点から画面の端までが近い側に合わせて、左右とも同じだけ横の広がりを縮める（横に最大約220px飛ぶ） */
-    const room=Math.min(cx,vw-cx)-6,fx=Math.max(0.25,Math.min(1,room/220));
     for(let i=0;i<N;i++){
       /* 左右均等：上向き±75°の扇を左右交互に同じ数ずつ、少しだけ揺らして配る */
       const k=Math.floor(i/2)/(N/2-1),side=i%2?1:-1;
       const a=(-90+side*(8+k*67)+(Math.random()*8-4))*Math.PI/180,v=240+Math.random()*240;/* px/秒 */
-      ps.push({x:sx,y:sy,vx:Math.cos(a)*v*fx,vy:Math.sin(a)*v,w:5+Math.random()*4,h:3+Math.random()*3,
+      ps.push({x:sx,y:sy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*4,h:3+Math.random()*3,
         rot:Math.random()*Math.PI,vr:(Math.random()-.5)*14,c:COLORS[i%COLORS.length],ph:Math.random()*6});
     }
     let t0=0,prev=0;
