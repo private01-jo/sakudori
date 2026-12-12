@@ -137,6 +137,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .bc-band span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .bc-foot{position:absolute;left:11px;right:6px;bottom:4px;height:2px;background:rgba(255,255,255,.35)}
 .book-b{flex:1;min-width:0}
+.books-more{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;text-align:right}
+.books-more a{color:var(--navy2);font-weight:700}
 .book:first-of-type{border-top:none;padding-top:4px}
 .book-target{display:inline-block;font-size:10.5px;font-weight:700;line-height:1.4;padding:1px 8px;border-radius:999px;margin-bottom:4px;background:#e8edf5;color:var(--navy)}
 .book-target.new{background:#fde9e7;color:#b8322b}
@@ -177,7 +179,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <div class="wrap" id="app"></div>
 
 <footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。中小企業M&amp;A実務能力・倫理検定試験の主催者（中小企業庁）とも関係ありません。問題はすべてサクッとドリルのオリジナルです。<br>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。
-  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
+  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../books/">参考書ガイド</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
 </footer>
 
 <script>
@@ -206,7 +208,7 @@ function popularBooksCard(){
   const list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
   if(!list.length&&!notes.length)return '';
   const items=list.map(b=>`<div class="book">${bookCover(b)}<div class="book-b"><div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div><div class="book-p">${escB(b.publisher)}</div>${b.blurb?`<p>${escB(b.blurb)}</p>`:''}${b.errataUrl?`<p class="book-errata"><a href="${escB(b.errataUrl)}" target="_blank" rel="noopener">${escB(b.errataText||'正誤表')}</a></p>`:''}<a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a></div></div>`).join('');
-  return `<div class="card"><h2>参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}</div>`;
+  return `<div class="card"><h2>参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}<p class="books-more"><a href="../books/">ほかの試験の参考書も見る</a></p></div>`;
 }
 /* ---------- 問題データ（サクッとドリルのオリジナル問題。data/ma-kentei/questions.json を build_ma_kentei.py が埋め込む） ----------
    id:問題ID s:科目(J/Z/H/R) t:論点 q:問題文 o:選択肢(1〜4) a:正解index e:解説 b:根拠 c:組合せ形式 k:禁忌肢index kx:禁忌肢の理由 */

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>試験別 参考書ガイド｜サクッとドリル</title>
+<meta name="description" content="PRプランナー、ITパスポート、中小M&amp;A検定の公式教材と参考書を、試験ごとにまとめました。公式教材の有無と教材選びのポイント、どんな人に向く本かを紹介します。">
+<!--HEAD_META-->
+<link rel="canonical" href="https://ukaru.upapp.jp/books/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="サクッとドリル">
+<meta property="og:title" content="試験別 参考書ガイド｜サクッとドリル">
+<meta property="og:description" content="PRプランナー、ITパスポート、中小M&amp;A検定の公式教材と参考書を、試験ごとにまとめました。公式教材の有無と教材選びのポイント、どんな人に向く本かを紹介します。">
+<meta property="og:url" content="https://ukaru.upapp.jp/books/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ukaru.upapp.jp/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="サクッとドリル：PRプランナー1次試験対策アプリの問題画面">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD_META-->
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-soft: #2c3d63;
+    --shu: #e8554d;
+    --gold: #d9a53c;
+    --kinari: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #1b2a4a;
+    --muted: #5b6478;
+    --line: #dcd8cc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--kinari);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--navy-soft); }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header {
+    background: var(--navy);
+    color: var(--kinari);
+    padding: 20px 20px 18px;
+    border-bottom: 4px solid var(--shu);
+  }
+  .site-name { font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--kinari); text-decoration: none; }
+  .site-name .dot { color: var(--shu); }
+  main { padding: 24px 16px 40px; }
+  h1 {
+    font-size: 1.3rem;
+    margin: 0 0 16px;
+    padding-left: 10px;
+    border-left: 4px solid var(--shu);
+    line-height: 1.5;
+  }
+  .lead { font-size: .95rem; margin: 0 0 10px; }
+  .lastmod { font-size: .75rem; color: var(--muted); margin: -8px 0 16px; }
+  .disclose { font-size: .8rem; color: var(--muted); margin: 0 0 18px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .toc a { display: inline-block; font-size: .82rem; font-weight: 700; text-decoration: none; color: var(--navy); background: var(--paper); border: 1.5px solid var(--navy); border-radius: 999px; padding: 4px 12px; line-height: 1.5; }
+  .exam {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 18px 10px;
+    margin-bottom: 24px;
+    scroll-margin-top: 12px;
+  }
+  .exam h2 { font-size: 1.1rem; margin: 0 0 8px; color: var(--navy); line-height: 1.5; }
+  .exam h2::before { content: "■ "; color: var(--shu); font-size: .8em; }
+  .points { font-size: .92rem; margin: 0 0 6px; }
+  .src { font-size: .75rem; color: var(--muted); margin: 0 0 10px; }
+  .src a { color: var(--muted); }
+  .sub { font-size: .8rem; font-weight: 800; color: var(--muted); letter-spacing: .06em; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+  .drill { margin: 6px 0 12px; font-size: .85rem; }
+  .drill a { font-weight: 700; }
+  /* 本のカード（各アプリと同じ。紺地に朱の帯、書名・出版社・版を文字で組む。books.json の cover があれば画像） */
+  .book { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px dashed var(--line); }
+  .sub + .book { border-top: none; }
+  .book-cover { flex: 0 0 84px; position: relative; width: 84px; height: 128px; border-radius: 3px 6px 6px 3px; background: var(--navy); color: #fff; overflow: hidden; box-shadow: inset 5px 0 0 rgba(0,0,0,.22), 0 2px 6px rgba(27,42,74,.25); display: flex; flex-direction: column; padding: 9px 7px 0 11px; line-height: 1.35; }
+  .book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bc-ed { font-size: 8.5px; font-weight: 700; line-height: 1.2; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 10px; }
+  .bc-t { margin-top: 5px; font-size: 10px; font-weight: 800; line-height: 1.35; letter-spacing: .01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; }
+  .bc-band { position: absolute; left: 5px; right: 0; bottom: 12px; min-height: 18px; background: #d9482e; display: flex; align-items: center; padding: 3px 4px 3px 6px; font-size: 10px; letter-spacing: -.02em; font-weight: 700; line-height: 1.15; }
+  .bc-band span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .bc-foot { position: absolute; left: 11px; right: 6px; bottom: 4px; height: 2px; background: rgba(255,255,255,.35); }
+  .book-b { flex: 1; min-width: 0; }
+  .book-label { display: inline-block; font-size: 10.5px; font-weight: 700; line-height: 1.4; padding: 1px 8px; border-radius: 999px; margin-bottom: 4px; background: #e8edf5; color: var(--navy); }
+  .book-label.new { background: #fde9e7; color: #b8322b; }
+  .book-label.official { background: var(--navy); color: #fff; }
+  .book-t { font-weight: 800; color: var(--navy); font-size: .95rem; line-height: 1.55; margin: 0; }
+  .book-p { font-size: .75rem; color: var(--muted); margin: 2px 0 0; }
+  .book-d { font-size: .88rem; line-height: 1.8; margin: 6px 0; }
+  .book-l { font-size: .85rem; font-weight: 600; margin: 4px 0 0; }
+  @media (min-width: 760px) {
+    header { padding: 24px 24px 20px; }
+    main { padding: 36px 24px 56px; }
+    .exam { padding: 28px 32px 14px; }
+    .book { gap: 20px; }
+  }
+  footer {
+    background: var(--navy);
+    color: var(--kinari);
+    font-size: .8rem;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  footer p { margin: 2px 0; opacity: .9; }
+  .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+</style>
+<!--BOOKS_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "試験別 参考書ガイド", "url": "https://ukaru.upapp.jp/books/", "numberOfItems": 7, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Book", "name": "中小M&A実務の基本　事前相談からDD、最終契約、リスクマネジメントまで", "isbn": "9784419073282", "publisher": {"@type": "Organization", "name": "税務経理協会"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Book", "name": "買い手の視点からみた中小企業M&AマニュアルQ&A〈第3版〉", "isbn": "9784502544217", "publisher": {"@type": "Organization", "name": "中央経済社"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Book", "name": "広報・PR概説", "isbn": "9784496058233", "publisher": {"@type": "Organization", "name": "同友館"}, "bookEdition": "2026年度版"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Book", "name": "広報・PR資格試験 参考問題集", "isbn": "9784496058424", "publisher": {"@type": "Organization", "name": "同友館"}, "bookEdition": "2026年度版"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Book", "name": "いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集", "isbn": "9784815638207", "publisher": {"@type": "Organization", "name": "SBクリエイティブ"}, "bookEdition": "令和8年度"}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Book", "name": "キタミ式イラストIT塾 ITパスポート", "isbn": "9784297152994", "publisher": {"@type": "Organization", "name": "技術評論社"}, "bookEdition": "令和08年"}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Book", "name": "イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室", "isbn": "9784297160876", "publisher": {"@type": "Organization", "name": "技術評論社"}, "bookEdition": "令和09年"}}]}</script><!--/BOOKS_LD-->
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "試験別 参考書ガイド｜サクッとドリル", "url": "https://ukaru.upapp.jp/books/", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="site-name" href="../">サクッとドリル<span class="dot">.</span></a></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>試験別 参考書ガイド</h1>
+    <p class="lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></p>
+    <p class="lead">サクッとドリルで扱っている試験ごとに、公式教材と市販の参考書をまとめました。書名・版・出版社は、実施団体や出版社のページなどで確かめています。紹介文はサクッとドリルのオリジナルです。</p>
+    <p class="disclose">本のリンクはAmazonのアソシエイトリンクです。価格・順位・レビューは載せていません。本の選び方は<a href="../editorial-policy/#books">編集方針</a>に書いています。表紙の画像は使わず、書名と出版社を文字で組んだカードで紹介しています。</p>
+<!--BOOKS_GUIDE-->
+    <ul class="toc"><li><a href="#ma-kentei">中小企業M&amp;A実務能力・倫理検定試験</a></li><li><a href="#pr-planner">PRプランナー資格認定検定試験（1次）</a></li><li><a href="#it-passport">ITパスポート試験</a></li></ul>
+    <section class="exam" id="ma-kentei">
+      <h2>中小企業M&amp;A実務能力・倫理検定試験</h2>
+      <p class="points">中小企業庁による公式テキストや問題集はありません。試験の公式FAQは、中小M&amp;Aガイドラインと「使命、倫理・行動規範、知識スキルマップ」も参照するよう案内しています。受検案内では、倫理・行動規範の科目は正答率70％未満（ほかの3科目は50％未満）で不合格となる目安が示され、禁忌肢もあるため、この科目は本に加えてガイドラインとスキルマップの原文にもあたっておくと確実です。</p>
+      <p class="src">出典：<a href="https://www.ginken.biz/ma/question.html" target="_blank" rel="noopener">試験の公式FAQ</a>／<a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken/guide.pdf" target="_blank" rel="noopener">受検案内（PDF）</a></p>
+      <p class="drill"><a href="../ma-kentei/">この試験のドリルを開く</a></p>
+      <p class="sub">参考書</p>
+      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed"></div><div class="bc-t">中小M&amp;A実務の基本</div><div class="bc-band"><span>税務経理協会</span></div><div class="bc-foot"></div></div><div class="book-b"><h3 class="book-t">中小M&amp;A実務の基本　事前相談からDD、最終契約、リスクマネジメントまで</h3><p class="book-p">税務経理協会</p><p class="book-d">この検定に対応すると出版社が明記している、今のところ唯一の市販書です。中小M&amp;Aガイドライン（第3版）とスキルマップをもとに、4科目すべてを扱っています。試験範囲と章の対応表が付いているので、ドリルで間違えた分野を本で確かめる使い方に向いています。</p><p class="book-l"><a href="https://hondana-storage.s3.amazonaws.com/112/files/%E6%AD%A3%E8%AA%A4%E8%A1%A8%EF%BC%8820261119%EF%BC%897328%E4%B8%AD%E5%B0%8FM%26A%E5%AE%9F%E5%8B%99%E3%81%AE%E5%9F%BA%E6%9C%AC.pdf" target="_blank" rel="noopener">正誤表（税務経理協会・PDF）</a></p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4419073284?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『中小M&amp;A実務の基本』をAmazonで見る</a></p></div></div>
+      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">第3版</div><div class="bc-t">中小企業M&amp;AマニュアルQ&amp;A</div><div class="bc-band"><span>中央経済社</span></div><div class="bc-foot"></div></div><div class="book-b"><h3 class="book-t">買い手の視点からみた中小企業M&amp;AマニュアルQ&amp;A〈第3版〉</h3><p class="book-p">中央経済社</p><p class="book-d">ガイドライン第3版の概要から、基本合意、DD、最終契約、PMIまでをQ&amp;A形式で追える一冊です。M&amp;A実務と法務の流れをつかみたい人に向いています。買い手側の視点で書かれているので、『中小M&amp;A実務の基本』とあわせて読むと理解が深まります。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4502544213?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『買い手の視点からみた中小企業M&amp;AマニュアルQ&amp;A〈第3版〉』をAmazonで見る</a></p></div></div>
+    </section>
+    <section class="exam" id="pr-planner">
+      <h2>PRプランナー資格認定検定試験（1次）</h2>
+      <p class="points">1次試験には、日本パブリックリレーションズ協会の公式テキスト『広報・PR概説』と、協会編の公式参考問題集があります。どちらも「2026年度版」のように年度ごとの版で出ています。公式教材のほかには、個人で出版された問題集がいくつかあるだけで、出版社から出ている、この試験に絞った対策書は見つかりませんでした（2026年12月11日、Amazonで確認）。</p>
+      <p class="src">出典：<a href="https://pr-shikaku.prsj.or.jp/" target="_blank" rel="noopener">PRプランナー資格制度（公式サイト）</a></p>
+      <p class="drill"><a href="../pr-planner/">この試験のドリルを開く</a></p>
+      <p class="sub">公式教材</p>
+      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">2026年度版</div><div class="bc-t">広報・PR概説</div><div class="bc-band"><span>同友館</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label official">公式教材</span> </div><h3 class="book-t">2026年度版 広報・PR概説</h3><p class="book-p">同友館</p><p class="book-d">日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22" target="_blank" rel="sponsored noopener">公式テキスト『2026年度版 広報・PR概説』をAmazonで見る</a></p></div></div>
+      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">2026年度版</div><div class="bc-t">広報・PR資格試験 参考問題集</div><div class="bc-band"><span>同友館</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label official">公式教材</span> </div><h3 class="book-t">2026年度版 広報・PR資格試験 参考問題集</h3><p class="book-p">同友館</p><p class="book-d">日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22" target="_blank" rel="sponsored noopener">公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る</a></p></div></div>
+    </section>
+    <section class="exam" id="it-passport">
+      <h2>ITパスポート試験</h2>
+      <p class="points">IPAが指定する公式テキストはありません。ITパスポート試験は2027年度から新しい試験制度に移行する予定なので、2027年3月までの現行試験向けか、2027年度からの新試験向けかを、受ける時期に合わせて選びます。</p>
+      <p class="src">出典：<a href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener">ITパスポート試験（IPA公式サイト）</a></p>
+      <p class="drill"><a href="../it-passport/">この試験のドリルを開く</a></p>
+      <p class="sub">参考書</p>
+      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和8年度</div><div class="bc-t">いちばんやさしい ITパスポート</div><div class="bc-band"><span>SBクリエイティブ</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label">現行試験（2027年3月まで）向け</span></div><h3 class="book-t">令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集</h3><p class="book-p">SBクリエイティブ</p><p class="book-d">ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る</a></p></div></div>
+      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和08年</div><div class="bc-t">キタミ式イラストIT塾 ITパスポート</div><div class="bc-band"><span>技術評論社</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label">現行試験（2027年3月まで）向け</span></div><h3 class="book-t">令和08年 キタミ式イラストIT塾 ITパスポート</h3><p class="book-p">技術評論社</p><p class="book-d">ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る</a></p></div></div>
+      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和09年</div><div class="bc-t">かやのき先生のITパスポート教室</div><div class="bc-band"><span>技術評論社</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label new">新試験（2027年度〜）向け</span></div><h3 class="book-t">令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室</h3><p class="book-p">技術評論社</p><p class="book-d">2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る</a></p></div></div>
+    </section>
+    <!--/BOOKS_GUIDE-->
+  </div>
+</main>
+
+<footer>
+  <p>本サイトは各試験の実施団体とは無関係の非公式学習サイトです。</p>
+  <p>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。</p>
+  <nav class="foot-nav" aria-label="サイト情報">
+    <a href="../">トップ</a><a href="../books/">参考書ガイド</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a>
+  </nav>
+</footer>
+</body>
+</html>

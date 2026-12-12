@@ -62,6 +62,11 @@
 
   main { padding: 24px 16px 40px; }
   .grid + .section-title { margin-top: var(--section-gap); }
+  .guide-link + .section-title { margin-top: var(--section-gap); }
+  .guide-link { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; padding: 12px 40px 12px 16px; background: #fff; border: 1.5px solid var(--navy); border-radius: 12px; text-decoration: none; color: var(--navy); position: relative; line-height: 1.5; }
+  .guide-link::after { content: "→"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--shu); }
+  .guide-link-t { font-weight: 800; font-size: .95rem; }
+  .guide-link-d { font-size: .78rem; color: #5b6478; }
   .section-title {
     font-size: 1rem;
     font-weight: 700;
@@ -388,6 +393,7 @@
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>CBT方式で随時実施（2026年12月28日〜2027年1月下旬は一時休止。2027年度から新試験制度に移行予定）</dd></div><div><dt>申込期間</dt><dd>随時（休止明けの申込受付は2027年1月中旬以降に開始予定）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／100問／120分</dd></div><div><dt>合格基準</dt><dd>総合評価点600点以上、かつ分野別評価点がそれぞれ300点以上（いずれも1,000点満点）</dd></div><div><dt>受験料</dt><dd>7,500円（税込）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月11日時点</p><div class="actions"><a class="btn btn-ghost" href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
       </article>
     <!--/CATALOG--></div>
+    <a class="guide-link" href="books/"><span class="guide-link-t">試験別 参考書ガイド</span><span class="guide-link-d">公式教材の有無と、試験ごとの参考書をまとめています</span></a>
 
     <h2 class="section-title">近日対応予定</h2>
     <div class="grid" id="upcoming-list"><!--UPCOMING-->
@@ -507,15 +513,16 @@
       <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></p>
       <!--UPDATES-->
       <ul class="update-list">
+        <li><time datetime="2026-12-12">2026年12月12日</time>新しいページ「試験別 参考書ガイド」を公開。試験ごとに公式教材と参考書、教材選びのポイントをまとめました</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>各試験の参考書の紹介に、書名・出版社・版を文字で組んだ「本のカード」を追加（PRプランナーは公式教材も同じ形で掲載）</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>中小M&amp;A検定のページに参考書を2冊追加（公式テキストは未刊行である旨と、正誤表へのリンクもあわせて掲載）</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>Amazonアソシエイト・プログラムに参加。書籍の紹介リンクと全ページのフッターにその旨を表示し、プライバシーポリシーを改定</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>トップの「近日対応予定」のカードで、開始時期と情報確認日の表示を整理（重複していた確認日を1回に）</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>トップの中小M&amp;A検定のカードに申込締切（2026年12月25日）を表示。資格カードのタグの表記と見た目を調整</li>
       </ul>
       <details class="update-more">
-        <summary>すべて見る（ほか19件）</summary>
+        <summary>すべて見る（ほか20件）</summary>
         <ul class="update-list">
+          <li><time datetime="2026-12-12">2026年12月12日</time>トップの中小M&amp;A検定のカードに申込締切（2026年12月25日）を表示。資格カードのタグの表記と見た目を調整</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>中小M&amp;A検定の倫理・行動規範の問題を、中小企業庁のスキルマップ（使命、倫理・行動規範、知識スキルマップ）と照らし合わせて見直し、3問（MA-T05・MA-B18・MA-B19）の問題文・選択肢・解説を修正。倫理・行動規範の全14問の根拠にスキルマップのページと項目番号を追加（正解番号の変更はなし）</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>トップページを見やすく改善（途中まで解いた試験を「前回の続きから」で再開できるように。資格カードに区分・問題数・問題の種類・次の試験日をそろえて表示し、スマホでは最初の画面から資格を選べるように）</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>中小企業M&amp;A実務能力・倫理検定試験の対策アプリを公開（オリジナル60問。中小M&amp;Aガイドラインの根拠ページつきの解説、本番と同じ60問・120分の模擬試験、科目別の足切りの目安と禁忌肢を選んだ数の表示）</li>
@@ -547,7 +554,7 @@
   <p>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。</p>
   <p>試験情報は各カードの確認日時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
   <nav class="foot-nav" aria-label="サイト情報">
-    <a href="./">トップ</a><a href="editorial-policy/">編集方針</a><a href="about/">運営者情報</a><a href="privacy/">プライバシーポリシー</a>
+    <a href="./">トップ</a><a href="books/">参考書ガイド</a><a href="editorial-policy/">編集方針</a><a href="about/">運営者情報</a><a href="privacy/">プライバシーポリシー</a>
   </nav>
 </footer>
 

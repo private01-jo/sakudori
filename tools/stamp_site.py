@@ -14,6 +14,8 @@
   <!--HEAD_META-->…<!--/HEAD_META-->  canonical と OGP（title・description から作る。全ページ）
   <!--CATALOG-->…<!--/CATALOG-->      トップの試験カタログ（JavaScriptなしで読める静的HTML。問題数はアプリのビルド後に数えて入れる）
   <!--UPCOMING-->…<!--/UPCOMING-->    トップの近日対応予定
+  <!--BOOKS_GUIDE-->…<!--/BOOKS_GUIDE-->  参考書ガイド（site/books/）の本文。books.json から試験ごと（catalog.json の順）に作る
+  <!--BOOKS_LD-->…<!--/BOOKS_LD-->        参考書ガイドの JSON-LD（ItemList）
 あわせて site/sitemap.xml を PAGES から作り直す。
 
 使い方: python3 tools/stamp_site.py
@@ -39,6 +41,7 @@ PAGES = [
     ("tools/it-passport.template.html", SITE_URL + "it-passport/", "it-passport"),
     ("tools/ma-kentei.template.html", SITE_URL + "ma-kentei/", "ma-kentei"),
     ("site/it-strategist/index.html", SITE_URL + "it-strategist/", "article"),
+    ("site/books/index.html", SITE_URL + "books/", "books"),
     ("site/editorial-policy/index.html", SITE_URL + "editorial-policy/", "static"),
     ("site/about/index.html", SITE_URL + "about/", "static"),
     ("site/privacy/index.html", SITE_URL + "privacy/", "static"),
@@ -172,6 +175,83 @@ def upcoming_card(u):
       </article>"""
 
 
+# 参考書ガイドに使わない言葉（根拠を示せないため）。価格・星も出さない
+BOOKS_GUIDE_NG = re.compile(r"売れ筋|人気|ランキング|[￥¥]\s?\d|円（税|★|☆")
+
+
+def book_cover_html(b):
+    """本のカード（各アプリの bookCover() と同じ見た目）。cover があれば画像"""
+    if b.get("cover"):
+        return f'<div class="book-cover" aria-hidden="true"><img src="{esc(b["cover"])}" alt="" width="84" height="128" loading="lazy"></div>'
+    return ('<div class="book-cover" aria-hidden="true">'
+            f'<div class="bc-ed">{esc(b.get("coverEdition") or b.get("edition") or "")}</div>'
+            f'<div class="bc-t">{esc(b.get("coverTitle") or b["title"])}</div>'
+            f'<div class="bc-band"><span>{esc(b["publisher"])}</span></div><div class="bc-foot"></div></div>')
+
+
+def guide_book_html(b, tag):
+    """参考書ガイドの1冊。紹介文がない公式教材は、根拠（basis）の最初の一文を出す"""
+    labels = ""
+    if b["kind"] == "official":
+        labels += '<span class="book-label official">公式教材</span> '
+    if b.get("target"):
+        labels += f'<span class="book-label{" new" if "新試験" in b["target"] else ""}">{esc(b["target"])}</span>'
+    desc = b.get("blurb") or (b.get("basis", "").split("。")[0] + "。" if b.get("basis") else "")
+    errata = (f'<p class="book-l"><a href="{esc(b["errataUrl"])}" target="_blank" rel="noopener">{esc(b.get("errataText") or "正誤表")}</a></p>'
+              if b.get("errataUrl") else "")
+    name = (b["edition"] + " " if b.get("edition") else "") + b["title"]
+    return (f'\n      <div class="book">{book_cover_html(b)}<div class="book-b">'
+            + (f"<div>{labels}</div>" if labels else "")
+            + f'<h3 class="book-t">{esc(name)}</h3><p class="book-p">{esc(b["publisher"])}</p>'
+            + (f'<p class="book-d">{esc(desc)}</p>' if desc else "")
+            + errata
+            + f'<p class="book-l"><a href="{esc(b["url"])}?tag={tag}" target="_blank" rel="sponsored noopener">{esc(b["linkText"])}</a></p>'
+            + "</div></div>")
+
+
+def books_guide(books, guides, catalog, tag):
+    """参考書ガイドの本文と ItemList。試験の並びは catalog.json の exams の順、各試験は公式教材 → 参考書"""
+    toc, secs, items = [], [], []
+    for e in catalog["exams"]:
+        slug = e["appUrl"].strip("/")
+        mine = [b for b in books if b["exam"] == slug and b["kind"] != "note"]
+        if not mine:
+            continue
+        g = guides.get(slug)
+        if not g:
+            sys.exit(f"books.json の examGuides に {slug} がない")
+        mine.sort(key=lambda b: 0 if b["kind"] == "official" else 1)
+        toc.append(f'<li><a href="#{slug}">{esc(e["name"])}</a></li>')
+        src = "／".join(f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["label"])}</a>' for x in g.get("sources", []))
+        body = "".join(guide_book_html(b, tag) for b in mine)
+        n_off = sum(b["kind"] == "official" for b in mine)
+        head = ""
+        if n_off:
+            head = '\n      <p class="sub">公式教材</p>'
+            body = head + "".join(guide_book_html(b, tag) for b in mine if b["kind"] == "official")
+            if len(mine) > n_off:
+                body += '\n      <p class="sub">参考書</p>' + "".join(guide_book_html(b, tag) for b in mine if b["kind"] != "official")
+        else:
+            body = '\n      <p class="sub">参考書</p>' + body
+        secs.append(f'\n    <section class="exam" id="{slug}">\n      <h2>{esc(e["name"])}</h2>'
+                    f'\n      <p class="points">{esc(g["points"])}</p>'
+                    + (f'\n      <p class="src">出典：{src}</p>' if src else "")
+                    + f'\n      <p class="drill"><a href="../{esc(e["appUrl"])}">この試験のドリルを開く</a></p>'
+                    + body + "\n    </section>")
+        for b in mine:
+            book = {"@type": "Book", "name": b["title"], "isbn": b["isbn13"],
+                    "publisher": {"@type": "Organization", "name": b["publisher"]}}
+            if b.get("edition"):
+                book["bookEdition"] = b["edition"]
+            items.append({"@type": "ListItem", "position": len(items) + 1, "item": book})
+    out = '\n    <ul class="toc">' + "".join(toc) + "</ul>" + "".join(secs) + "\n"
+    if BOOKS_GUIDE_NG.search(re.sub(r"<[^>]+>", "", out)):
+        sys.exit("参考書ガイドに使わない言葉（売れ筋・人気・ランキング・価格・星）が入っている")
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "試験別 参考書ガイド",
+          "url": SITE_URL + "books/", "numberOfItems": len(items), "itemListElement": items}
+    return out, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+
+
 def sitemap(last):
     urls = "".join(f"  <url><loc>{esc(url)}</loc><lastmod>{last}</lastmod></url>\n" for _, url, _ in PAGES)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -221,6 +301,10 @@ def main():
             s = replace_block(s, "<!--UPDATES-->", "<!--/UPDATES-->", updates_html(updates), rel)
             s = replace_block(s, "<!--UPCOMING-->", "<!--/UPCOMING-->",
                               "".join(upcoming_card(u) for u in catalog["upcoming"]) + "\n    ", rel)
+        elif exam == "books":
+            guide, ld_list = books_guide(books, books_json.get("examGuides", {}), catalog, tag)
+            s = replace_block(s, "<!--BOOKS_GUIDE-->", "<!--/BOOKS_GUIDE-->", guide + "    ", rel)
+            s = replace_block(s, "<!--BOOKS_LD-->", "<!--/BOOKS_LD-->", ld_list, rel)
         elif exam in ("article", "static"):
             pass  # 解説ページ・運営者情報など：書籍なし
         else:

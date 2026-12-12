@@ -137,6 +137,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .bc-band span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .bc-foot{position:absolute;left:11px;right:6px;bottom:4px;height:2px;background:rgba(255,255,255,.35)}
 .book-b{flex:1;min-width:0}
+.books-more{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;text-align:right}
+.books-more a{color:var(--navy2);font-weight:700}
 .book:first-of-type{border-top:none;padding-top:4px}
 .book-target{display:inline-block;font-size:10.5px;font-weight:700;line-height:1.4;padding:1px 8px;border-radius:999px;margin-bottom:4px;background:#e8edf5;color:var(--navy)}
 .book-target.new{background:#fde9e7;color:#b8322b}
@@ -160,7 +162,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <div class="wrap" id="app"></div>
 
 <footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。収録問題の著作権は独立行政法人情報処理推進機構（IPA）に帰属します。<br>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。
-  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
+  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../books/">参考書ガイド</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
 </footer>
 
 <script>
@@ -182,7 +184,7 @@ function reportLink(q){
   return `<a class="report" href="mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">この問題を報告</a>`;
 }
 /* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
-/*__BOOKS__*/const BOOKS=[{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"ITパスポート試験には、IPAが指定する公式テキストはありません。市販の参考書のなかから、よく選ばれているものを紹介します。"},{"kind":"popular","title":"いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集","edition":"令和8年度","publisher":"SBクリエイティブ","isbn13":"9784815638207","isbn10":"4815638209","url":"https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22","cover":"","coverTitle":"いちばんやさしい ITパスポート","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る","blurb":"ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"キタミ式イラストIT塾 ITパスポート","edition":"令和08年","publisher":"技術評論社","isbn13":"9784297152994","isbn10":"4297152991","url":"https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22","cover":"","coverTitle":"","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る","blurb":"ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室","edition":"令和09年","publisher":"技術評論社","isbn13":"9784297160876","isbn10":"4297160870","url":"https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22","cover":"","coverTitle":"かやのき先生のITパスポート教室","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る","blurb":"2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。","target":"新試験（2027年度〜）向け"}];/*__/BOOKS__*/
+/*__BOOKS__*/const BOOKS=[{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"ITパスポート試験には、IPAが指定する公式テキストはありません。市販の参考書を紹介します。"},{"kind":"popular","title":"いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集","edition":"令和8年度","publisher":"SBクリエイティブ","isbn13":"9784815638207","isbn10":"4815638209","url":"https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22","cover":"","coverTitle":"いちばんやさしい ITパスポート","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る","blurb":"ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"キタミ式イラストIT塾 ITパスポート","edition":"令和08年","publisher":"技術評論社","isbn13":"9784297152994","isbn10":"4297152991","url":"https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22","cover":"","coverTitle":"","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る","blurb":"ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室","edition":"令和09年","publisher":"技術評論社","isbn13":"9784297160876","isbn10":"4297160870","url":"https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22","cover":"","coverTitle":"かやのき先生のITパスポート教室","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る","blurb":"2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。","target":"新試験（2027年度〜）向け"}];/*__/BOOKS__*/
 /* Amazonリンク：url には tools/stamp_site.py がアソシエイトのトラッキングID（?tag=）を付けて書き込む */
 function bookUrl(b){return b.url}
 function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
@@ -194,7 +196,7 @@ function bookCover(b){
 function officialBookLinks(){
   return BOOKS.filter(b=>b.kind==='official').map(b=>`<li><a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a></li>`).join('');
 }
-/* 「よく選ばれている参考書」。popular が無く note も無ければ表示しない */
+/* 「参考書」。popular が無く note も無ければ表示しない（売れ筋・人気・ランキングなど根拠を示せない言葉は使わない） */
 function popularBooksCard(){
   const list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
   if(!list.length&&!notes.length)return '';
@@ -209,8 +211,8 @@ function popularBooksCard(){
         <a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a>
         </div>
       </div>`).join('');
-  const basis=list.length?`<div class="note">${escB(list[0].basis)}。紹介文はサクッとドリルのオリジナルです。</div>`:'';
-  return `<div class="card"><h2>よく選ばれている参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}${basis}</div>`;
+  const basis=list.length?'<div class="note">紹介文はサクッとドリルのオリジナルです。</div>':'';
+  return `<div class="card"><h2>参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}${basis}<p class="books-more"><a href="../books/">ほかの試験の参考書も見る</a></p></div>`;
 }
 /* ---------- 問題データ（IPA公開問題を出典つきで収録。解説はオリジナル） ----------
    id:一意キー y:年度(R8等) n:問番号 f:分野(S/M/T) m:中分類(1-23) q:問題文 tbl:表 pre:整形済みブロック
