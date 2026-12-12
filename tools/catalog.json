@@ -34,6 +34,21 @@
       "checkedAt": "2026年12月11日",
       "appUrl": "it-passport/",
       "officialUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/index.html"
+    },
+    {
+      "status": "open",
+      "name": "中小企業M&A実務能力・倫理検定試験",
+      "org": "中小企業庁",
+      "nextExam": "令和8年度　2027年1月28日（木）〜30日（土）のうち1日を選択",
+      "application": "2026年11月30日（月）午前10時〜12月25日（金）午後11時59分（先着順）",
+      "format": "CBT四肢択一式",
+      "questions": "60問",
+      "duration": "120分",
+      "passLine": "総得点の70〜80％程度を基準に想定。科目別の最低基準（M&A実務・財務・税務・法務50％、倫理・行動規範70％）と禁忌肢の基準あり",
+      "fee": "7,920円（税込）",
+      "checkedAt": "2026年12月12日",
+      "appUrl": "ma-kentei/",
+      "officialUrl": "https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html"
     }
   ],
   "upcoming": [

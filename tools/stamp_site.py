@@ -36,6 +36,7 @@ PAGES = [
     ("site/index.html", SITE_URL, None),
     ("site/pr-planner/index.html", SITE_URL + "pr-planner/", "pr-planner"),
     ("tools/it-passport.template.html", SITE_URL + "it-passport/", "it-passport"),
+    ("tools/ma-kentei.template.html", SITE_URL + "ma-kentei/", "ma-kentei"),
     ("site/it-strategist/index.html", SITE_URL + "it-strategist/", "article"),
     ("site/editorial-policy/index.html", SITE_URL + "editorial-policy/", "static"),
     ("site/about/index.html", SITE_URL + "about/", "static"),
@@ -165,7 +166,7 @@ def main():
         s = open(path, encoding="utf-8").read()
         static = exam == "static"
         s = replace_block(s, "<!--LASTMOD-->", "<!--/LASTMOD-->", time_tag(last), rel, required=not static)
-        # it-passport のテンプレートの {{IP_COUNT}} などは build_it_passport.py が埋める（OGP内も同じく置換される）
+        # it-passport・ma-kentei のテンプレートの {{IP_COUNT}} {{MA_COUNT}} などは build_*.py が埋める（OGP内も同じく置換される）
         title = html.unescape(re.search(r"<title>(.*?)</title>", s).group(1))
         desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', s).group(1))
         if not re.search(r'<html lang="ja">', s):
@@ -195,6 +196,7 @@ def main():
     print("wrote site/sitemap.xml")
 
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_it_passport.py")], check=True)
+    subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_ma_kentei.py")], check=True)
 
 
 if __name__ == "__main__":

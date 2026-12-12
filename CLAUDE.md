@@ -1,5 +1,5 @@
 # サクッとドリル（sakudori）
-仕事に効くビジネス資格・デジタル資格の試験対策アプリ集。ITパスポート、PRプランナーなど、ビジネスパーソンが仕事のために取る資格を扱う。略称サクドリ。公開先 https://ukaru.upapp.jp
+仕事に効くビジネス資格・デジタル資格の試験対策アプリ集。ITパスポート、PRプランナー、中小M&A検定など、ビジネスパーソンが仕事のために取る資格を扱う。略称サクドリ。公開先 https://ukaru.upapp.jp
 
 ## 構成ルール
 - 公開物はすべて site/ 配下。トップは試験カタログ（site/index.html）。カードのデータは tools/catalog.json の exams / upcoming 配列で管理し、`python3 tools/stamp_site.py` でJavaScriptなしで読める静的HTMLとして書き込む（index.html のカードを手で書かない）
@@ -19,7 +19,7 @@
 5. リリース前に受験経験者レビューと公式サンプルとの難易度比較を行う
 
 ## レビュー状況
-- 受験経験者レビュー未実施：PRプランナー、ITパスポート（実施したらここを更新する）
+- 受験経験者レビュー未実施：PRプランナー、ITパスポート、中小M&A検定（実施したらここを更新する）
 
 ## 著作権・表示ルール
 - 過去問・公式テキストの転載は禁止。公式教材へはリンクで誘導する（将来Amazonアフィリエイト化）
@@ -31,7 +31,8 @@
 ## 更新時の確認項目
 - 問題数・収録年度は文言にも出てくる。問題を増減したら次をそろえ、`python3 tools/check_counts.py` で確認してから push する
   - ITパスポート：title・description・バッジ・注意書きの収録数と年度は `tools/build_it_passport.py` が収録データから自動で埋める（手で数字を書かない）
-  - 手書きの箇所：トップの description（両試験の問題数）、トップのITパスポートFAQ（収録年度）、トップの更新情報、pr-planner の title・description（問題数）
+  - 中小M&A検定：問題は data/ma-kentei/questions.json（id は MA-B01 形式。根拠 b は必須、禁忌肢 k は倫理・行動規範だけ）。アプリは tools/ma-kentei.template.html を `tools/build_ma_kentei.py` がビルドし（stamp_site.py から呼ばれる）、title・description・バッジの問題数も自動で埋める。合格基準・足切り・禁忌肢は受検案内どおり「目安」と書き、禁忌肢の「何個まで大丈夫」は書かない（公表されていない）。法令は令和8年3月末日時点
+  - 手書きの箇所：トップの description（各試験の問題数）、トップのITパスポートFAQ（収録年度）、トップの更新情報、pr-planner の title・description（問題数）
 - サイトを更新したら更新日と更新履歴を必ず更新する（tools/site_meta.json の updates 先頭に利用者向けの言葉で1件足し、lastModified を合わせて `python3 tools/stamp_site.py`。トップ・各アプリ上部の最終更新日、JSON-LD の dateModified、更新履歴がまとめて書き換わる）
 - 書籍は tools/books.json で一元管理し、`python3 tools/stamp_site.py` で各アプリに反映する。Amazonリンクは /dp/ISBN-10 の直リンク
 - 公式教材は毎年版が変わる。PRプランナーのテキストは例年3〜4月頃、参考問題集は例年6〜7月頃に新版を確認する

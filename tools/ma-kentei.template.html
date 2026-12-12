@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>中小M&amp;A検定 対策アプリ（無料・オリジナル{{MA_COUNT}}問・解説つき）｜サクッとドリル</title>
+<meta name="description" content="中小企業M&amp;A実務能力・倫理検定試験の対策に使える、オリジナル問題{{MA_COUNT}}問の無料アプリです。中小M&amp;Aガイドラインのページや条文を根拠に示した解説つきで、本番と同じ60問・120分の模擬試験では科目別の足切りの目安と禁忌肢を選んだ数も確かめられます。">
+<!--HEAD_META-->
+<link rel="canonical" href="https://ukaru.upapp.jp/ma-kentei/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="サクッとドリル">
+<meta property="og:title" content="中小M&amp;A検定 対策アプリ（無料・オリジナル{{MA_COUNT}}問・解説つき）｜サクッとドリル">
+<meta property="og:description" content="中小企業M&amp;A実務能力・倫理検定試験の対策に使える、オリジナル問題{{MA_COUNT}}問の無料アプリです。中小M&amp;Aガイドラインのページや条文を根拠に示した解説つきで、本番と同じ60問・120分の模擬試験では科目別の足切りの目安と禁忌肢を選んだ数も確かめられます。">
+<meta property="og:url" content="https://ukaru.upapp.jp/ma-kentei/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ukaru.upapp.jp/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="サクッとドリル：PRプランナー1次試験対策アプリの問題画面">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD_META-->
+<!-- このファイルは tools/build_ma_kentei.py が生成する（{{MA_COUNT}} は収録データから自動で埋める）。直接編集せず、テンプレート（tools/ma-kentei.template.html）と data/ma-kentei/questions.json を編集してビルドすること -->
+<style>
+:root{
+  --navy:#1b2a4a; --navy2:#24365e; --accent:#e8554d; --gold:#d9a53c;
+  --bg:#f4f2ec; --card:#ffffff; --ink:#22242a; --sub:#6b6f7a;
+  --ok:#2e8b57; --ng:#c0392b; --line:#e3ded2;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:40px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:18px 0 14px}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between}
+.logo{font-weight:800;font-size:18px;letter-spacing:.04em}
+.logo span{color:var(--gold);font-size:11px;font-weight:600;display:block;letter-spacing:.12em}
+.badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 1px 3px rgba(27,42,74,.06)}
+h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var(--accent);padding-left:8px}
+.stats{display:flex;gap:8px;margin-top:14px}
+.stat{flex:1;background:var(--navy);color:#fff;border-radius:12px;padding:12px 8px;text-align:center}
+.stat b{font-size:22px;display:block;line-height:1.2}
+.stat small{font-size:10px;opacity:.75}
+.modes{display:grid;gap:10px;margin-top:14px}
+.mode-btn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;font-family:inherit;width:100%;box-shadow:0 1px 3px rgba(27,42,74,.06)}
+.mode-btn:active{transform:scale(.985)}
+.mode-ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;color:#fff}
+.mode-btn b{font-size:15px;color:var(--navy);display:block}
+.mode-btn small{font-size:12px;color:var(--sub)}
+.resume-btn{border:2px solid var(--ok)}
+.resume-discard{background:none;border:none;font-family:inherit;font-size:11.5px;color:var(--sub);text-decoration:underline;cursor:pointer;justify-self:end;margin-top:-4px;padding:2px 4px}
+.field-h{font-size:13px;font-weight:800;color:var(--navy);margin:14px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.field-h:first-of-type{margin-top:4px}
+.field-h small{font-weight:600;color:var(--sub);font-size:11px}
+.ch-list{display:grid;gap:8px;margin-top:8px}
+.ch-btn{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;text-align:left;width:100%}
+.ch-btn .nm{font-weight:600;color:var(--ink)}
+.ch-btn .pg{font-size:11px;color:var(--sub);flex-shrink:0;margin-left:8px}
+.ch-btn .pg.done{color:var(--ok);font-weight:700}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--sub)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy);font-size:16px}
+.timer.warn{color:var(--accent)}
+.prog{height:6px;background:#e7e3d8;border-radius:99px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--accent));border-radius:99px;transition:width .3s}
+.qmeta{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.05em;margin-bottom:6px}
+.qtext{font-size:15px;font-weight:700;line-height:1.75}
+.qtext rt,.opt rt{font-size:.55em;font-weight:400}
+.qsrc{font-size:11px;color:var(--sub);margin-top:8px}
+.qtbl{border-collapse:collapse;margin:10px 0;font-size:13px;font-weight:400;width:auto;max-width:100%;display:block;overflow-x:auto}
+.qtbl th,.qtbl td{border:1px solid #c9c3b4;padding:5px 8px;text-align:left;vertical-align:top}
+.qtbl th{background:#f1eee6;font-weight:700}
+.qpre{background:#f7f5ef;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:12.5px;font-weight:400;line-height:1.6;overflow-x:auto;white-space:pre;font-family:"SFMono-Regular",Menlo,Consolas,"Hiragino Sans",monospace}
+.opts{display:grid;gap:9px;margin-top:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#fbfaf6;border:1.5px solid var(--line);border-radius:11px;padding:12px;font-family:inherit;font-size:14px;text-align:left;cursor:pointer;width:100%;line-height:1.6;color:var(--ink)}
+.opt .num{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.opt .cells{display:flex;flex-wrap:wrap;gap:4px 14px}
+.opt .cells b{color:var(--sub);font-weight:700;margin-right:4px}
+.opt.sel{border-color:var(--navy);background:#eef1f8}
+.opt.correct{border-color:var(--ok);background:#ecf7f0}
+.opt.correct .num{background:var(--ok)}
+.opt.wrong{border-color:var(--ng);background:#fdeeec}
+.opt.wrong .num{background:var(--ng)}
+.opt:disabled{opacity:1;color:var(--ink)}
+.opt .mark{margin-left:auto;flex-shrink:0;align-self:center;font-size:12px;font-weight:800;white-space:nowrap;padding-left:6px}
+.opt.correct .mark{color:var(--ok)} .opt.wrong .mark{color:var(--ng)}
+.opt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.kbd-hint{display:none;font-size:11px;color:var(--sub);margin-top:8px}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+.brk-row .bm{width:16px;text-align:center;font-weight:800;flex-shrink:0}
+.brk-legend{font-size:11px;color:var(--sub);margin-top:6px}
+.exp{margin-top:12px;border-radius:11px;padding:12px;font-size:13px;line-height:1.75;display:none}
+.exp.show{display:block}
+.exp.good{background:#ecf7f0;border:1px solid #bfe3cb}
+.exp.bad{background:#fdeeec;border:1px solid #f0c4be}
+.exp .verdict{font-weight:800;font-size:14px;display:block;margin-bottom:4px}
+.exp.good .verdict{color:var(--ok)} .exp.bad .verdict{color:var(--ng)}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:none;border-radius:11px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--sub);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4}
+.score-ring{text-align:center;padding:10px 0}
+.score-ring b{font-size:46px;color:var(--navy);line-height:1}
+.score-ring .pct{font-size:20px;color:var(--sub)}
+.verdict-big{font-size:20px;font-weight:800;text-align:center;margin-top:6px}
+.verdict-big.pass{color:var(--ok)} .verdict-big.fail{color:var(--ng)}
+.verdict-note{text-align:center;font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+.brk{margin-top:10px}
+.brk-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.brk-row .bn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brk-bar{width:90px;height:7px;background:#e7e3d8;border-radius:99px;overflow:hidden;flex-shrink:0}
+.brk-bar i{display:block;height:100%;border-radius:99px}
+.rev-q{border-top:1px solid var(--line);padding:12px 0;font-size:13px}
+.rev-q .rq{font-weight:700}
+.rev-q .ra{color:var(--ok);margin-top:4px}
+.rev-q .re{color:var(--sub);margin-top:2px;font-size:12px}
+.info-tbl{font-size:12.5px;width:100%;border-collapse:collapse;margin-top:6px}
+.info-tbl td{padding:6px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+.info-tbl td:first-child{color:var(--sub);white-space:nowrap;width:82px;font-weight:600}
+.note{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6}
+.linkrow{margin-top:8px;font-size:12.5px}
+.linkrow a{color:var(--navy2);font-weight:600}
+.official-links{list-style:none;line-height:2}
+.official-links li::before{content:"→ ";color:var(--accent);font-weight:700}
+.site-foot{display:block;margin-top:28px;font-size:11px;color:var(--sub);text-align:center}
+.foot-nav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12px}
+.foot-nav a{color:var(--navy2);padding:4px 0}
+.lastmod{font-size:11px;color:var(--sub);margin-top:10px}
+.book{border-top:1px solid var(--line);padding:12px 0}
+.book:first-of-type{border-top:none;padding-top:4px}
+.book-target{display:inline-block;font-size:10.5px;font-weight:700;line-height:1.4;padding:1px 8px;border-radius:999px;margin-bottom:4px;background:#e8edf5;color:var(--navy)}
+.book-target.new{background:#fde9e7;color:#b8322b}
+.book-t{font-weight:800;color:var(--navy);font-size:14px}
+.book-p{font-size:11px;color:var(--sub);margin-top:1px}
+.book p{font-size:13px;line-height:1.75;margin:6px 0}
+.book a{font-size:12.5px;color:var(--navy2);font-weight:600}
+.report{display:block;margin-top:8px;text-align:right;font-size:11px;color:var(--sub);text-decoration:underline}
+.qtext .neg{color:var(--accent);font-weight:800}
+.neg-note{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
+.opt{flex-wrap:wrap}
+.opt>span:not(.num):not(.mark){flex:1;min-width:0}
+.opt .mark{flex-basis:100%;margin-left:34px;padding-left:0;text-align:left;margin-top:-2px}
+.qmeta .qid{float:right;color:var(--sub);font-weight:600;letter-spacing:0}
+.ch-btn .cut{display:block;font-size:11px;color:var(--sub);font-weight:400}
+.opt.kinki-opt{border-color:#b07a2a;border-style:dashed}
+.opt.kinki-opt .mark{color:#8a5a12}
+.basis{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.15);font-size:12px;color:#4b4f59;line-height:1.7}
+.basis b{display:block;font-size:11.5px;color:var(--navy);margin-bottom:2px}
+.kinki{margin-top:10px;background:#fff6e5;border:1px solid #efd29a;border-radius:9px;padding:9px 10px;font-size:12.5px;line-height:1.7}
+.kinki b{display:block;color:#8a5a12;margin-bottom:2px}
+.kinki.hit{background:#fdeeec;border-color:#f0c4be}
+.kinki.hit b{color:var(--ng)}
+.cut-warn{margin-top:8px;text-align:center;font-size:13px;font-weight:700;color:var(--ng)}
+.kinki-count{margin-top:10px;text-align:center;font-size:13px}
+.kinki-count span{display:block;font-size:11.5px;color:var(--sub)}
+</style>
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "中小M&A検定 対策アプリ（無料・オリジナル{{MA_COUNT}}問・解説つき）｜サクッとドリル", "url": "https://ukaru.upapp.jp/ma-kentei/", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">中小M&amp;A検定 対策ドリル<span>M&amp;A PRACTICE &amp; ETHICS EXAM TRAINER</span></div>
+  <div class="badge">オリジナル{{MA_COUNT}}問</div>
+</div></header>
+
+<div class="wrap lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></div>
+<div class="wrap" id="app"></div>
+
+<footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。中小企業M&amp;A実務能力・倫理検定試験の主催者（中小企業庁）とも関係ありません。問題はすべてサクッとドリルのオリジナルです。
+  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
+</footer>
+
+<script>
+'use strict';
+const APP_NAME='中小M&A検定';
+/* ---------- 問題の報告（mailto） ---------- */
+const REPORT_TO='sakudori.contact@gmail.com';
+function reportLink(q){
+  const plain=String(q.q).replace(/\s+/g,' ').trim();
+  const head=[...plain].slice(0,30).join('')+([...plain].length>30?'…':'');
+  const subject=`【サクッとドリル】問題の報告：${APP_NAME} ${q.id}`;
+  const body=`問題ID：${q.id}\r\n問題文：${head}\r\n\r\nどこが違うと感じましたか？\r\n`;
+  return `<a class="report" href="mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">この問題を報告</a>`;
+}
+/* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
+/*__BOOKS__*/const BOOKS=[];/*__/BOOKS__*/
+function bookUrl(b){return b.url}
+function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+function popularBooksCard(){
+  const list=BOOKS.filter(b=>b.kind==='popular'),notes=BOOKS.filter(b=>b.kind==='note');
+  if(!list.length&&!notes.length)return '';
+  const items=list.map(b=>`<div class="book"><div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div><div class="book-p">${escB(b.publisher)}</div><p>${escB(b.blurb)}</p><a href="${escB(bookUrl(b))}" target="_blank" rel="noopener">${escB(b.linkText)}</a></div>`).join('');
+  return `<div class="card"><h2>よく選ばれている参考書</h2>${notes.map(n=>`<div class="note">${escB(n.blurb)}</div>`).join('')}${items}</div>`;
+}
+/* ---------- 問題データ（サクッとドリルのオリジナル問題。data/ma-kentei/questions.json を build_ma_kentei.py が埋め込む） ----------
+   id:問題ID s:科目(J/Z/H/R) t:論点 q:問題文 o:選択肢(1〜4) a:正解index e:解説 b:根拠 c:組合せ形式 k:禁忌肢index kx:禁忌肢の理由 */
+const QS=/*__QS__*/[];
+
+/* 科目（受検案内の順）・本番の問題数・科目別の最低基準（受検案内：3科目は正答率50%、倫理・行動規範は70%） */
+const SUBJ={J:'M&A実務',Z:'財務・税務',H:'法務',R:'倫理・行動規範'};
+const SUBJ_ORDER=['J','Z','H','R'];
+const MOCK_MIX={J:23,Z:13,H:10,R:14};
+const CUT={J:50,Z:50,H:50,R:70};
+const TOTAL_LINE=70; /* 受検案内：総得点の70〜80％程度の得点率を基準に想定。ここでは下限の70%を目安にする */
+const MOCK_LIMIT=120*60;
+const NUMS=['1','2','3','4'];
+const BY_ID={};QS.forEach((q,i)=>{BY_ID[q.id]=i});
+
+/* ---------- 表示用ヘルパー ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+function rich(s){return esc(s).replace(/\n/g,'<br>')}
+function basisHtml(q){return `<div class="basis"><b>根拠</b>${rich(q.b)}</div>`}
+function isKinki(q,i){return q.k!==undefined&&q.k===i}
+
+/* ---------- 状態・ストレージ ---------- */
+const LS_KEY='madojo_v1';
+function loadStats(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){return {}}}
+function saveStats(s){try{localStorage.setItem(LS_KEY,JSON.stringify(s))}catch(e){}}
+let stats=loadStats(); // {問題id:{r:正解数,w:誤答数,lw:直近誤答}}
+let S=null;
+
+/* ---------- 中断・再開（問題id単位で保存。模擬試験のタイマーは中断中は止まる） ---------- */
+const RESUME_KEY='madojo_resume_v1';
+function resumePos(){return S.pos+(S.answered?1:0)}
+function saveResume(){
+  if(!S)return;
+  const pos=resumePos();
+  if(pos>=S.list.length&&S.mode!=='mock'){clearResume();return}
+  const d={v:1,mode:S.mode,label:S.label||'',ids:S.list.map(i=>QS[i].id),pos:Math.min(pos,S.list.length-1),right:S.right||0,kin:S.kin||0,savedAt:Date.now()};
+  if(S.mode==='mock'){d.ans=S.ans;d.limit=S.limit;d.elapsed=Math.floor((Date.now()-S.start)/1000)}
+  try{localStorage.setItem(RESUME_KEY,JSON.stringify(d))}catch(e){}
+}
+function clearResume(){try{localStorage.removeItem(RESUME_KEY)}catch(e){}}
+function loadResume(){
+  try{
+    const d=JSON.parse(localStorage.getItem(RESUME_KEY));
+    if(!d||d.v!==1||!Array.isArray(d.ids)||!d.ids.length)return null;
+    if(!d.ids.every(id=>id in BY_ID))return null;
+    if(!(d.pos>=0&&d.pos<d.ids.length))return null;
+    if(d.mode==='mock'&&!(Array.isArray(d.ans)&&d.ans.length===d.ids.length&&d.limit>0&&d.elapsed>=0))return null;
+    if(d.mode!=='mock'&&d.mode!=='practice')return null;
+    return d;
+  }catch(e){return null}
+}
+function resumeSession(){
+  const d=loadResume();
+  if(!d){clearResume();home();return}
+  S={mode:d.mode,label:d.label,list:d.ids.map(id=>BY_ID[id]),pos:d.pos,right:d.right||0,kin:d.kin||0,answered:false};
+  if(d.mode==='mock'){S.ans=d.ans;S.limit=d.limit;S.start=Date.now()-d.elapsed*1000;S.timerId=setInterval(tick,1000)}
+  render();
+}
+function discardResume(){
+  if(!confirm('中断中の学習データを削除しますか？'))return;
+  clearResume();home();
+}
+function okToStartNew(){
+  if(!loadResume())return true;
+  if(!confirm('中断中の学習があります。新しく始めると、続きから再開できなくなります。よろしいですか？'))return false;
+  clearResume();return true;
+}
+function resumeCard(){
+  const d=loadResume();
+  if(!d)return '';
+  let desc;
+  if(d.mode==='mock'){
+    const rem=Math.max(0,d.limit-d.elapsed),done=d.ans.filter(a=>a!==null).length;
+    desc=`模擬試験　${d.pos+1}/${d.ids.length}問目から（解答済み${done}問・残り${Math.floor(rem/60)}分${String(rem%60).padStart(2,'0')}秒）`;
+  }else{
+    desc=`${esc(d.label)}　${d.pos+1}/${d.ids.length}問目から（正解${d.right}問）`;
+  }
+  return `
+    <button class="mode-btn resume-btn" onclick="resumeSession()">
+      <div class="mode-ic" style="background:var(--ok)">&#9654;</div>
+      <div><b>続きから再開</b><small>${desc}</small></div>
+    </button>
+    <button class="resume-discard" onclick="discardResume()">中断データを削除</button>`;
+}
+window.addEventListener('pagehide',saveResume);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveResume()});
+
+const $=id=>document.getElementById(id);
+const app=$('app');
+
+/* ---------- ホーム ---------- */
+function home(){
+  if(S){saveResume();if(S.timerId)clearInterval(S.timerId)}
+  S=null;
+  let answered=0,weak=0;
+  QS.forEach(q=>{const st=stats[q.id];if(st){if((st.r||0)+(st.w||0)>0)answered++;if(st.lw)weak++}});
+  const mastered=q=>{const st=stats[q.id];return st&&(st.r||0)>0&&!st.lw};
+  const chHtml=SUBJ_ORDER.map(s=>{
+    const qs=QS.filter(q=>q.s===s),mast=qs.filter(mastered).length;
+    return `<button class="ch-btn" onclick="startSubj('${s}')"><span class="nm">${SUBJ[s]}<small class="cut">本番${MOCK_MIX[s]}問・最低基準${CUT[s]}%</small></span><span class="pg ${mast===qs.length?'done':''}">${mast===qs.length?'✓ ':''}${mast}/${qs.length}</span></button>`;
+  }).join('');
+  const nk=QS.filter(q=>q.k!==undefined).length;
+  app.innerHTML=`
+  <div class="stats">
+    <div class="stat"><b>${QS.length}</b><small>収録問題数</small></div>
+    <div class="stat"><b>${answered}</b><small>学習済み</small></div>
+    <div class="stat"><b>${weak}</b><small>要復習</small></div>
+  </div>
+  <div class="modes">
+    ${resumeCard()}
+    <button class="mode-btn" onclick="startMock()">
+      <div class="mode-ic" style="background:var(--accent)">&#9201;</div>
+      <div><b>模擬試験（本番形式）</b><small>60問・120分タイマー。科目別の足切りの目安と、禁忌肢を選んだ数も表示</small></div>
+    </button>
+    <button class="mode-btn" onclick="startAll()">
+      <div class="mode-ic" style="background:var(--navy)">&#9997;</div>
+      <div><b>全問ランダム練習</b><small>1問ごとに解説と根拠を表示</small></div>
+    </button>
+    <button class="mode-btn" onclick="startEthics()">
+      <div class="mode-ic" style="background:#7a4fa0">&#9878;</div>
+      <div><b>倫理・禁忌肢チェック</b><small>倫理・行動規範の${QS.filter(q=>q.s==='R').length}問（禁忌肢のある問題${nk}問を含む）</small></div>
+    </button>
+    <button class="mode-btn" onclick="startWeak()" ${weak===0?'disabled style="opacity:.45"':''}>
+      <div class="mode-ic" style="background:var(--gold)">&#128293;</div>
+      <div><b>弱点復習</b><small>直近で間違えた問題だけ（${weak}問）</small></div>
+    </button>
+  </div>
+  <div class="card">
+    <h2>科目別練習</h2>
+    <div class="ch-list">${chHtml}</div>
+    <div class="note">「倫理・行動規範」には、選ぶと不合格につながる「禁忌肢」が設定されています。禁忌肢は1つも選ばないつもりで練習しましょう。</div>
+  </div>
+  <div class="card">
+    <h2>中小企業M&amp;A実務能力・倫理検定試験の概要</h2>
+    <table class="info-tbl">
+      <tr><td>試験日</td><td>2027年1月28日（木）・29日（金）・30日（土）のうち、申込時に選んだ1日</td></tr>
+      <tr><td>申込期間</td><td>2026年11月30日（月）午前10時〜12月25日（金）午後11時59分（座席数に上限があり先着順）</td></tr>
+      <tr><td>実施方式</td><td>CBT方式（全国約170会場）</td></tr>
+      <tr><td>出題</td><td>四肢択一式 60問／120分（M&amp;A実務23問・財務・税務13問・法務10問・倫理・行動規範14問）</td></tr>
+      <tr><td>合格基準</td><td>総得点の70〜80％程度の得点率を基準に設定することを想定（目安）。M&amp;A実務・財務・税務・法務のいずれかが正答率50％未満、または倫理・行動規範が70％未満の場合は不合格。倫理・行動規範の禁忌肢を一定数以上選んだ場合も不合格。最終的な合否は試験委員会が判定</td></tr>
+      <tr><td>受検料</td><td>7,920円（税込）</td></tr>
+      <tr><td>受検資格</td><td>なし</td></tr>
+      <tr><td>合否発表</td><td>2027年3月中旬を目途に中小企業庁ホームページで発表</td></tr>
+      <tr><td>主催</td><td>中小企業庁</td></tr>
+    </table>
+    <div class="note">2026年12月12日に、中小企業庁が公表している「令和8年度中小企業M&amp;A実務能力・倫理検定試験 受検案内」で確認した情報です。最新の情報は必ず公式ページでご確認ください。</div>
+    <div class="note">サクッとドリルの問題は、中小M&amp;Aガイドライン（第3版）とその参考資料、受検案内の出題科目詳細、法令（令和8年3月末日時点）をもとに作ったオリジナル問題です。各問の解説の下に、根拠にしたガイドラインのページや条文を載せています。ページ番号はガイドライン本体・参考資料それぞれのページです。</div>
+    <ul class="linkrow official-links">
+      <li><a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener">中小企業庁「中小企業M&amp;A実務能力・倫理検定試験」</a></li>
+      <li><a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken/guide.pdf" target="_blank" rel="noopener">受検案内（PDF）</a></li>
+      <li><a href="https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline.html" target="_blank" rel="noopener">中小企業庁「中小M&amp;Aガイドライン」</a></li>
+    </ul>
+  </div>
+  ${popularBooksCard()}`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- セッション開始 ---------- */
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function idxWhere(fn){return QS.map((q,i)=>fn(q)?i:-1).filter(i=>i>=0)}
+function startMock(){
+  if(!okToStartNew())return;
+  /* 本番と同じ科目構成（受検案内の科目順）で60問 */
+  let idx=[];
+  for(const s of SUBJ_ORDER)idx=idx.concat(shuffle(idxWhere(q=>q.s===s)).slice(0,MOCK_MIX[s]));
+  S={mode:'mock',list:idx,pos:0,ans:new Array(idx.length).fill(null),start:Date.now(),limit:MOCK_LIMIT,timerId:null};
+  S.timerId=setInterval(tick,1000);
+  render();
+}
+function startPractice(label,list){
+  if(!list.length)return;
+  if(!okToStartNew())return;
+  S={mode:'practice',label,list,pos:0,right:0,kin:0};render();
+}
+function startAll(){startPractice('全問ランダム',shuffle(QS.map((_,i)=>i)))}
+function startSubj(s){startPractice(SUBJ[s],shuffle(idxWhere(q=>q.s===s)))}
+function startEthics(){startPractice('倫理・禁忌肢チェック',shuffle(idxWhere(q=>q.s==='R')))}
+function startWeak(){startPractice('弱点復習',shuffle(idxWhere(q=>stats[q.id]&&stats[q.id].lw)))}
+
+/* ---------- タイマー ---------- */
+function tick(){
+  if(!S||S.mode!=='mock')return;
+  const el=$('tm');if(!el)return;
+  const rem=S.limit-Math.floor((Date.now()-S.start)/1000);
+  if(rem<=0){clearInterval(S.timerId);finishMock();return}
+  if(rem%5===0)saveResume();
+  const m=Math.floor(rem/60),s=rem%60;
+  el.textContent=m+':'+String(s).padStart(2,'0');
+  el.classList.toggle('warn',rem<900);
+}
+
+/* ---------- 出題画面 ---------- */
+function render(){
+  const qi=S.list[S.pos],q=QS[qi];
+  const mock=S.mode==='mock';
+  const picked=mock?S.ans[S.pos]:null;
+  S.answered=false;
+  saveResume();
+  app.innerHTML=`
+  <div class="topbar">
+    <span>${mock?'模擬試験':esc(S.label)}　${S.pos+1} / ${S.list.length}問</span>
+    ${mock?'<span class="timer" id="tm">120:00</span>':`<span>正解 ${S.right}問</span>`}
+  </div>
+  <div class="prog"><i style="width:${(S.pos)/S.list.length*100}%"></i></div>
+  <div class="card">
+    <div class="qmeta">${SUBJ[q.s]}${mock?'':'　'+esc(q.t)}<span class="qid">${q.id}</span></div>
+    <div class="qtext">${rich(q.q)}</div>
+    <div class="opts" id="opts">
+      ${q.o.map((o,i)=>`<button class="opt ${picked===i?'sel':''}" onclick="pick(${i})"><span class="num">${NUMS[i]}</span><span>${rich(o)}</span></button>`).join('')}
+    </div>
+    <div class="kbd-hint">PCでは 1〜4キーで選択、Enterで回答・次へ</div>
+    <div class="exp" id="exp"></div>
+    <div class="actions" id="acts">
+      ${mock?`
+        <button class="btn ghost" onclick="nav(-1)" ${S.pos===0?'disabled':''}>前へ</button>
+        <button class="btn ghost" onclick="home()">中断</button>
+        ${S.pos===S.list.length-1
+          ?'<button class="btn accent" onclick="confirmFinish()">採点する</button>'
+          :'<button class="btn primary" onclick="nav(1)">次へ</button>'}
+      `:`<button class="btn ghost" onclick="home()">中断して戻る</button>`}
+    </div>
+  </div>`;
+  if(mock)tick();
+  window.scrollTo(0,0);
+}
+function kinkiBlock(q,picked){
+  if(q.k===undefined)return '';
+  const mine=picked===q.k;
+  return `<div class="kinki${mine?' hit':''}"><b>⚠ 禁忌肢は ${NUMS[q.k]}${mine?'（あなたの回答）':''}</b>${rich(q.kx)}</div>`;
+}
+function pick(i){
+  const qi=S.list[S.pos],q=QS[qi];
+  if(S.mode==='mock'){
+    S.ans[S.pos]=i;
+    saveResume();
+    document.querySelectorAll('#opts .opt').forEach((b,bi)=>b.classList.toggle('sel',bi===i));
+    if(S.pos<S.list.length-1)setTimeout(()=>nav(1),250);
+    return;
+  }
+  const ok=i===q.a;
+  if(ok)S.right++;
+  if(isKinki(q,i))S.kin++;
+  const st=stats[q.id]||{r:0,w:0,lw:false};
+  if(ok){st.r++;st.lw=false}else{st.w++;st.lw=true}
+  stats[q.id]=st;saveStats(stats);
+  S.answered=true;saveResume();
+  document.querySelectorAll('#opts .opt').forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===q.a){b.classList.add('correct');b.insertAdjacentHTML('beforeend',`<span class="mark">○ 正解${ok?'（あなたの回答）':''}</span>`)}
+    else if(bi===i){b.classList.add('wrong');b.insertAdjacentHTML('beforeend',`<span class="mark">${isKinki(q,bi)?'⚠ 禁忌肢（あなたの回答）':'✕ あなたの回答'}</span>`)}
+    else if(isKinki(q,bi)){b.classList.add('kinki-opt');b.insertAdjacentHTML('beforeend','<span class="mark">⚠ 禁忌肢</span>')}
+  });
+  const exp=$('exp');
+  exp.className='exp show '+(ok?'good':'bad');
+  exp.innerHTML=`<span class="verdict">${ok?'○ 正解！':'✕ 不正解…　正解は '+NUMS[q.a]}</span>${rich(q.e)}${kinkiBlock(q,i)}${basisHtml(q)}${reportLink(q)}`;
+  $('acts').innerHTML=S.pos===S.list.length-1
+    ?'<button class="btn ghost" onclick="home()">ホームへ</button><button class="btn primary" onclick="practiceDone()">結果を見る</button>'
+    :'<button class="btn ghost" onclick="home()">中断</button><button class="btn primary" onclick="nav(1)">次の問題</button>';
+  exp.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function nav(d){S.pos+=d;render()}
+/* PCのキー操作：1〜4で選択（フォーカス）、Enterで回答・次へ */
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  const opts=[...document.querySelectorAll('#opts .opt')];
+  if(!opts.length)return;
+  if(/^[1-4]$/.test(e.key)){
+    const b=opts[+e.key-1];
+    if(b&&!b.disabled){e.preventDefault();b.focus()}
+    return;
+  }
+  if(e.key==='Enter'){
+    const a=document.activeElement;
+    if(a&&(a.tagName==='BUTTON'||a.tagName==='A')&&!a.disabled)return;
+    const next=document.querySelector('#acts .btn.primary, #acts .btn.accent');
+    if(next){e.preventDefault();next.click()}
+  }
+});
+function confirmFinish(){
+  const blank=S.ans.filter(a=>a===null).length;
+  if(blank>0&&!confirm('未解答が'+blank+'問あります。採点しますか？'))return;
+  finishMock();
+}
+
+/* ---------- 結果 ---------- */
+function practiceDone(){
+  clearResume();
+  const n=S.list.length,r=S.right,p=Math.round(r/n*100);
+  const kin=S.list.some(i=>QS[i].k!==undefined)?`<div class="verdict-note">禁忌肢を選んだ数：${S.kin||0}個</div>`:'';
+  app.innerHTML=`
+  <div class="card">
+    <h2>${esc(S.label)}の結果</h2>
+    <div class="score-ring"><b>${r}</b><span class="pct"> / ${n}問（${p}%）</span></div>
+    ${kin}
+    <div class="actions">
+      <button class="btn ghost" onclick="home()">ホームへ</button>
+      <button class="btn primary" onclick="startWeak()">間違えた問題を復習</button>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+function bar(label,r,n,line){
+  const pct=n?Math.round(r/n*100):0,ok=n&&r/n*100>=line;
+  return `<div class="brk-row"><span class="bn">${label}</span><div class="brk-bar"><i style="width:${pct}%;background:${ok?'var(--ok)':'var(--accent)'}"></i></div><span style="white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums">${r}/${n}問（${pct}%）</span><span class="bm" aria-label="${ok?line+'%以上':line+'%未満'}">${ok?'○':'△'}</span></div>`;
+}
+function finishMock(){
+  if(S.timerId)clearInterval(S.timerId);
+  clearResume();
+  const used=Math.min(S.limit,Math.floor((Date.now()-S.start)/1000));
+  let right=0,kin=0;const wrongs=[];const byS={};SUBJ_ORDER.forEach(s=>byS[s]={r:0,n:0});
+  S.list.forEach((qi,pos)=>{
+    const q=QS[qi],a=S.ans[pos],ok=a===q.a;
+    if(isKinki(q,a))kin++;
+    const st=stats[q.id]||{r:0,w:0,lw:false};
+    if(ok){st.r++;st.lw=false;right++}else{st.w++;st.lw=true;wrongs.push({q,a})}
+    stats[q.id]=st;
+    byS[q.s].n++;if(ok)byS[q.s].r++;
+  });
+  saveStats(stats);
+  const n=S.list.length,p=Math.round(right/n*100);
+  const short=SUBJ_ORDER.filter(s=>byS[s].n&&byS[s].r/byS[s].n*100<CUT[s]);
+  const kq=S.list.filter(i=>QS[i].k!==undefined).length;
+  let msg,cls='fail';
+  if(short.length)msg='△ 足切りの目安に届いていません';
+  else if(right/n*100>=TOTAL_LINE){msg='○ 合格の目安に届いています';cls='pass'}
+  else msg='△ 総得点が合格の目安（70%）に届いていません';
+  const rows=SUBJ_ORDER.map(s=>bar(SUBJ[s],byS[s].r,byS[s].n,CUT[s])).join('');
+  const shortNote=short.length?`<div class="cut-warn">足切りの目安に届いていません：${short.map(s=>`${SUBJ[s]}（${Math.round(byS[s].r/byS[s].n*100)}%／目安${CUT[s]}%）`).join('、')}</div>`:'';
+  const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${SUBJ[w.q.s]}】${w.q.id}　${rich(w.q.q)}</div><div class="ra">正解：${NUMS[w.q.a]}. ${rich(w.q.o[w.q.a])}${w.a===null?'（未解答）':'（あなたの回答：'+NUMS[w.a]+(isKinki(w.q,w.a)?'・禁忌肢':'')+'）'}</div><div class="re">${rich(w.q.e)}</div>${kinkiBlock(w.q,w.a)}${basisHtml(w.q)}${reportLink(w.q)}</div>`).join('');
+  const mm=Math.floor(used/60),ss=used%60;
+  app.innerHTML=`
+  <div class="card">
+    <div class="score-ring"><b>${right}</b><span class="pct"> / ${n}問（${p}%）</span></div>
+    <div class="verdict-big ${cls}">${msg}</div>
+    ${shortNote}
+    <div class="kinki-count"><b>禁忌肢を選んだ数：${kin}個</b><span>（この模擬試験で禁忌肢のある問題 ${kq}問中）</span></div>
+    <div class="verdict-note">所要時間 ${mm}分${ss}秒 / 120分<br>判定はすべて目安です。公式の受検案内では、総得点の70〜80％程度の得点率を合格基準に想定し、M&amp;A実務・財務・税務・法務のいずれかが50％未満、倫理・行動規範が70％未満の場合は不合格としています。禁忌肢は一定数以上選ぶと不合格になるとされていますが、その数は公表されていません。最終的な合否は試験委員会が判定します。</div>
+  </div>
+  <div class="card"><h2>科目別の成績</h2><div class="brk">${rows}</div><div class="brk-legend">○ 科目別の最低基準の目安（M&amp;A実務・財務・税務・法務50%、倫理・行動規範70%）以上　△ 目安未満</div></div>
+  ${wrongs.length?`<div class="card"><h2>間違えた問題（${wrongs.length}問）</h2>${rev}</div>`:''}
+  <div class="actions" style="margin-top:14px">
+    <button class="btn ghost" onclick="home()">ホームへ</button>
+    <button class="btn accent" onclick="startMock()">もう一度挑戦</button>
+  </div>`;
+  S=null;
+  window.scrollTo(0,0);
+}
+
+home();
+</script>
+</body>
+</html>
