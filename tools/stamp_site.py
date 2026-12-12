@@ -233,7 +233,7 @@ def books_banner(books):
     listed = [x for x in books if x["kind"] != "note"]
     n_exams, n_books = len({x["exam"] for x in listed}), len(listed)
     text = ('<span class="shelf-text"><span class="shelf-t">試験別 参考書ガイド</span>'
-            '<span class="shelf-lead">どの本から始めればいいか、<span class="shelf-nw">迷ったときに。</span></span>'
+            '<span class="shelf-lead"><span class="shelf-nw">どの本から学び始めればいいか、</span><span class="shelf-nw">迷ったときに。</span></span>'
             '<span class="shelf-d">公式テキストの有無や、どんな人に向く本かを、試験ごとにまとめました。</span>'
             f'<span class="shelf-count">{n_exams}試験・{n_books}冊を掲載<span class="shelf-arr" aria-hidden="true"> →</span></span></span>')
     if re.search(BANNER_NG, text):
