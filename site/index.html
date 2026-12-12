@@ -237,6 +237,10 @@
   }
   .tag.cat { background: var(--navy); border-color: var(--navy); color: var(--kinari); }
   .tag.qtype { border-color: var(--navy-soft); color: var(--navy-soft); }
+  /* iOSのSafariだけ、タグの文字が約0.8px上に寄るため下げる（iPhone実機で計測。Chromeなどには当たらない）。高さは変えない */
+  @supports (-webkit-touch-callout: none) {
+    .tag-t { transform: translateY(0.8px); }
+  }
   .key .deadline dt, .key .deadline dd { color: var(--shu); font-weight: 700; }
   .card.exam .org { margin: 0 0 10px; }
   .key { margin: 0 0 12px; font-size: .9rem; }
@@ -356,7 +360,7 @@
     <h2 class="section-title">試験カタログ</h2>
     <div class="grid" id="exam-list"><!--CATALOG-->
       <article class="card exam" data-app="ma-kentei/" data-resume-key="madojo_resume_v1" data-name="中小企業M&amp;A実務能力・倫理検定試験">
-        <div class="tags"><span class="tag cat">中小企業庁の検定試験</span><span class="tag qtype">オリジナル問題</span></div>
+        <div class="tags"><span class="tag cat"><span class="tag-t">中小企業庁の検定試験</span></span><span class="tag qtype"><span class="tag-t">オリジナル問題</span></span></div>
         <h3>中小企業M&amp;A実務能力・倫理検定試験</h3>
         <p class="org">中小企業庁</p>
         <dl class="key"><div><dt>問題数</dt><dd>60問</dd></div><div><dt>次の試験</dt><dd class="next">2027年1月28日（木）〜30日（土）</dd></div><div class="deadline" data-deadline="2026-12-25"><dt>申込締切</dt><dd>2026年12月25日（金）</dd></div></dl>
@@ -364,7 +368,7 @@
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>令和8年度　2027年1月28日（木）〜30日（土）のうち1日を選択</dd></div><div><dt>申込期間</dt><dd>2026年11月30日（月）午前10時〜12月25日（金）午後11時59分（先着順）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／60問／120分</dd></div><div><dt>合格基準</dt><dd>総得点の70〜80％程度を基準に想定。科目別の最低基準（M&amp;A実務・財務・税務・法務50％、倫理・行動規範70％）と禁忌肢の基準あり</dd></div><div><dt>受験料</dt><dd>7,920円（税込）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月12日時点</p><div class="actions"><a class="btn btn-ghost" href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
       </article>
       <article class="card exam" data-app="pr-planner/" data-resume-key="prdojo_resume_v1" data-name="PRプランナー資格認定検定試験（1次）">
-        <div class="tags"><span class="tag cat">協会認定資格</span><span class="tag qtype">オリジナル問題</span></div>
+        <div class="tags"><span class="tag cat"><span class="tag-t">協会認定資格</span></span><span class="tag qtype"><span class="tag-t">オリジナル問題</span></span></div>
         <h3>PRプランナー資格認定検定試験（1次）</h3>
         <p class="org">公益社団法人 日本パブリックリレーションズ協会</p>
         <dl class="key"><div><dt>問題数</dt><dd>112問</dd></div><div><dt>次の試験</dt><dd class="next">2027年2月6日（土）〜21日（日）</dd></div></dl>
@@ -372,7 +376,7 @@
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>第41回 2027年度前期　2027年2月6日（土）〜21日（日）</dd></div><div><dt>申込期間</dt><dd>2026年12月1日開始</dd></div><div><dt>方式・問題</dt><dd>CBT択一式／50問／80分</dd></div><div><dt>合格基準</dt><dd>正答率70%以上</dd></div><div><dt>受験料</dt><dd>一般11,000円（学生割引あり）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月10日時点</p><div class="actions"><a class="btn btn-ghost" href="https://pr-shikaku.prsj.or.jp/" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
       </article>
       <article class="card exam" data-app="it-passport/" data-resume-key="ipdojo_resume_v1" data-name="ITパスポート試験">
-        <div class="tags"><span class="tag cat">国家試験</span><span class="tag qtype">公式過去問（IPA公開）</span></div>
+        <div class="tags"><span class="tag cat"><span class="tag-t">国家試験</span></span><span class="tag qtype"><span class="tag-t">公式過去問（IPA公開）</span></span></div>
         <h3>ITパスポート試験</h3>
         <p class="org">独立行政法人 情報処理推進機構（IPA）</p>
         <dl class="key"><div><dt>問題数</dt><dd>292問</dd></div><div><dt>次の試験</dt><dd class="next">随時（2026年12月28日〜2027年1月下旬は休止）</dd></div></dl>

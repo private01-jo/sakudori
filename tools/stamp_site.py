@@ -140,7 +140,7 @@ def exam_card(e, counts):
                 if e.get("officialUrl") else "")
     count = f'{counts[e["countKey"]]}問' if e.get("countKey") else ""
     key = "".join([fact_row("問題数", count), fact_row("次の試験", e.get("nextShort"), "next"), deadline_row(e.get("deadline"))])
-    tags = "".join(f'<span class="tag {c}">{esc(e[k])}</span>' for k, c in (("category", "cat"), ("questionType", "qtype")) if e.get(k))
+    tags = "".join(f'<span class="tag {c}"><span class="tag-t">{esc(e[k])}</span></span>' for k, c in (("category", "cat"), ("questionType", "qtype")) if e.get(k))
     start = f'<a class="btn btn-primary" href="{esc(e["appUrl"])}">学習を始める</a>' if e.get("appUrl") else ""
     data = (f' data-app="{esc(e["appUrl"])}" data-resume-key="{esc(e["resumeKey"])}" data-name="{esc(e["name"])}"'
             if e.get("resumeKey") and e.get("appUrl") else "")
