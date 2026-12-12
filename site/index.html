@@ -189,6 +189,59 @@
   @media (min-width: 760px) {
     .intro-body { padding: 30px 32px 14px; font-size: 1rem; }
   }
+
+  /* ---- ヒーロー（スマホは低く、PCは右にアプリ画面） ---- */
+  header.hero { padding: 14px 16px 12px; }
+  .hero .site-name { font-size: 1.35rem; line-height: 1.3; }
+  .hero .sub-copy { margin-top: 2px; font-size: .85rem; }
+  .hero-feat { display: none; }
+  .hero .lastmod { margin-top: 4px; font-size: .7rem; }
+  .hero-shot { display: none; }
+  @media (min-width: 760px) {
+    header.hero { padding: 28px 24px 0; overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 240px; gap: 32px; align-items: center; }
+    .hero-copy { padding-bottom: 28px; }
+    .hero .site-name { font-size: 2.6rem; }
+    .hero .sub-copy { margin-top: 8px; font-size: 1.15rem; font-weight: 700; opacity: 1; }
+    .hero-feat { display: block; margin: 14px 0 0; font-size: .9rem; opacity: .85; }
+    .hero .lastmod { margin-top: 18px; font-size: .75rem; }
+    .hero-shot { display: block; align-self: end; height: 300px; overflow: hidden; }
+    .hero-shot img { display: block; width: 240px; height: auto; aspect-ratio: 240 / 495; filter: drop-shadow(0 14px 24px rgba(0,0,0,.35)); }
+  }
+  @media (min-width: 1100px) {
+    .hero-inner { grid-template-columns: 1fr 260px; }
+    .hero-shot { height: 330px; }
+    .hero-shot img { width: 260px; }
+  }
+  main { padding-top: 16px; }
+  @media (min-width: 760px) { main { padding-top: 32px; } }
+
+  /* ---- 前回の続きから（途中保存があるときだけ表示） ---- */
+  .resume { margin: 0 0 20px; background: var(--paper); border: 2px solid var(--shu); border-radius: 12px; padding: 12px 16px; }
+  .resume-title { margin: 0 0 4px; font-size: .95rem; color: var(--shu); }
+  .resume-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .resume-row + .resume-row { border-top: 1px dashed var(--line); }
+  .resume-row .rt { flex: 1; min-width: 0; }
+  .resume-row .rn { display: block; font-weight: 700; font-size: .95rem; line-height: 1.45; }
+  .resume-row .rp { display: block; font-size: .82rem; color: var(--muted); }
+  .resume-row .btn { flex: none; padding: 9px 14px; font-size: .9rem; }
+
+  /* ---- 資格カード ---- */
+  .card.exam { padding: 16px 16px 14px; }
+  .card.exam .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tag { font-size: .72rem; font-weight: 700; line-height: 1.5; padding: 1px 9px; border-radius: 999px; }
+  .tag.cat { background: var(--navy); color: var(--kinari); }
+  .tag.qtype { border: 1.5px solid var(--navy-soft); color: var(--navy-soft); }
+  .card.exam .org { margin: 0 0 10px; }
+  .key { margin: 0 0 12px; font-size: .9rem; }
+  .key > div { display: grid; grid-template-columns: 5em 1fr; gap: 8px; padding: 5px 0; border-top: 1px dashed var(--line); }
+  .key dt { font-weight: 700; color: var(--navy-soft); }
+  .key dd { margin: 0; }
+  .card.exam > .btn-primary { flex: none; margin-top: auto; }
+  .more { margin-top: 10px; font-size: .9rem; }
+  .more summary { cursor: pointer; color: var(--navy-soft); font-weight: 700; font-size: .85rem; padding: 4px 0; }
+  .more .facts { margin-top: 6px; }
+  .more .actions { margin-top: 0; }
 </style>
 <script type="application/ld+json">
 {
@@ -273,38 +326,52 @@
 <!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "サクッとドリル｜ITパスポート・PRプランナーほか ビジネス資格の無料問題演習", "url": "https://ukaru.upapp.jp/", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
 </head>
 <body>
-<header>
-  <div class="wrap">
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
     <h1 class="site-name">サクッとドリル<span class="dot">.</span></h1>
     <p class="sub-copy">仕事に効く資格を、スキマ時間でサクッと対策</p>
+    <p class="hero-feat">無料の問題演習アプリ　解説つき・模擬試験つき</p>
     <p class="lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></p>
+    </div>
+    <picture class="hero-shot">
+      <source media="(min-width: 760px)" srcset="img/hero-phone.webp" type="image/webp">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="240" height="495" alt="サクッとドリルの問題画面（中小M&amp;A検定のオリジナル問題に正解したところ）" decoding="async">
+    </picture>
   </div>
 </header>
 
 <main>
   <div class="wrap">
+    <section class="resume" id="resume" hidden aria-labelledby="resume-title">
+      <h2 class="resume-title" id="resume-title">前回の続きから</h2>
+      <div class="resume-list" id="resume-list"></div>
+    </section>
     <h2 class="section-title">試験カタログ</h2>
     <div class="grid" id="exam-list"><!--CATALOG-->
-      <article class="card">
-        <h3>PRプランナー資格認定検定試験（1次）</h3>
-        <p class="org">公益社団法人 日本パブリックリレーションズ協会</p>
-        <dl class="facts"><div><dt>次回試験</dt><dd class="next">第41回 2027年度前期　2027年2月6日（土）〜21日（日）</dd></div><div><dt>申込期間</dt><dd>2026年12月1日開始</dd></div><div><dt>方式・問題</dt><dd>CBT択一式／50問／80分</dd></div><div><dt>合格基準</dt><dd>正答率70%以上</dd></div><div><dt>受験料</dt><dd>一般11,000円（学生割引あり）</dd></div></dl>
-        <p class="checked">※ 情報確認日：2026年12月10日時点</p>
-        <div class="actions"><a class="btn btn-primary" href="pr-planner/">対策アプリで学ぶ</a><a class="btn btn-ghost" href="https://pr-shikaku.prsj.or.jp/" target="_blank" rel="noopener noreferrer">公式サイト</a></div>
-      </article>
-      <article class="card">
-        <h3>ITパスポート試験</h3>
-        <p class="org">独立行政法人 情報処理推進機構（IPA）</p>
-        <dl class="facts"><div><dt>次回試験</dt><dd class="next">CBT方式で随時実施（2026年12月28日〜2027年1月下旬は一時休止。2027年度から新試験制度に移行予定）</dd></div><div><dt>申込期間</dt><dd>随時（休止明けの申込受付は2027年1月中旬以降に開始予定）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／100問／120分</dd></div><div><dt>合格基準</dt><dd>総合評価点600点以上、かつ分野別評価点がそれぞれ300点以上（いずれも1,000点満点）</dd></div><div><dt>受験料</dt><dd>7,500円（税込）</dd></div></dl>
-        <p class="checked">※ 情報確認日：2026年12月11日時点</p>
-        <div class="actions"><a class="btn btn-primary" href="it-passport/">対策アプリで学ぶ</a><a class="btn btn-ghost" href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div>
-      </article>
-      <article class="card">
+      <article class="card exam" data-app="ma-kentei/" data-resume-key="madojo_resume_v1" data-name="中小企業M&amp;A実務能力・倫理検定試験">
+        <div class="tags"><span class="tag cat">中小企業庁の検定試験</span><span class="tag qtype">オリジナル問題</span></div>
         <h3>中小企業M&amp;A実務能力・倫理検定試験</h3>
         <p class="org">中小企業庁</p>
-        <dl class="facts"><div><dt>次回試験</dt><dd class="next">令和8年度　2027年1月28日（木）〜30日（土）のうち1日を選択</dd></div><div><dt>申込期間</dt><dd>2026年11月30日（月）午前10時〜12月25日（金）午後11時59分（先着順）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／60問／120分</dd></div><div><dt>合格基準</dt><dd>総得点の70〜80％程度を基準に想定。科目別の最低基準（M&amp;A実務・財務・税務・法務50％、倫理・行動規範70％）と禁忌肢の基準あり</dd></div><div><dt>受験料</dt><dd>7,920円（税込）</dd></div></dl>
-        <p class="checked">※ 情報確認日：2026年12月12日時点</p>
-        <div class="actions"><a class="btn btn-primary" href="ma-kentei/">対策アプリで学ぶ</a><a class="btn btn-ghost" href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div>
+        <dl class="key"><div><dt>問題数</dt><dd>60問</dd></div><div><dt>次の試験</dt><dd class="next">2027年1月28日（木）〜30日（土）</dd></div></dl>
+        <a class="btn btn-primary" href="ma-kentei/">学習を始める</a>
+        <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>令和8年度　2027年1月28日（木）〜30日（土）のうち1日を選択</dd></div><div><dt>申込期間</dt><dd>2026年11月30日（月）午前10時〜12月25日（金）午後11時59分（先着順）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／60問／120分</dd></div><div><dt>合格基準</dt><dd>総得点の70〜80％程度を基準に想定。科目別の最低基準（M&amp;A実務・財務・税務・法務50％、倫理・行動規範70％）と禁忌肢の基準あり</dd></div><div><dt>受験料</dt><dd>7,920円（税込）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月12日時点</p><div class="actions"><a class="btn btn-ghost" href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
+      </article>
+      <article class="card exam" data-app="pr-planner/" data-resume-key="prdojo_resume_v1" data-name="PRプランナー資格認定検定試験（1次）">
+        <div class="tags"><span class="tag cat">日本パブリックリレーションズ協会 認定資格</span><span class="tag qtype">オリジナル問題</span></div>
+        <h3>PRプランナー資格認定検定試験（1次）</h3>
+        <p class="org">公益社団法人 日本パブリックリレーションズ協会</p>
+        <dl class="key"><div><dt>問題数</dt><dd>112問</dd></div><div><dt>次の試験</dt><dd class="next">2027年2月6日（土）〜21日（日）</dd></div></dl>
+        <a class="btn btn-primary" href="pr-planner/">学習を始める</a>
+        <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>第41回 2027年度前期　2027年2月6日（土）〜21日（日）</dd></div><div><dt>申込期間</dt><dd>2026年12月1日開始</dd></div><div><dt>方式・問題</dt><dd>CBT択一式／50問／80分</dd></div><div><dt>合格基準</dt><dd>正答率70%以上</dd></div><div><dt>受験料</dt><dd>一般11,000円（学生割引あり）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月10日時点</p><div class="actions"><a class="btn btn-ghost" href="https://pr-shikaku.prsj.or.jp/" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
+      </article>
+      <article class="card exam" data-app="it-passport/" data-resume-key="ipdojo_resume_v1" data-name="ITパスポート試験">
+        <div class="tags"><span class="tag cat">国家試験</span><span class="tag qtype">公式過去問（IPA公開）</span></div>
+        <h3>ITパスポート試験</h3>
+        <p class="org">独立行政法人 情報処理推進機構（IPA）</p>
+        <dl class="key"><div><dt>問題数</dt><dd>292問</dd></div><div><dt>次の試験</dt><dd class="next">随時（2026年12月28日〜2027年1月下旬は休止）</dd></div></dl>
+        <a class="btn btn-primary" href="it-passport/">学習を始める</a>
+        <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>CBT方式で随時実施（2026年12月28日〜2027年1月下旬は一時休止。2027年度から新試験制度に移行予定）</dd></div><div><dt>申込期間</dt><dd>随時（休止明けの申込受付は2027年1月中旬以降に開始予定）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／100問／120分</dd></div><div><dt>合格基準</dt><dd>総合評価点600点以上、かつ分野別評価点がそれぞれ300点以上（いずれも1,000点満点）</dd></div><div><dt>受験料</dt><dd>7,500円（税込）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月11日時点</p><div class="actions"><a class="btn btn-ghost" href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
       </article>
     <!--/CATALOG--></div>
 
@@ -426,15 +493,17 @@
       <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></p>
       <!--UPDATES-->
       <ul class="update-list">
+        <li><time datetime="2026-12-12">2026年12月12日</time>中小M&amp;A検定の倫理・行動規範の問題を、中小企業庁のスキルマップ（使命、倫理・行動規範、知識スキルマップ）と照らし合わせて見直し、3問（MA-T05・MA-B18・MA-B19）の問題文・選択肢・解説を修正。倫理・行動規範の全14問の根拠にスキルマップのページと項目番号を追加（正解番号の変更はなし）</li>
+        <li><time datetime="2026-12-12">2026年12月12日</time>トップページを見やすく改善（途中まで解いた試験を「前回の続きから」で再開できるように。資格カードに区分・問題数・問題の種類・次の試験日をそろえて表示し、スマホでは最初の画面から資格を選べるように）</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>中小企業M&amp;A実務能力・倫理検定試験の対策アプリを公開（オリジナル60問。中小M&amp;Aガイドラインの根拠ページつきの解説、本番と同じ60問・120分の模擬試験、科目別の足切りの目安と禁忌肢を選んだ数の表示）</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>SNSなどでページを共有したときに表示される画像を追加</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>「編集方針」のページを公開（オリジナル問題とIPA公開の過去問題の区別、誤りの報告と訂正の方針など）</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>PRプランナー・ITパスポートのアプリで、正解・不正解を色だけでなく記号と文字でも示し、PCでは数字キー1〜4とEnterキーで回答できるように改善</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>PRプランナーの紹介文を、1次試験合格後に認定申請と審査を経て「PRプランナー補」に認定される流れが分かるように修正</li>
       </ul>
       <details class="update-more">
-        <summary>すべて見る（ほか12件）</summary>
+        <summary>すべて見る（ほか14件）</summary>
         <ul class="update-list">
+          <li><time datetime="2026-12-12">2026年12月12日</time>PRプランナー・ITパスポートのアプリで、正解・不正解を色だけでなく記号と文字でも示し、PCでは数字キー1〜4とEnterキーで回答できるように改善</li>
+          <li><time datetime="2026-12-12">2026年12月12日</time>PRプランナーの紹介文を、1次試験合格後に認定申請と審査を経て「PRプランナー補」に認定される流れが分かるように修正</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>「ITストラテジスト試験はどうなる？」の解説ページを公開（2027年度からの新試験とシラバス案の比較）</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>仕事に効くビジネス資格・デジタル資格を扱うサイトに対象を広げ、トップに「近日対応予定」を追加</li>
           <li><time datetime="2026-12-11">2026年12月11日</time>「不適切なもの」を選ぶ問題で、練習中は問題文の該当語を強調し、選び間違えたときに注意書きを表示するように改善</li>
@@ -462,5 +531,34 @@
   </nav>
 </footer>
 
+<script>
+/* 前回の続きから：各アプリの中断データ（localStorage）を読み、あるときだけトップの一番上に表示する。
+   キーと試験名は資格カードの data-resume-key / data-name / data-app から取る（tools/catalog.json の resumeKey など） */
+(function () {
+  var box = document.getElementById('resume'), list = document.getElementById('resume-list');
+  if (!box || !window.localStorage) return;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var rows = [];
+  document.querySelectorAll('#exam-list [data-resume-key]').forEach(function (card) {
+    var d;
+    try { d = JSON.parse(localStorage.getItem(card.getAttribute('data-resume-key'))); } catch (e) { return; }
+    var items = d && (Array.isArray(d.ids) ? d.ids : d.list);
+    if (!d || d.v !== 1 || !Array.isArray(items) || !items.length || !(d.pos >= 0 && d.pos < items.length)) return;
+    var where;
+    if (d.mode === 'mock') {
+      var rem = Math.max(0, (d.limit || 0) - (d.elapsed || 0));
+      where = '模擬試験　' + (d.pos + 1) + '/' + items.length + '問目（残り' + Math.floor(rem / 60) + '分）';
+    } else if (d.mode === 'practice') {
+      where = (d.label || '練習') + '　' + (d.pos + 1) + '/' + items.length + '問目';
+    } else return;
+    rows.push({ t: d.savedAt || 0, html: '<div class="resume-row"><span class="rt"><span class="rn">' + esc(card.getAttribute('data-name')) +
+      '</span><span class="rp">' + esc(where) + '</span></span><a class="btn btn-primary" href="' + esc(card.getAttribute('data-app')) + '#resume">続きから</a></div>' });
+  });
+  if (!rows.length) return;
+  rows.sort(function (a, b) { return b.t - a.t; });
+  list.innerHTML = rows.map(function (r) { return r.html; }).join('');
+  box.hidden = false;
+})();
+</script>
 </body>
 </html>

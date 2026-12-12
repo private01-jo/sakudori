@@ -12,7 +12,7 @@
   <!--UPDATES-->…<!--/UPDATES-->      トップの更新履歴（最新5件＋「すべて見る」）
   /*__BOOKS__*/…/*__/BOOKS__*/          アプリ内の書籍データ（const BOOKS=[...]）
   <!--HEAD_META-->…<!--/HEAD_META-->  canonical と OGP（title・description から作る。全ページ）
-  <!--CATALOG-->…<!--/CATALOG-->      トップの試験カタログ（JavaScriptなしで読める静的HTML）
+  <!--CATALOG-->…<!--/CATALOG-->      トップの試験カタログ（JavaScriptなしで読める静的HTML。問題数はアプリのビルド後に数えて入れる）
   <!--UPCOMING-->…<!--/UPCOMING-->    トップの近日対応予定
 あわせて site/sitemap.xml を PAGES から作り直す。
 
@@ -104,25 +104,41 @@ def fact_row(label, value, cls=""):
     return f"<div><dt>{label}</dt><dd{c}>{esc(value)}</dd></div>"
 
 
-def exam_card(e):
+def app_counts():
+    """ビルド済みのアプリから収録問題数を数える（tools/check_counts.py と同じ数え方）"""
+    def read(rel):
+        return open(os.path.join(ROOT, rel), encoding="utf-8").read()
+    pr_qs = re.search(r"const QS=\[(.*?)\n\];", read("site/pr-planner/index.html"), re.S).group(1)
+    return {
+        "pr": len(re.findall(r"^\{(?:id:\"PR-\d+-\d+\",)?c:\d+", pr_qs, re.M)),
+        "ip": len(json.loads(re.search(r"const QS=(\[.*?\]);\n", read("site/it-passport/index.html"), re.S).group(1))),
+        "ma": len(json.loads(re.search(r"const QS=(\[.*?\]);\n", read("site/ma-kentei/index.html"), re.S).group(1))),
+    }
+
+
+def exam_card(e, counts):
     if e["status"] == "soon":
         return f'\n      <article class="card soon">{esc(e.get("label") or "準備中")}</article>'
     spec = "／".join(x for x in (e.get("format"), e.get("questions"), e.get("duration")) if x)
-    rows = "".join([fact_row("次回試験", e.get("nextExam"), "next"), fact_row("申込期間", e.get("application")),
+    rows = "".join([fact_row("次回試験", e.get("nextExam")), fact_row("申込期間", e.get("application")),
                     fact_row("方式・問題", spec), fact_row("合格基準", e.get("passLine")), fact_row("受験料", e.get("fee"))])
     checked = f'<p class="checked">※ 情報確認日：{esc(e["checkedAt"])}時点</p>' if e.get("checkedAt") else ""
-    acts = ""
-    if e.get("appUrl"):
-        acts += f'<a class="btn btn-primary" href="{esc(e["appUrl"])}">対策アプリで学ぶ</a>'
-    if e.get("officialUrl"):
-        acts += f'<a class="btn btn-ghost" href="{esc(e["officialUrl"])}" target="_blank" rel="noopener noreferrer">公式サイト</a>'
+    official = (f'<a class="btn btn-ghost" href="{esc(e["officialUrl"])}" target="_blank" rel="noopener noreferrer">公式サイト</a>'
+                if e.get("officialUrl") else "")
+    count = f'{counts[e["countKey"]]}問' if e.get("countKey") else ""
+    key = "".join([fact_row("問題数", count), fact_row("次の試験", e.get("nextShort"), "next")])
+    tags = "".join(f'<span class="tag {c}">{esc(e[k])}</span>' for k, c in (("category", "cat"), ("questionType", "qtype")) if e.get(k))
+    start = f'<a class="btn btn-primary" href="{esc(e["appUrl"])}">学習を始める</a>' if e.get("appUrl") else ""
+    data = (f' data-app="{esc(e["appUrl"])}" data-resume-key="{esc(e["resumeKey"])}" data-name="{esc(e["name"])}"'
+            if e.get("resumeKey") and e.get("appUrl") else "")
     return f"""
-      <article class="card">
+      <article class="card exam"{data}>
+        <div class="tags">{tags}</div>
         <h3>{esc(e["name"])}</h3>
         <p class="org">{esc(e["org"])}</p>
-        <dl class="facts">{rows}</dl>
-        {checked}
-        <div class="actions">{acts}</div>
+        <dl class="key">{key}</dl>
+        {start}
+        <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts">{rows}</dl>{checked}<div class="actions">{official}</div></details>
       </article>"""
 
 
@@ -179,8 +195,6 @@ def main():
                           required=not static)
         if exam is None:
             s = replace_block(s, "<!--UPDATES-->", "<!--/UPDATES-->", updates_html(updates), rel)
-            s = replace_block(s, "<!--CATALOG-->", "<!--/CATALOG-->",
-                              "".join(exam_card(e) for e in catalog["exams"]) + "\n    ", rel)
             s = replace_block(s, "<!--UPCOMING-->", "<!--/UPCOMING-->",
                               "".join(upcoming_card(u) for u in catalog["upcoming"]) + "\n    ", rel)
         elif exam in ("article", "static"):
@@ -197,6 +211,15 @@ def main():
 
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_it_passport.py")], check=True)
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_ma_kentei.py")], check=True)
+
+    # 試験カタログは問題数をビルド済みのアプリから数えるため、ビルドのあとに書き込む
+    top = os.path.join(ROOT, "site/index.html")
+    counts = app_counts()
+    s = open(top, encoding="utf-8").read()
+    s = replace_block(s, "<!--CATALOG-->", "<!--/CATALOG-->",
+                      "".join(exam_card(e, counts) for e in catalog["exams"]) + "\n    ", "site/index.html")
+    open(top, "w", encoding="utf-8").write(s)
+    print("stamped catalog", counts)
 
 
 if __name__ == "__main__":

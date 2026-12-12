@@ -579,7 +579,11 @@ function finishMock(){
   window.scrollTo(0,0);
 }
 
-home();
+/* トップの「前回の続きから」（#resume）から来たときは、中断データがあればそのまま再開する */
+if(location.hash==='#resume'){
+  history.replaceState(null,'',location.pathname+location.search);
+  if(loadResume())resumeSession();else home();
+}else home();
 </script>
 </body>
 </html>

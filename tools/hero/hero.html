@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>トップのヒーロー画像の原稿（スマホ枠1台・背景透明）</title>
+<!--
+  トップページ（PC表示）のヒーロー右側の画像 site/img/hero-phone.webp の原稿。
+  実際のアプリ画面（中小M&A検定のオリジナル問題 MA-B47 に正解した状態）を iframe で読み込み、スマホ枠に入れる。
+  作り方: python3 tools/make_hero.py （320×660 を2倍で撮影し、背景透明のまま WebP にする。150KB以下）
+  IPA過去問の画面を写す場合は、出典（令和○年度 ITパスポート試験 問○）が画像内で読める大きさで写ること
+-->
+<style>
+  :root { --navy:#1b2a4a; --kinari:#f4f2ec; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 320px; height: 660px; overflow: hidden; background: transparent; }
+  .phone {
+    position: absolute; left: 10px; top: 10px; width: 300px; height: 640px;
+    background: #10182b; border-radius: 46px; padding: 12px;
+    box-shadow: inset 0 0 0 2px #3a4664;
+  }
+  .screen { width: 276px; height: 616px; border-radius: 35px; overflow: clip; background: var(--kinari); position: relative; padding-top: 36px; }
+  .screen::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 36px; background: var(--navy); }
+  .notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #10182b; border-radius: 14px; z-index: 2; }
+  iframe { width: 390px; height: 870px; border: 0; transform: scale(.7077); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="phone"><div class="screen"><div class="notch"></div><iframe id="app" src="/site/ma-kentei/"></iframe></div></div>
+<script>
+const QID = 'MA-B47';
+const f = document.getElementById('app');
+f.addEventListener('load', () => {
+  const w = f.contentWindow, d = f.contentDocument;
+  const st = d.createElement('style');
+  st.textContent = '.kbd-hint{display:none!important} html{scroll-behavior:auto!important}';
+  d.head.appendChild(st);
+  w.confirm = () => true; w.alert = () => {};
+  /* S はアプリ内の let 変数なので iframe 内で eval して操作する。正解を選んだ状態にする */
+  w.eval(`localStorage.clear(); startAll(); const qi=BY_ID['${QID}']; S.list=[qi].concat(S.list.filter(x=>x!==qi)); S.pos=0; render(); pick(QS[qi].a);`);
+  if (d.activeElement) d.activeElement.blur();
+  w.scrollTo(0, 0);
+  setTimeout(() => { w.scrollTo(0, 0); w.eval('localStorage.clear()'); }, 300);
+});
+</script>
+</body>
+</html>

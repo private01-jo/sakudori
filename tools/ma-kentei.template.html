@@ -336,11 +336,12 @@ function home(){
       <tr><td>主催</td><td>中小企業庁</td></tr>
     </table>
     <div class="note">2026年12月12日に、中小企業庁が公表している「令和8年度中小企業M&amp;A実務能力・倫理検定試験 受検案内」で確認した情報です。最新の情報は必ず公式ページでご確認ください。</div>
-    <div class="note">サクッとドリルの問題は、中小M&amp;Aガイドライン（第3版）とその参考資料、受検案内の出題科目詳細、法令（令和8年3月末日時点）をもとに作ったオリジナル問題です。各問の解説の下に、根拠にしたガイドラインのページや条文を載せています。ページ番号はガイドライン本体・参考資料それぞれのページです。</div>
+    <div class="note">サクッとドリルの問題は、中小M&amp;Aガイドライン（第3版）とその参考資料、受検案内の出題科目詳細、法令（令和8年3月末日時点）をもとに作ったオリジナル問題です。各問の解説の下に、根拠にしたガイドラインのページや条文を載せています。ページ番号はガイドライン本体・参考資料それぞれのページです。倫理・行動規範の問題の根拠にある「スキルマップ」は、中小企業庁「【中小M&amp;A専門人材（個人）向け】使命、倫理・行動規範、知識スキルマップ」（2025年4月）のことで、「#」の番号は倫理・行動規範の項目、「遵守事項一覧チェックシート」の番号は同資料巻末のチェックシートの番号です。</div>
     <ul class="linkrow official-links">
       <li><a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener">中小企業庁「中小企業M&amp;A実務能力・倫理検定試験」</a></li>
       <li><a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken/guide.pdf" target="_blank" rel="noopener">受検案内（PDF）</a></li>
       <li><a href="https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline.html" target="_blank" rel="noopener">中小企業庁「中小M&amp;Aガイドライン」</a></li>
+      <li><a href="https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline/skills-map.pdf" target="_blank" rel="noopener">中小企業庁「使命、倫理・行動規範、知識スキルマップ」（PDF）</a></li>
     </ul>
   </div>
   ${popularBooksCard()}`;
@@ -540,7 +541,11 @@ function finishMock(){
   window.scrollTo(0,0);
 }
 
-home();
+/* トップの「前回の続きから」（#resume）から来たときは、中断データがあればそのまま再開する */
+if(location.hash==='#resume'){
+  history.replaceState(null,'',location.pathname+location.search);
+  if(loadResume())resumeSession();else home();
+}else home();
 </script>
 </body>
 </html>

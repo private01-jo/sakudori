@@ -5,6 +5,8 @@
 - 公開物はすべて site/ 配下。トップは試験カタログ（site/index.html）。カードのデータは tools/catalog.json の exams / upcoming 配列で管理し、`python3 tools/stamp_site.py` でJavaScriptなしで読める静的HTMLとして書き込む（index.html のカードを手で書かない）
 - ページを増やしたら tools/stamp_site.py の PAGES に足す。canonical・OGP（<!--HEAD_META-->）と site/sitemap.xml はそこから作られる。各ページに <html lang="ja"> とフッターの「編集方針」リンクを入れる
 - シェア画像 site/og.png（1200×630）は実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/og/og.html、`python3 tools/make_og.py` で撮り直す。アプリの見た目を大きく変えたら撮り直す。人物の写真・イラストは使わない。IPA過去問の画面を写す場合は、出典（令和○年度 ITパスポート試験 問○）が画像内で読める大きさで写ること（読めないならPRプランナーのオリジナル問題の画面にする）
+- トップのヒーロー画像 site/img/hero-phone.webp（PCだけ表示。WebP・150KB以下・背景透明）も実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/hero/hero.html、`python3 tools/make_hero.py` で作り直す。og.png と同じく、人物の写真・イラストは使わず、IPA過去問を写す場合は出典が読めること
+- 資格カードは catalog.json の category（区分）・questionType（問題の種類）・nextShort（次の試験日）・countKey・resumeKey から作る。問題数は stamp_site.py がビルド済みのアプリから数える（手で書かない）。resumeKey はアプリの中断データのキーで、トップの「前回の続きから」が読む。アプリ側は URL の #resume で中断データから再開する
 - site/robots.txt：検索・回答用クローラー（OAI-SearchBot、Claude-SearchBot など）は許可、AI学習用（GPTBot、ClaudeBot、Google-Extended など）は不許可
 - 編集方針（site/editorial-policy/）に書いた内容（AIで作成し人が確認、誤り報告と訂正の方針）と運用をそろえる。正解・解説を変える訂正は更新履歴に載せる
 - 試験ごとに site/<slug>/index.html の自己完結1ファイル（外部依存なし）
@@ -34,6 +36,7 @@
   - 中小M&A検定：問題は data/ma-kentei/questions.json（id は MA-B01 形式。根拠 b は必須、禁忌肢 k は倫理・行動規範だけ）。アプリは tools/ma-kentei.template.html を `tools/build_ma_kentei.py` がビルドし（stamp_site.py から呼ばれる）、title・description・バッジの問題数も自動で埋める。合格基準・足切り・禁忌肢は受検案内どおり「目安」と書き、禁忌肢の「何個まで大丈夫」は書かない（公表されていない）。法令は令和8年3月末日時点
   - 手書きの箇所：トップの description（各試験の問題数）、トップのITパスポートFAQ（収録年度）、トップの更新情報、pr-planner の title・description（問題数）
 - サイトを更新したら更新日と更新履歴を必ず更新する（tools/site_meta.json の updates 先頭に利用者向けの言葉で1件足し、lastModified を合わせて `python3 tools/stamp_site.py`。トップ・各アプリ上部の最終更新日、JSON-LD の dateModified、更新履歴がまとめて書き換わる）
+- トップの資格カードの並び順は tools/catalog.json の exams の順。いまは申込締切（2026年12月25日）が一番近い中小M&A検定を先頭にしている。**中小M&A検定の試験（2027年1月28〜30日）が終わったら、元の順（PRプランナー → ITパスポート → 中小M&A検定）に戻す**（更新履歴にも1件足す）
 - 書籍は tools/books.json で一元管理し、`python3 tools/stamp_site.py` で各アプリに反映する。Amazonリンクは /dp/ISBN-10 の直リンク
 - 公式教材は毎年版が変わる。PRプランナーのテキストは例年3〜4月頃、参考問題集は例年6〜7月頃に新版を確認する
 - 人気書籍は根拠（ランキング確認日）を明記し、紹介文はオリジナル。価格・順位・レビューは表示しない。年2回見直す
