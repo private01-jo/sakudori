@@ -29,6 +29,7 @@ PAGES = [
     ("site/index.html", SITE_URL, None),
     ("site/pr-planner/index.html", SITE_URL + "pr-planner/", "pr-planner"),
     ("tools/it-passport.template.html", SITE_URL + "it-passport/", "it-passport"),
+    ("site/it-strategist/index.html", SITE_URL + "it-strategist/", "article"),
 ]
 
 
@@ -85,6 +86,8 @@ def main():
                           '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", rel)
         if exam is None:
             s = replace_block(s, "<!--UPDATES-->", "<!--/UPDATES-->", updates_html(updates), rel)
+        elif exam == "article":
+            pass  # 解説ページ：最終更新日と dateModified だけ
         else:
             mine = [{k: v for k, v in b.items() if k != "exam"} for b in books if b["exam"] == exam]
             payload = json.dumps(mine, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

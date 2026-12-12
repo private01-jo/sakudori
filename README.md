@@ -1,6 +1,6 @@
 # サクッとドリル（sakudori）
 
-広報・総務・人事向け資格の試験対策アプリ集（略称：サクドリ）。非公式の学習サイトです。
+仕事に効くビジネス資格・デジタル資格の試験対策アプリ集（略称：サクドリ）。ITパスポート、PRプランナーなど、ビジネスパーソンが仕事のために取る資格を扱います。非公式の学習サイトです。
 
 - 公開先: https://ukaru.upapp.jp （GitHub Pages）
 - ホスティング: GitHub Pages。`main` への push で `.github/workflows/pages.yml` が `site/` を公開する
