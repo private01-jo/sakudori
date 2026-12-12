@@ -1,0 +1,63 @@
+{
+  "_note": [
+    "トップの試験カタログ（exams）と近日対応予定（upcoming）。python3 tools/stamp_site.py で site/index.html に静的HTMLとして書き込む。",
+    "exams.status: open（公開中）/ soon（準備中。label だけ表示）。日程・受験料等は必ず公式サイトで確認し checkedAt に確認日を入れる。確認できない項目は空文字（行ごと非表示）。",
+    "upcoming: 試験名・開始時期は実施団体の最新表記で確認。未確定の情報は tentative に「（確認日時点・案）」。pageUrl は解説ページができたら入れる（なければリンクなし）。"
+  ],
+  "exams": [
+    {
+      "status": "open",
+      "name": "PRプランナー資格認定検定試験（1次）",
+      "org": "公益社団法人 日本パブリックリレーションズ協会",
+      "nextExam": "第41回 2027年度前期　2027年2月6日（土）〜21日（日）",
+      "application": "2026年12月1日開始",
+      "format": "CBT択一式",
+      "questions": "50問",
+      "duration": "80分",
+      "passLine": "正答率70%以上",
+      "fee": "一般11,000円（学生割引あり）",
+      "checkedAt": "2026年12月10日",
+      "appUrl": "pr-planner/",
+      "officialUrl": "https://pr-shikaku.prsj.or.jp/"
+    },
+    {
+      "status": "open",
+      "name": "ITパスポート試験",
+      "org": "独立行政法人 情報処理推進機構（IPA）",
+      "nextExam": "CBT方式で随時実施（2026年12月28日〜2027年1月下旬は一時休止。2027年度から新試験制度に移行予定）",
+      "application": "随時（休止明けの申込受付は2027年1月中旬以降に開始予定）",
+      "format": "CBT四肢択一式",
+      "questions": "100問",
+      "duration": "120分",
+      "passLine": "総合評価点600点以上、かつ分野別評価点がそれぞれ300点以上（いずれも1,000点満点）",
+      "fee": "7,500円（税込）",
+      "checkedAt": "2026年12月11日",
+      "appUrl": "it-passport/",
+      "officialUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/index.html"
+    }
+  ],
+  "upcoming": [
+    {
+      "badge": "新試験 準備中",
+      "name": "プロフェッショナルデジタルスキル（マネジメント）試験（仮称）",
+      "org": "独立行政法人 情報処理推進機構（IPA）",
+      "desc": "2026年度で終了するITストラテジスト試験の内容を多く含む新区分です（シラバス案の比較による）。",
+      "start": "2027年度夏頃から秋頃に開始予定",
+      "tentative": "（2026年12月12日時点・案）",
+      "checkedAt": "2026年12月12日",
+      "pageUrl": "it-strategist/",
+      "pageLabel": "ITストラテジストはどうなる？を読む"
+    },
+    {
+      "badge": "新設予定",
+      "name": "データマネジメント試験（仮称）",
+      "org": "独立行政法人 情報処理推進機構（IPA）",
+      "desc": "IPAが2027年度からの新しい試験制度で新設を予定している試験です。",
+      "start": "2027年度夏頃から秋頃に開始予定",
+      "tentative": "（2026年12月12日時点・案）",
+      "checkedAt": "2026年12月12日",
+      "pageUrl": "",
+      "pageLabel": ""
+    }
+  ]
+}

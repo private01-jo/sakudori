@@ -1,0 +1,61 @@
+# サクッとドリル robots.txt
+# 検索・回答のためのクローラーは許可し、AIの学習用データ収集クローラーは不許可にしています。
+
+# --- AIの学習用クローラー（不許可） ---
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+# --- 検索用クローラー（許可） ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# --- その他 ---
+User-agent: *
+Allow: /
+
+Sitemap: https://ukaru.upapp.jp/sitemap.xml

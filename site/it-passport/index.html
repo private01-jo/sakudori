@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ITパスポート過去問アプリ（無料・292問・解説つき）｜サクッとドリル</title>
 <meta name="description" content="IPA公開のITパスポート試験の過去問（令和6〜8年度）292問を解説つきで練習でき、本番と同じ100問・120分の模擬試験や、中断した問題から再開できる機能もある無料アプリです。">
+<!--HEAD_META-->
+<link rel="canonical" href="https://ukaru.upapp.jp/it-passport/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="サクッとドリル">
+<meta property="og:title" content="ITパスポート過去問アプリ（無料・292問・解説つき）｜サクッとドリル">
+<meta property="og:description" content="IPA公開のITパスポート試験の過去問（令和6〜8年度）292問を解説つきで練習でき、本番と同じ100問・120分の模擬試験や、中断した問題から再開できる機能もある無料アプリです。">
+<meta property="og:url" content="https://ukaru.upapp.jp/it-passport/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<!--/HEAD_META-->
 <!-- このファイルは tools/build_it_passport.py が生成する（292 令和6〜8年度 は収録データから自動で埋める）。直接編集せず、テンプレート（tools/it-passport.template.html）と data/it-passport/*.json を編集してビルドすること -->
 <style>
 :root{
@@ -66,6 +76,13 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .opt.wrong{border-color:var(--ng);background:#fdeeec}
 .opt.wrong .num{background:var(--ng)}
 .opt:disabled{opacity:1;color:var(--ink)}
+.opt .mark{margin-left:auto;flex-shrink:0;align-self:center;font-size:12px;font-weight:800;white-space:nowrap;padding-left:6px}
+.opt.correct .mark{color:var(--ok)} .opt.wrong .mark{color:var(--ng)}
+.opt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.kbd-hint{display:none;font-size:11px;color:var(--sub);margin-top:8px}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+.brk-row .bm{width:16px;text-align:center;font-weight:800;flex-shrink:0}
+.brk-legend{font-size:11px;color:var(--sub);margin-top:6px}
 .exp{margin-top:12px;border-radius:11px;padding:12px;font-size:13px;line-height:1.75;display:none}
 .exp.show{display:block}
 .exp.good{background:#ecf7f0;border:1px solid #bfe3cb}
@@ -129,7 +146,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <div class="wrap" id="app"></div>
 
 <footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。収録問題の著作権は独立行政法人情報処理推進機構（IPA）に帰属します。
-  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
+  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
 </footer>
 
 <script>
@@ -311,7 +328,7 @@ function home(){
       const qs=QS.filter(q=>q.m===m);
       if(!qs.length)continue;
       const mast=qs.filter(mastered).length;
-      chHtml+=`<button class="ch-btn" onclick="startChapter(${m})"><span class="nm">${chName(m)}</span><span class="pg ${mast===qs.length?'done':''}">${mast}/${qs.length}</span></button>`;
+      chHtml+=`<button class="ch-btn" onclick="startChapter(${m})"><span class="nm">${chName(m)}</span><span class="pg ${mast===qs.length?'done':''}">${mast===qs.length?'✓ ':''}${mast}/${qs.length}</span></button>`;
     }
     chHtml+='</div>';
   }
@@ -426,6 +443,7 @@ function render(){
     <div class="opts" id="opts">
       ${q.o.map((_,i)=>`<button class="opt ${picked===i?'sel':''}" onclick="pick(${i})"><span class="num">${KANA[i]}</span>${optBody(q,i)}</button>`).join('')}
     </div>
+    <div class="kbd-hint">PCでは 1〜4キーでア〜エを選択、Enterで回答・次へ</div>
     <div class="exp" id="exp"></div>
     <div class="actions" id="acts">
       ${mock?`
@@ -458,18 +476,37 @@ function pick(i){
   S.answered=true;saveResume(); /* 解答済みの問題は再開時に次の問題から */
   document.querySelectorAll('#opts .opt').forEach((b,bi)=>{
     b.disabled=true;
-    if(bi===q.a)b.classList.add('correct');
-    else if(bi===i&&!ok)b.classList.add('wrong');
+    if(bi===q.a){b.classList.add('correct');b.insertAdjacentHTML('beforeend',`<span class="mark">○ 正解${ok?'（あなたの回答）':''}</span>`)}
+    else if(bi===i&&!ok){b.classList.add('wrong');b.insertAdjacentHTML('beforeend','<span class="mark">✕ あなたの回答</span>')}
   });
   const exp=$('exp');
   exp.className='exp show '+(ok?'good':'bad');
-  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+KANA[q.a]}</span>${ok?'':negNote(q,i)}${rich(q.e)}${reportLink(q)}`;
+  exp.innerHTML=`<span class="verdict">${ok?'○ 正解！':'✕ 不正解…　正解は '+KANA[q.a]}</span>${ok?'':negNote(q,i)}${rich(q.e)}${reportLink(q)}`;
   $('acts').innerHTML=S.pos===S.list.length-1
     ?'<button class="btn ghost" onclick="home()">ホームへ</button><button class="btn primary" onclick="practiceDone()">結果を見る</button>'
     :'<button class="btn ghost" onclick="home()">中断</button><button class="btn primary" onclick="nav(1)">次の問題</button>';
   exp.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function nav(d){S.pos+=d;render()}
+/* PCのキー操作：1〜4で選択（フォーカス）、Enterで回答・次へ */
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  const opts=[...document.querySelectorAll('#opts .opt')];
+  if(!opts.length)return;
+  if(/^[1-4]$/.test(e.key)){
+    const b=opts[+e.key-1];
+    if(b&&!b.disabled){e.preventDefault();b.focus()}
+    return;
+  }
+  if(e.key==='Enter'){
+    const a=document.activeElement;
+    if(a&&(a.tagName==='BUTTON'||a.tagName==='A')&&!a.disabled)return; /* フォーカス中のボタン・リンクはそのまま押す */
+    const next=document.querySelector('#acts .btn.primary, #acts .btn.accent');
+    if(next){e.preventDefault();next.click()}
+  }
+});
 function confirmFinish(){
   const blank=S.ans.filter(a=>a===null).length;
   if(blank>0&&!confirm('未解答が'+blank+'問あります。採点しますか？'))return;
@@ -493,7 +530,7 @@ function practiceDone(){
 }
 function bar(label,r,n,line){
   const pct=n?Math.round(r/n*100):0;
-  return `<div class="brk-row"><span class="bn">${label}</span><div class="brk-bar"><i style="width:${pct}%;background:${pct>=line?'var(--ok)':'var(--accent)'}"></i></div><span style="width:64px;text-align:right">${r}/${n}問</span></div>`;
+  return `<div class="brk-row"><span class="bn">${label}</span><div class="brk-bar"><i style="width:${pct}%;background:${pct>=line?'var(--ok)':'var(--accent)'}"></i></div><span style="width:64px;text-align:right">${r}/${n}問</span><span class="bm" aria-label="${pct>=line?line+'%以上':line+'%未満'}">${pct>=line?'○':'△'}</span></div>`;
 }
 function finishMock(){
   if(S.timerId)clearInterval(S.timerId);
@@ -518,17 +555,17 @@ function finishMock(){
   const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${chName(w.q.m)}】${rich(w.q.q.replace(/\{\{(TBL|PRE)\}\}/g,'（表・図は出題画面を参照）'))}</div><div class="ra">正解：${KANA[w.q.a]}. ${rich(optText(w.q,w.q.a))}${w.a===null?'（未解答）':''}</div><div class="re">${negNote(w.q,w.a)}${rich(w.q.e)}</div><div class="re">${srcLine(w.q)}</div>${reportLink(w.q)}</div>`).join('');
   const mm=Math.floor(used/60),ss=used%60;
   let msg;
-  if(pass)msg='合格の目安をクリア！';
-  else if(p<60)msg='合格の目安（正答率60%）まであと'+(Math.ceil(n*0.6)-right)+'問';
-  else msg='総合はクリア。分野別で30%未満があります';
+  if(pass)msg='○ 合格の目安をクリア！';
+  else if(p<60)msg='△ 合格の目安（正答率60%）まであと'+(Math.ceil(n*0.6)-right)+'問';
+  else msg='△ 総合はクリア。分野別で30%未満があります';
   app.innerHTML=`
   <div class="card">
     <div class="score-ring"><b>${right}</b><span class="pct"> / ${n}問（${p}%）</span></div>
     <div class="verdict-big ${pass?'pass':'fail'}">${msg}</div>
     <div class="verdict-note">所要時間 ${mm}分${ss}秒 / 120分<br>本番はIRT（項目応答理論）で採点され、総合600点以上かつ各分野300点以上（いずれも1,000点満点）で合格です。この判定は正答率（総合60%・各分野30%）による目安です。</div>
   </div>
-  <div class="card"><h2>分野別の成績</h2><div class="brk">${fieldRows}</div></div>
-  <div class="card"><h2>中分類別の成績</h2><div class="brk">${brk}</div></div>
+  <div class="card"><h2>分野別の成績</h2><div class="brk">${fieldRows}</div><div class="brk-legend">○ 分野別の目安（正答率30%）以上　△ 30%未満</div></div>
+  <div class="card"><h2>中分類別の成績</h2><div class="brk">${brk}</div><div class="brk-legend">○ 正答率60%以上　△ 60%未満</div></div>
   ${wrongs.length?`<div class="card"><h2>間違えた問題（${wrongs.length}問）</h2>${rev}</div>`:''}
   <div class="actions" style="margin-top:14px">
     <button class="btn ghost" onclick="home()">ホームへ</button>

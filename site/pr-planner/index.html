@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PRプランナー1次試験 対策アプリ（無料・112問）｜サクッとドリル</title>
 <meta name="description" content="PRプランナー資格認定検定試験（1次）の試験項目14分野に沿ったオリジナル問題112問を解説つきで練習でき、本番と同じ50問・80分の模擬試験や、中断した問題から再開できる機能もある無料アプリです。">
+<!--HEAD_META-->
+<link rel="canonical" href="https://ukaru.upapp.jp/pr-planner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="サクッとドリル">
+<meta property="og:title" content="PRプランナー1次試験 対策アプリ（無料・112問）｜サクッとドリル">
+<meta property="og:description" content="PRプランナー資格認定検定試験（1次）の試験項目14分野に沿ったオリジナル問題112問を解説つきで練習でき、本番と同じ50問・80分の模擬試験や、中断した問題から再開できる機能もある無料アプリです。">
+<meta property="og:url" content="https://ukaru.upapp.jp/pr-planner/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<!--/HEAD_META-->
 <style>
 :root{
   --navy:#1b2a4a; --navy2:#24365e; --accent:#e8554d; --gold:#d9a53c;
@@ -52,6 +62,13 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .opt.wrong{border-color:var(--ng);background:#fdeeec}
 .opt.wrong .num{background:var(--ng)}
 .opt:disabled{opacity:1;color:var(--ink)}
+.opt .mark{margin-left:auto;flex-shrink:0;align-self:center;font-size:12px;font-weight:800;white-space:nowrap;padding-left:6px}
+.opt.correct .mark{color:var(--ok)} .opt.wrong .mark{color:var(--ng)}
+.opt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.kbd-hint{display:none;font-size:11px;color:var(--sub);margin-top:8px}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+.brk-row .bm{width:16px;text-align:center;font-weight:800;flex-shrink:0}
+.brk-legend{font-size:11px;color:var(--sub);margin-top:6px}
 .exp{margin-top:12px;border-radius:11px;padding:12px;font-size:13px;line-height:1.7;display:none}
 .exp.show{display:block}
 .exp.good{background:#ecf7f0;border:1px solid #bfe3cb}
@@ -119,7 +136,7 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 <div class="wrap" id="app"></div>
 
 <footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。
-  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
+  <nav class="foot-nav" aria-label="サイト情報"><a href="../">トップ</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a></nav>
 </footer>
 
 <script>
@@ -369,7 +386,7 @@ function home(){
     const c=idx+1,qs=QS.filter(q=>q.c===c);
     const done=qs.filter((q)=>{const gi=QS.indexOf(q);const st=stats[gi];return st&&((st.r||0)+(st.w||0))>0}).length;
     const mast=qs.filter((q)=>{const gi=QS.indexOf(q);const st=stats[gi];return st&&(st.r||0)>0&&!st.lw}).length;
-    return `<button class="ch-btn" onclick="startChapter(${c})"><span class="nm">第${c}章　${nm}</span><span class="pg ${mast===qs.length?'done':''}">${mast}/${qs.length}</span></button>`;
+    return `<button class="ch-btn" onclick="startChapter(${c})"><span class="nm">第${c}章　${nm}</span><span class="pg ${mast===qs.length?'done':''}">${mast===qs.length?'✓ ':''}${mast}/${qs.length}</span></button>`;
   }).join('');
   app.innerHTML=`
   <div class="stats">
@@ -474,6 +491,7 @@ function render(){
     <div class="opts" id="opts">
       ${q.o.map((t,i)=>`<button class="opt ${picked===i?'sel':''}" onclick="pick(${i})"><span class="num">${i+1}</span><span>${t}</span></button>`).join('')}
     </div>
+    <div class="kbd-hint">PCでは 1〜4キーで選択、Enterで回答・次へ</div>
     <div class="exp" id="exp"></div>
     <div class="actions" id="acts">
       ${mock?`
@@ -506,18 +524,37 @@ function pick(i){
   S.answered=true;saveResume(); /* 解答済みの問題は再開時に次の問題から */
   document.querySelectorAll('#opts .opt').forEach((b,bi)=>{
     b.disabled=true;
-    if(bi===q.a)b.classList.add('correct');
-    else if(bi===i&&!ok)b.classList.add('wrong');
+    if(bi===q.a){b.classList.add('correct');b.insertAdjacentHTML('beforeend',`<span class="mark">○ 正解${ok?'（あなたの回答）':''}</span>`)}
+    else if(bi===i&&!ok){b.classList.add('wrong');b.insertAdjacentHTML('beforeend','<span class="mark">✕ あなたの回答</span>')}
   });
   const exp=$('exp');
   exp.className='exp show '+(ok?'good':'bad');
-  exp.innerHTML=`<span class="verdict">${ok?'正解！':'不正解…　正解は '+(q.a+1)+' 番'}</span>${ok?'':negNote(q,i)}${q.e}${reportLink(q)}`;
+  exp.innerHTML=`<span class="verdict">${ok?'○ 正解！':'✕ 不正解…　正解は '+(q.a+1)+' 番'}</span>${ok?'':negNote(q,i)}${q.e}${reportLink(q)}`;
   $('acts').innerHTML=S.pos===S.list.length-1
     ?'<button class="btn ghost" onclick="home()">ホームへ</button><button class="btn primary" onclick="practiceDone()">結果を見る</button>'
     :'<button class="btn ghost" onclick="home()">中断</button><button class="btn primary" onclick="nav(1)">次の問題</button>';
   exp.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function nav(d){S.pos+=d;render()}
+/* PCのキー操作：1〜4で選択（フォーカス）、Enterで回答・次へ */
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  const opts=[...document.querySelectorAll('#opts .opt')];
+  if(!opts.length)return;
+  if(/^[1-4]$/.test(e.key)){
+    const b=opts[+e.key-1];
+    if(b&&!b.disabled){e.preventDefault();b.focus()}
+    return;
+  }
+  if(e.key==='Enter'){
+    const a=document.activeElement;
+    if(a&&(a.tagName==='BUTTON'||a.tagName==='A')&&!a.disabled)return; /* フォーカス中のボタン・リンクはそのまま押す */
+    const next=document.querySelector('#acts .btn.primary, #acts .btn.accent');
+    if(next){e.preventDefault();next.click()}
+  }
+});
 function confirmFinish(){
   const blank=S.ans.filter(a=>a===null).length;
   if(blank>0&&!confirm('未解答が'+blank+'問あります。採点しますか？'))return;
@@ -555,17 +592,17 @@ function finishMock(){
   const n=S.list.length,p=Math.round(right/n*100),pass=p>=70;
   const brk=Object.keys(byCh).sort((a,b)=>a-b).map(c=>{
     const b=byCh[c],pct=Math.round(b.r/b.n*100);
-    return `<div class="brk-row"><span class="bn">第${c}章 ${CHAPTERS[c-1]}</span><div class="brk-bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--accent)'}"></i></div><span style="width:52px;text-align:right">${b.r}/${b.n}問</span></div>`;
+    return `<div class="brk-row"><span class="bn">第${c}章 ${CHAPTERS[c-1]}</span><div class="brk-bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--accent)'}"></i></div><span style="width:52px;text-align:right">${b.r}/${b.n}問</span><span class="bm" aria-label="${pct>=70?'70%以上':'70%未満'}">${pct>=70?'○':'△'}</span></div>`;
   }).join('');
   const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【第${w.q.c}章】${w.q.q}</div><div class="ra">正解：${w.q.a+1}. ${w.q.o[w.q.a]}${w.a===null?'（未解答）':''}</div><div class="re">${negNote(w.q,w.a)}${w.q.e}</div>${reportLink(w.q)}</div>`).join('');
   const mm=Math.floor(used/60),ss=used%60;
   app.innerHTML=`
   <div class="card">
     <div class="score-ring"><b>${right}</b><span class="pct"> / ${n}問（${p}%）</span></div>
-    <div class="verdict-big ${pass?'pass':'fail'}">${pass?'合格ライン突破！':'合格ラインまであと'+(Math.ceil(n*0.7)-right)+'問'}</div>
+    <div class="verdict-big ${pass?'pass':'fail'}">${pass?'○ 合格ライン突破！':'△ 合格ラインまであと'+(Math.ceil(n*0.7)-right)+'問'}</div>
     <div class="verdict-note">本番の合格基準：正答率70%以上　｜　所要時間 ${mm}分${ss}秒 / 80分</div>
   </div>
-  <div class="card"><h2>章別の成績</h2><div class="brk">${brk}</div></div>
+  <div class="card"><h2>章別の成績</h2><div class="brk">${brk}</div><div class="brk-legend">○ 正答率70%以上　△ 70%未満</div></div>
   ${wrongs.length?`<div class="card"><h2>間違えた問題（${wrongs.length}問）</h2>${rev}</div>`:''}
   <div class="actions" style="margin-top:14px">
     <button class="btn ghost" onclick="home()">ホームへ</button>

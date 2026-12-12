@@ -4,12 +4,17 @@
 一元管理するデータ:
   tools/site_meta.json  最終更新日（lastModified）と更新履歴（updates、新しい順）
   tools/books.json      公式教材・よく選ばれている参考書（試験ごと）
+  tools/catalog.json    トップの試験カタログ（exams）と近日対応予定（upcoming）
 
 書き込む場所（各ページのマーカーの間を毎回作り直す）:
   <!--LASTMOD-->…<!--/LASTMOD-->      最終更新日の表示（トップ・各アプリの上部）
   <!--PAGE_LD-->…<!--/PAGE_LD-->      WebPage の JSON-LD（dateModified）
   <!--UPDATES-->…<!--/UPDATES-->      トップの更新履歴（最新5件＋「すべて見る」）
   /*__BOOKS__*/…/*__/BOOKS__*/          アプリ内の書籍データ（const BOOKS=[...]）
+  <!--HEAD_META-->…<!--/HEAD_META-->  canonical と OGP（title・description から作る。全ページ）
+  <!--CATALOG-->…<!--/CATALOG-->      トップの試験カタログ（JavaScriptなしで読める静的HTML）
+  <!--UPCOMING-->…<!--/UPCOMING-->    トップの近日対応予定
+あわせて site/sitemap.xml を PAGES から作り直す。
 
 使い方: python3 tools/stamp_site.py
 """
@@ -24,13 +29,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://ukaru.upapp.jp/"
 SHOW_LATEST = 5
 
-# ページ: (ファイル, 公開URL, 書籍の試験キー)
+# ページ: (ファイル, 公開URL, 種類)
+#   None=トップ / 試験キー=アプリ（書籍あり） / "article"=解説ページ（最終更新日あり） / "static"=運営者情報など（head だけ）
+# ページを増やしたらここに足す（sitemap.xml にも載る）
 PAGES = [
     ("site/index.html", SITE_URL, None),
     ("site/pr-planner/index.html", SITE_URL + "pr-planner/", "pr-planner"),
     ("tools/it-passport.template.html", SITE_URL + "it-passport/", "it-passport"),
     ("site/it-strategist/index.html", SITE_URL + "it-strategist/", "article"),
+    ("site/editorial-policy/index.html", SITE_URL + "editorial-policy/", "static"),
+    ("site/about/index.html", SITE_URL + "about/", "static"),
+    ("site/privacy/index.html", SITE_URL + "privacy/", "static"),
 ]
+SITE_NAME = "サクッとドリル"
 
 
 def ja_date(iso):
@@ -61,9 +72,78 @@ def updates_html(updates):
     return out + "      "
 
 
+def esc(v):
+    return html.escape(str(v), quote=True)
+
+
+def head_meta(title, desc, url, is_top):
+    tags = [
+        f'<link rel="canonical" href="{esc(url)}">',
+        f'<meta property="og:type" content="{"website" if is_top else "article"}">',
+        f'<meta property="og:site_name" content="{SITE_NAME}">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(desc)}">',
+        f'<meta property="og:url" content="{esc(url)}">',
+        '<meta property="og:locale" content="ja_JP">',
+        '<meta name="twitter:card" content="summary">',
+    ]
+    return "\n" + "\n".join(tags) + "\n"
+
+
+def fact_row(label, value, cls=""):
+    if not value:
+        return ""
+    c = f' class="{cls}"' if cls else ""
+    return f"<div><dt>{label}</dt><dd{c}>{esc(value)}</dd></div>"
+
+
+def exam_card(e):
+    if e["status"] == "soon":
+        return f'\n      <article class="card soon">{esc(e.get("label") or "準備中")}</article>'
+    spec = "／".join(x for x in (e.get("format"), e.get("questions"), e.get("duration")) if x)
+    rows = "".join([fact_row("次回試験", e.get("nextExam"), "next"), fact_row("申込期間", e.get("application")),
+                    fact_row("方式・問題", spec), fact_row("合格基準", e.get("passLine")), fact_row("受験料", e.get("fee"))])
+    checked = f'<p class="checked">※ 情報確認日：{esc(e["checkedAt"])}時点</p>' if e.get("checkedAt") else ""
+    acts = ""
+    if e.get("appUrl"):
+        acts += f'<a class="btn btn-primary" href="{esc(e["appUrl"])}">対策アプリで学ぶ</a>'
+    if e.get("officialUrl"):
+        acts += f'<a class="btn btn-ghost" href="{esc(e["officialUrl"])}" target="_blank" rel="noopener noreferrer">公式サイト</a>'
+    return f"""
+      <article class="card">
+        <h3>{esc(e["name"])}</h3>
+        <p class="org">{esc(e["org"])}</p>
+        <dl class="facts">{rows}</dl>
+        {checked}
+        <div class="actions">{acts}</div>
+      </article>"""
+
+
+def upcoming_card(u):
+    link = (f'<div class="actions"><a class="btn btn-ghost" href="{esc(u["pageUrl"])}">{esc(u["pageLabel"])}</a></div>'
+            if u.get("pageUrl") else "")
+    return f"""
+      <article class="card upcoming">
+        <span class="badge">{esc(u["badge"])}</span>
+        <h3>{esc(u["name"])}</h3>
+        <p class="org">{esc(u["org"])}</p>
+        <p class="desc">{esc(u["desc"])}</p>
+        <dl class="facts">{fact_row("開始時期", u.get("start"), "next")}</dl>
+        <p class="checked"><span class="tentative">{esc(u["tentative"])}</span>　※ 情報確認日：{esc(u["checkedAt"])}時点</p>
+        {link}
+      </article>"""
+
+
+def sitemap(last):
+    urls = "".join(f"  <url><loc>{esc(url)}</loc><lastmod>{last}</lastmod></url>\n" for _, url, _ in PAGES)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+
+
 def main():
     meta = json.load(open(os.path.join(ROOT, "tools/site_meta.json"), encoding="utf-8"))
     books = json.load(open(os.path.join(ROOT, "tools/books.json"), encoding="utf-8"))["books"]
+    catalog = json.load(open(os.path.join(ROOT, "tools/catalog.json"), encoding="utf-8"))
     last = meta["lastModified"]
     updates = sorted(meta["updates"], key=lambda u: u["date"], reverse=True)
     if updates and updates[0]["date"] != last:
@@ -77,23 +157,36 @@ def main():
     for rel, url, exam in PAGES:
         path = os.path.join(ROOT, rel)
         s = open(path, encoding="utf-8").read()
-        s = replace_block(s, "<!--LASTMOD-->", "<!--/LASTMOD-->", time_tag(last), rel)
-        # it-passport のテンプレートの {{IP_COUNT}} などは build_it_passport.py が埋める
-        title = re.search(r"<title>(.*?)</title>", s).group(1)
+        static = exam == "static"
+        s = replace_block(s, "<!--LASTMOD-->", "<!--/LASTMOD-->", time_tag(last), rel, required=not static)
+        # it-passport のテンプレートの {{IP_COUNT}} などは build_it_passport.py が埋める（OGP内も同じく置換される）
+        title = html.unescape(re.search(r"<title>(.*?)</title>", s).group(1))
+        desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', s).group(1))
+        if not re.search(r'<html lang="ja">', s):
+            sys.exit(f"{rel}: <html lang=\"ja\"> がない")
+        s = replace_block(s, "<!--HEAD_META-->", "<!--/HEAD_META-->", head_meta(title, desc, url, exam is None), rel)
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "dateModified": last,
               "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": SITE_URL}}
         s = replace_block(s, "<!--PAGE_LD-->", "<!--/PAGE_LD-->",
-                          '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", rel)
+                          '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", rel,
+                          required=not static)
         if exam is None:
             s = replace_block(s, "<!--UPDATES-->", "<!--/UPDATES-->", updates_html(updates), rel)
-        elif exam == "article":
-            pass  # 解説ページ：最終更新日と dateModified だけ
+            s = replace_block(s, "<!--CATALOG-->", "<!--/CATALOG-->",
+                              "".join(exam_card(e) for e in catalog["exams"]) + "\n    ", rel)
+            s = replace_block(s, "<!--UPCOMING-->", "<!--/UPCOMING-->",
+                              "".join(upcoming_card(u) for u in catalog["upcoming"]) + "\n    ", rel)
+        elif exam in ("article", "static"):
+            pass  # 解説ページ・運営者情報など：書籍なし
         else:
             mine = [{k: v for k, v in b.items() if k != "exam"} for b in books if b["exam"] == exam]
             payload = json.dumps(mine, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
             s = replace_block(s, "/*__BOOKS__*/", "/*__/BOOKS__*/", f"const BOOKS={payload};", rel)
         open(path, "w", encoding="utf-8").write(s)
         print("stamped", rel)
+
+    open(os.path.join(ROOT, "site/sitemap.xml"), "w", encoding="utf-8").write(sitemap(last))
+    print("wrote site/sitemap.xml")
 
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_it_passport.py")], check=True)
 

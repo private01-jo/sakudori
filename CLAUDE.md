@@ -2,7 +2,10 @@
 仕事に効くビジネス資格・デジタル資格の試験対策アプリ集。ITパスポート、PRプランナーなど、ビジネスパーソンが仕事のために取る資格を扱う。略称サクドリ。公開先 https://ukaru.upapp.jp
 
 ## 構成ルール
-- 公開物はすべて site/ 配下。トップは試験カタログ（site/index.html、exams配列で管理）
+- 公開物はすべて site/ 配下。トップは試験カタログ（site/index.html）。カードのデータは tools/catalog.json の exams / upcoming 配列で管理し、`python3 tools/stamp_site.py` でJavaScriptなしで読める静的HTMLとして書き込む（index.html のカードを手で書かない）
+- ページを増やしたら tools/stamp_site.py の PAGES に足す。canonical・OGP（<!--HEAD_META-->）と site/sitemap.xml はそこから作られる。各ページに <html lang="ja"> とフッターの「編集方針」リンクを入れる
+- site/robots.txt：検索・回答用クローラー（OAI-SearchBot、Claude-SearchBot など）は許可、AI学習用（GPTBot、ClaudeBot、Google-Extended など）は不許可
+- 編集方針（site/editorial-policy/）に書いた内容（AIで作成し人が確認、誤り報告と訂正の方針）と運用をそろえる。正解・解説を変える訂正は更新履歴に載せる
 - 試験ごとに site/<slug>/index.html の自己完結1ファイル（外部依存なし）
 - 各試験はトップページに紹介セクション（どんな資格？/向いている人/価値/FAQ3問）を置き、FAQはJSON-LD化する。文章はやわらかい紹介調で、根拠のない断定はしない
 - mainへのpushで自動公開される。壊れた状態でpushしない。push前にJSの構文確認を行う
