@@ -1,5 +1,5 @@
 {
-  "_comment": "書籍データの一元管理。kind=official（公式教材）/ popular（よく選ばれている参考書）。url は Amazon の /dp/ISBN-10 直リンク。価格・順位・星の数・レビューは載せない。checked は書誌（書名・版・ISBN）を確認した日。target は対象試験のラベル（小さなバッジで表示。空なら出さない）。associateTag は AmazonアソシエイトのトラッキングID。url には tag を書かず、tools/stamp_site.py が各アプリに書き込むときに ?tag= を付ける（今後追加するリンクにも自動で付く）",
+  "_comment": "書籍データの一元管理。kind=official（公式教材）/ popular（よく選ばれている参考書）。url は Amazon の /dp/ISBN-10 直リンク。価格・順位・星の数・レビューは載せない。checked は書誌（書名・版・ISBN）を確認した日。target は対象試験のラベル（小さなバッジで表示。空なら出さない）。associateTag は AmazonアソシエイトのトラッキングID。url には tag を書かず、tools/stamp_site.py が各アプリに書き込むときに ?tag= を付ける（今後追加するリンクにも自動で付く）。errataUrl/errataText があれば紹介文の下に正誤表へのリンクを出す（出版社が公開している正誤表。アソシエイトのタグは付けない）",
   "associateTag": "upapp0a-22",
   "books": [
     {
@@ -102,6 +102,50 @@
       "basis": "",
       "linkText": "",
       "blurb": "PRプランナーの対策本は、日本パブリックリレーションズ協会の公式教材（上のリンク）がほぼすべてです。2026年12月11日にAmazonで確認したところ、ほかには個人で出版された問題集がいくつかある程度で、定番として紹介できる市販の参考書は見当たりませんでした。まずは公式テキストと参考問題集をおすすめします。"
+    },
+    {
+      "exam": "ma-kentei",
+      "kind": "note",
+      "title": "",
+      "edition": "",
+      "publisher": "",
+      "isbn13": "",
+      "isbn10": "",
+      "url": "",
+      "checked": "2026-12-12",
+      "basis": "試験の公式FAQ（https://www.ginken.biz/ma/question.html）「Ｑテキストや問題集等はありますか。」の回答「中小企業庁による公式テキストや問題集等はございません。」で確認",
+      "linkText": "",
+      "blurb": "公式テキストは2026年12月時点で刊行されていません。"
+    },
+    {
+      "exam": "ma-kentei",
+      "kind": "popular",
+      "title": "中小M&A実務の基本　事前相談からDD、最終契約、リスクマネジメントまで",
+      "edition": "",
+      "publisher": "税務経理協会",
+      "isbn13": "9784419073282",
+      "isbn10": "4419073284",
+      "url": "https://www.amazon.co.jp/dp/4419073284",
+      "checked": "2026-12-12",
+      "basis": "出版社の書籍ページ（https://www.zeikei.co.jp/book/b10195058.html）に検定対応・ガイドライン第3版準拠の記載。2026年12月12日にAmazonの商品ページでISBN-10の一致と、新品の在庫あり（販売元 Amazon.co.jp）を確認",
+      "linkText": "『中小M&A実務の基本』をAmazonで見る",
+      "blurb": "この検定に対応すると出版社が明記している、今のところ唯一の市販書です。中小M&Aガイドライン（第3版）とスキルマップをもとに、4科目すべてを扱っています。試験範囲と章の対応表が付いているので、ドリルで間違えた分野を本で確かめる使い方に向いています。",
+      "errataUrl": "https://hondana-storage.s3.amazonaws.com/112/files/%E6%AD%A3%E8%AA%A4%E8%A1%A8%EF%BC%8820261119%EF%BC%897328%E4%B8%AD%E5%B0%8FM%26A%E5%AE%9F%E5%8B%99%E3%81%AE%E5%9F%BA%E6%9C%AC.pdf",
+      "errataText": "正誤表（税務経理協会・PDF）"
+    },
+    {
+      "exam": "ma-kentei",
+      "kind": "popular",
+      "title": "買い手の視点からみた中小企業M&AマニュアルQ&A〈第3版〉",
+      "edition": "",
+      "publisher": "中央経済社",
+      "isbn13": "9784502544217",
+      "isbn10": "4502544213",
+      "url": "https://www.amazon.co.jp/dp/4502544213",
+      "checked": "2026-12-12",
+      "basis": "出版社の書籍ページ（https://www.biz-book.jp/isbn/978-4-502-54421-7）の目次に「中小M&Aガイドライン（第3版）の概要」。2026年12月12日にAmazonの商品ページでISBN-10の一致と、新品の在庫あり（販売元 Amazon.co.jp）を確認",
+      "linkText": "『買い手の視点からみた中小企業M&AマニュアルQ&A〈第3版〉』をAmazonで見る",
+      "blurb": "ガイドライン第3版の概要から、基本合意、DD、最終契約、PMIまでをQ&A形式で追える一冊です。M&A実務と法務の流れをつかみたい人に向いています。買い手側の視点で書かれているので、『中小M&A実務の基本』とあわせて読むと理解が深まります。"
     }
   ]
 }

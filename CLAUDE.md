@@ -39,6 +39,7 @@
 - トップの資格カードの並び順は tools/catalog.json の exams の順。いまは申込締切（2026年12月25日）が一番近い中小M&A検定を先頭にしている。**中小M&A検定の試験（2027年1月28〜30日）が終わったら、元の順（PRプランナー → ITパスポート → 中小M&A検定）に戻す**（更新履歴にも1件足す）
 - 書籍は tools/books.json で一元管理し、`python3 tools/stamp_site.py` で各アプリに反映する。Amazonリンクは /dp/ISBN-10 の直リンクで、url にはタグを書かない（stamp_site.py が ?tag= を付ける）。リンクは rel="sponsored noopener"・target="_blank"。全ページのフッターにアソシエイトの表示（stamp_site.py の ASSOCIATE_NOTE、ないとエラー）。価格・ランキング・レビューの星は表示しない
 - 公式教材は毎年版が変わる。PRプランナーのテキストは例年3〜4月頃、参考問題集は例年6〜7月頃に新版を確認する
+- 中小M&A検定の参考書（books.json の exam=ma-kentei）は2026年12月12日に掲載。「公式テキスト未刊行」の1行は試験の公式FAQ（https://www.ginken.biz/ma/question.html）が根拠なので、公式テキストが出たら差し替える。正誤表は errataUrl（出版社のPDF。ファイル名に日付が入るので、改訂されたらURLを更新する）
 - 人気書籍は根拠（ランキング確認日）を明記し、紹介文はオリジナル。価格・順位・レビューは表示しない。年2回見直す
 
 ## マネタイズ方針
