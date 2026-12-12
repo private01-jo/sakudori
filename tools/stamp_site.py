@@ -165,8 +165,8 @@ def upcoming_card(u):
         <p class="org">{esc(u["org"])}</p>
         <p class="desc">{esc(u["desc"])}</p>
         <dl class="facts">{fact_row("開始時期", u.get("start"), "next")}</dl>
-        <p class="checked"><span class="tentative">{esc(u["tentative"])}</span>　※ 情報確認日：{esc(u["checkedAt"])}時点</p>
         {link}
+        <p class="checked upcoming-checked">※ 情報確認日：{esc(u["checkedAt"])}</p>
       </article>"""
 
 
