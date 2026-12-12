@@ -52,6 +52,14 @@
 - 本のカード（タイル）と書名もAmazonへのリンク（ボタンと同じURL・tag・rel・target）。タイルのリンクは aria-hidden と tabindex="-1" で読み上げ・Tab移動から外す。PCではマウスを乗せるとタイルが浮き、書名に下線
 - 人気書籍は根拠（ランキング確認日）を明記し、紹介文はオリジナル。価格・順位・レビューは表示しない。年2回見直す
 
+## 作業メモ（2026-12-13 時点。次のセッションへの引き継ぎ）
+- 2026-12-13 に push 済み：1bc8fd9（トップ整理・共通部品・本棚バナー・カタログ3列）→ bf1a88e / 4aef92c（バナーの文）→ 36c74c0（紙吹雪を画面中央から）→ 2eb54e4（紙吹雪を「○ 正解！」の文字から。見えてから弾け、スクロールで一緒に動く）→ 4f6edb0（スマホも左右の広がりをPCと同じに戻す）。どれも本番で確認済み。未完了の作業はない
+- 紙吹雪の最終仕様は「構成ルール」の紙吹雪の項のとおり。375pxでは「○ 正解！」が左寄り（中心が画面左端から約75px）なので、左側の一部は画面の外で切れる（ユーザー了承済み）。画面内に見える量は左が右の約5〜7割、横スクロールなし
+- アプリの回答の流れ：pick(i) が解説欄 #exp に `<span class="verdict">○ 正解！</span>` を入れ、exp.scrollIntoView({behavior:'smooth',block:'nearest'}) のあと、練習モードの正解なら Confetti.burst(exp.querySelector('.verdict'))。render()・home() で Confetti.stop()
+- 確認のしかた：ヘッドレスChromeをCDPで動かすNodeスクリプト＋ `python3 -m http.server`（空いているポート）で site/ を配信。3アプリ×375px・1280px×解説が短い問題/長い問題、連続正解、模擬試験・不正解・reduced-motion で出ないこと、を見る。スクリーンショット・連続画像は ~/Downloads/sakudori-design/（例：confetti_verdict_frames_375.png・_1280.png）
+- テストでの注意：アプリ以外のページはなめらかスクロールなので、テストのスクロールは behavior:'instant'。startAll() は中断データがあると confirm を出すので、ダイアログは自動で承認する。.verdict は横幅いっぱいのブロックなので、文字の位置は Range（selectNodeContents）で測る。紙吹雪は「○ 正解！」が見えてから出るので、pick 直後ではなく少し待ってから canvas を数える
+- push 前の確認：`python3 tools/stamp_site.py` → `python3 tools/check_counts.py`（NG がないこと）→ 各ページの `<script>` を取り出して `node --check`。更新したら site_meta.json の updates と lastModified も
+
 ## マネタイズ方針
 - 無料公開＋Amazonアソシエイト（トラッキングID upapp0a-22。tools/books.json の associateTag）＋将来、履歴管理等の月300円課金
 - 広告は当面入れない
