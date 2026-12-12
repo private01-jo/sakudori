@@ -61,19 +61,18 @@
   .lastmod { margin: 8px 0 0; font-size: .75rem; opacity: .7; }
 
   main { padding: 24px 16px 40px; }
-  .grid + .section-title { margin-top: var(--section-gap); }
-  .guide-link + .section-title { margin-top: var(--section-gap); }
-  .guide-link { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; padding: 12px 40px 12px 16px; background: #fff; border: 1.5px solid var(--navy); border-radius: 12px; text-decoration: none; color: var(--navy); position: relative; line-height: 1.5; }
-  .guide-link::after { content: "→"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--shu); }
-  .guide-link-t { font-weight: 800; font-size: .95rem; }
-  .guide-link-d { font-size: .78rem; color: #5b6478; }
+  /* セクション見出し：トップ全体で同じ大きさ・余白（見出しの上はスマホ32px・PC48px） */
   .section-title {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    margin: 0 0 14px;
+    line-height: 1.5;
+    letter-spacing: .03em;
+    margin: var(--section-gap) 0 16px;
     padding-left: 10px;
     border-left: 4px solid var(--shu);
   }
+  .section-title.first { margin-top: 0; }
+  @media (min-width: 760px) { .section-title { font-size: 1.15rem; margin-bottom: 20px; } }
 
   .grid {
     display: grid;
@@ -156,7 +155,6 @@
     text-align: center;
   }
   footer p { margin: 2px 0; opacity: .9; }
-  .updates { margin-top: var(--section-gap); }
   .updated { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
   .update-list {
     list-style: none; margin: 0; padding: 14px 18px;
@@ -168,11 +166,10 @@
   .update-list time { color: var(--muted); font-size: .85rem; white-space: nowrap; }
   @media (min-width: 760px) { .update-list li { grid-template-columns: 9em 1fr; } }
   .update-more { margin-top: 8px; }
-  .update-more summary { cursor: pointer; color: var(--navy-soft); font-size: .9rem; font-weight: 700; padding: 6px 2px; }
+  .update-more summary { min-height: 44px; padding: 11px 2px; color: var(--navy-soft); font-size: .9rem; font-weight: 700; }
   .update-more[open] summary { margin-bottom: 6px; }
   .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
   .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
-  .intro { margin-top: var(--section-gap); }
   .intro-body {
     background: var(--paper);
     border: 1px solid var(--line);
@@ -181,20 +178,16 @@
     line-height: 1.95;
     font-size: .95rem;
   }
-  .intro-body h3 {
+  .intro-body h4 {
     margin: 0 0 8px;
     font-size: 1.05rem;
     color: var(--navy);
     padding-bottom: 6px;
     border-bottom: 2px solid var(--kinari);
   }
-  .intro-body h3::before { content: "■ "; color: var(--shu); font-size: .8em; }
+  .intro-body h4:not(.intro-q)::before { content: "■ "; color: var(--shu); font-size: .8em; }
   .intro-body p { margin: 0 0 14px; }
   .intro-body section { margin-bottom: 20px; }
-  .faq dl { margin: 0; }
-  .faq dt { font-weight: 700; color: var(--navy); margin-top: 12px; }
-  .faq dd { margin: 4px 0 0; padding: 0 0 12px; border-bottom: 1px dashed var(--line); }
-  .faq dd:last-child { border-bottom: none; }
   @media (min-width: 760px) {
     .intro-body { padding: 30px 32px 14px; font-size: 1rem; }
   }
@@ -236,8 +229,8 @@
   .resume-row .btn { flex: none; padding: 9px 14px; font-size: .9rem; }
 
   /* ---- 資格カード ---- */
-  .card.exam { padding: 16px 16px 14px; }
-  .card.exam .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .card.exam-body { padding: 16px 16px 14px; }
+  .card.exam-body .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   .tag {
     display: inline-flex; align-items: center; justify-content: center;
     box-sizing: border-box; height: 24px; padding: 0 10px;
@@ -251,16 +244,102 @@
     .tag-t { transform: translateY(0.8px); }
   }
   .key .deadline dt, .key .deadline dd { color: var(--shu); font-weight: 700; }
-  .card.exam .org { margin: 0 0 10px; }
+  .card.exam-body .org { margin: 0 0 10px; }
   .key { margin: 0 0 12px; font-size: .9rem; }
   .key > div { display: grid; grid-template-columns: 5em 1fr; gap: 8px; padding: 5px 0; border-top: 1px dashed var(--line); }
   .key dt { font-weight: 700; color: var(--navy-soft); }
   .key dd { margin: 0; }
-  .card.exam > .btn-primary { flex: none; margin-top: auto; }
-  .more { margin-top: 10px; font-size: .9rem; }
-  .more summary { cursor: pointer; color: var(--navy-soft); font-weight: 700; font-size: .85rem; padding: 4px 0; }
-  .more .facts { margin-top: 6px; }
-  .more .actions { margin-top: 0; }
+  .card.exam-body > .btn-primary { flex: none; margin-top: auto; }
+
+  /* 資格カードの並び：本体（.exam-body）は横の行で高さをそろえ、ボタンの位置をそろえる。
+     「試験の詳細・公式サイト」（details）は行をまたがず、開いたカードだけが伸びる（subgrid）。隣のカードは引き伸ばされない */
+  #exam-list { row-gap: 0; }
+  .exam { display: grid; grid-template-rows: subgrid; grid-row: span 2; margin-bottom: 16px; }
+  .exam > .card.exam-body { border-bottom: none; border-radius: 12px 12px 0 0; box-shadow: none; }
+  .exam > .more { align-self: start; margin: 0; background: var(--paper); border: 1px solid var(--line); border-top: 1px dashed var(--line); border-radius: 0 0 12px 12px; padding: 0 16px; font-size: .9rem; }
+  @supports not (grid-template-rows: subgrid) { .exam { display: flex; flex-direction: column; } }
+  @media (min-width: 760px) { .exam { margin-bottom: 20px; } }
+  /* 試験が3つなので、広い画面は3列。3列でも窮屈にならないよう、ページの幅を少し広げ、詳細の見出し列を狭める */
+  @media (min-width: 1100px) {
+    #exam-list { grid-template-columns: repeat(3, 1fr); }
+    .wrap { max-width: 1040px; }
+    #exam-list .facts > div { grid-template-columns: 5.5em 1fr; }
+  }
+  /* 試験名・日付などは文節の切れ目で改行する（対応ブラウザのみ。日付の範囲は「〜」のあとでだけ改行） */
+  .exam-body h3, .exam-body .org, .key dd, .facts dd { word-break: auto-phrase; }
+  .nb { display: inline-block; }
+  .more summary { color: var(--navy-soft); font-weight: 700; font-size: .85rem; padding: 11px 0; min-height: 44px; }
+  .more[open] > summary { padding-bottom: 4px; }
+  .more .facts { margin-top: 2px; }
+  .more .actions { margin: 0 0 16px; }
+
+  /* 参考書ガイドへの入口：本の背表紙を本棚のように並べる（書名は縦書き。表紙画像は使わない）。バナー全体で1つのリンク。
+     背は最小の高さ（--h）から書名・出版社の長さに合わせて伸びるので、文字は切れない。
+     収まらない本は2段目に回して隠す（スマホは収まる冊数だけ。横にはみ出さない） */
+  .shelf-link { display: flex; flex-direction: column; align-items: stretch; margin-top: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--navy); overflow: hidden; }
+  .shelf { display: block; padding: 18px 16px 0; background: linear-gradient(#efece3, #e6e1d3); }
+  .shelf-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; align-content: flex-start; gap: 0 3px; height: 236px; overflow: hidden; padding-top: 14px; border-bottom: 8px solid var(--navy); }
+  .spine { display: flex; flex-direction: column; align-items: center; gap: 8px; box-sizing: border-box; min-height: calc(var(--h) * 1px); min-width: calc(26px + var(--w) * 1px); padding: 12px calc(4px + var(--w) * 1px) 9px; border-radius: 3px 3px 1px 1px; background: var(--navy); color: #fff; box-shadow: inset 2px 0 0 rgba(255,255,255,.14), inset -3px 0 0 rgba(0,0,0,.2); position: relative; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+  .spine::before, .spine::after { content: ""; position: absolute; left: 4px; right: 4px; height: 2px; background: currentColor; opacity: .35; }
+  .spine::before { top: 6px; }
+  .spine::after { bottom: 4px; }
+  .sp-t, .sp-p { writing-mode: vertical-rl; text-orientation: upright; /* 英字も立てる（横倒しだと「IT」が読みにくい） */ white-space: nowrap; display: flex; flex-direction: column; } /* 縦書き。縦書きでは column が右から左への並びなので、spanが右から順に列になる */
+  .sp-t { font-size: 11.5px; font-weight: 800; line-height: 1.3; letter-spacing: .06em; }
+  .sp-p { margin-top: auto; padding-top: 7px; border-top: 1px solid currentColor; border-top-color: rgba(127,127,127,.45); font-size: 8.5px; font-weight: 700; letter-spacing: .04em; opacity: .9; }
+  .sp-navy2 { background: var(--navy-soft); }
+  .sp-shu { background: #d9482e; }
+  .sp-kinari { background: #f4f2ec; color: var(--navy); box-shadow: inset 2px 0 0 #fff, inset -3px 0 0 rgba(27,42,74,.12), inset 0 0 0 1px #d8d2c0; }
+  .sp-gold { background: #d9a53c; color: var(--navy); }
+  .shelf-text { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px 16px; line-height: 1.6; }
+  .shelf-t { font-weight: 800; font-size: 1.02rem; letter-spacing: .03em; }
+  .shelf-d { font-size: .85rem; color: var(--muted); }
+  .shelf-arr { color: var(--shu); font-weight: 800; white-space: nowrap; }
+  .shelf-nw { white-space: nowrap; }
+  .shelf-link:focus-visible { outline: 3px solid var(--shu); outline-offset: 3px; }
+  @media (min-width: 760px) {
+    .shelf-link { flex-direction: row-reverse; }
+    .shelf { flex: none; padding: 18px 40px 0 32px; border-left: 1px solid var(--line); }
+    .shelf-row { gap: 0 4px; }
+    .shelf-text { flex: 1; justify-content: center; padding: 24px 32px; }
+    .shelf-t { font-size: 1.25rem; }
+    .shelf-d { font-size: .95rem; }
+  }
+  @media (hover: hover) {
+    /* 本が手前に引き出される：少し上へ・少し大きく・影が濃く */
+    .shelf-link:hover .spine { transform: translateY(-3px); }
+    .shelf-link .spine:hover { transform: translateY(-10px) scale(1.06); box-shadow: inset 2px 0 0 rgba(255,255,255,.14), inset -3px 0 0 rgba(0,0,0,.2), 0 10px 18px rgba(27,42,74,.35); z-index: 1; }
+    .shelf-link:hover .shelf-t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  }
+
+  /* 資格を知る：小さなカード（PC3列・スマホ1列）。「詳しく読む」でカードの下に説明が開く（PCは3枚の下に横いっぱい） */
+  /* 閉じた説明（hidden="until-found"）もグリッドの行になるため、行の間隔は使わず、カードの余白と説明の上下の余白で空ける */
+  .learn-grid { display: grid; grid-template-columns: 1fr; gap: 0 20px; }
+  .learn-card + .learn-panel + .learn-card { margin-top: 14px; }
+  .learn-panel { padding-top: 14px; }
+  .learn-panel[hidden] { padding: 0; }
+  .learn-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 16px; transition: border-color .2s ease; }
+  .learn-card.is-open { border-color: var(--navy); }
+  .learn-name { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.5; letter-spacing: .02em; }
+  .learn-fit { margin: 0 0 14px; font-size: .88rem; line-height: 1.85; color: var(--muted); }
+  .learn-more { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: -6px; font-size: .88rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .learn-more::after { content: ""; position: absolute; inset: 0; border-radius: 12px; } /* カード全体を押せるように */
+  .learn-arr { color: var(--shu); display: inline-block; transition: transform .28s ease; }
+  .learn-card.is-open .learn-arr { transform: rotate(90deg); }
+  .learn-more:focus-visible { outline: none; }
+  .learn-more:focus-visible::after { outline: 3px solid var(--shu); outline-offset: 2px; }
+  @media (hover: hover) { .learn-card:hover { border-color: var(--navy-soft); } .learn-card:hover .learn-more { text-decoration: underline; text-underline-offset: 4px; } }
+  @media (min-width: 760px) {
+    .learn-grid { grid-template-columns: repeat(3, 1fr); }
+    .learn-card + .learn-panel + .learn-card { margin-top: 0; }
+    .learn-panel { order: 1; grid-column: 1 / -1; padding: 20px 0 0; }
+  }
+  .intro-q { margin: 0 0 10px; font-size: 1.1rem; color: var(--navy); }
+  .qa-list { border-top: 1px dashed var(--line); }
+  .qa { border-bottom: 1px dashed var(--line); }
+  .qa > summary { display: flex; gap: 2px; padding: 11px 0; min-height: 44px; font-weight: 700; color: var(--navy); line-height: 1.6; }
+  .qa > summary::before { flex: none; color: var(--shu); }
+  .qa > p { margin: 0 0 14px 1.25em; }
+  @media (prefers-reduced-motion: reduce) { .learn-arr, .spine, .learn-card { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -342,7 +421,46 @@
   ]
 }
 </script>
-<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "サクッとドリル｜ITパスポート・PRプランナーほか ビジネス資格の無料問題演習", "url": "https://ukaru.upapp.jp/", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "サクッとドリル｜ITパスポート・PRプランナーほか ビジネス資格の無料問題演習", "url": "https://ukaru.upapp.jp/", "dateModified": "2026-12-13", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+<!--UI_CSS--><style>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_CSS--> に書き込む。ページ側は直接編集しない）
+   - 画面上部へ戻るボタン（.to-top）
+   - 開閉部品 <details> の矢印（▸ が回る。高さの動きは site_ui.js）
+   - ページ内リンクの移動先の余白（固定ヘッダーはないので小さめ） */
+[id] { scroll-margin-top: 16px; }
+
+.to-top {
+  position: fixed; z-index: 40;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #1b2a4a; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(27,42,74,.28);
+  opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+.to-top svg { width: 20px; height: 20px; }
+.to-top:focus-visible { outline: 3px solid #e8554d; outline-offset: 3px; }
+@media (hover: hover) { .to-top:hover { background: #2c3d63; } }
+@media (min-width: 760px) { .to-top { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); } }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "▸"; display: inline-block; width: 1em; margin-right: .25em; text-align: center;
+  transition: transform .28s ease;
+}
+details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top.show, details > summary::before { transition: none; }
+  .to-top { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style><!--/UI_CSS-->
 </head>
 <body>
 <header class="hero">
@@ -351,7 +469,7 @@
     <h1 class="site-name">サクッとドリル<span class="dot">.</span></h1>
     <p class="sub-copy">仕事に効く資格を、スキマ時間でサクッと対策</p>
     <p class="hero-feat">無料の問題演習アプリ　解説つき・模擬試験つき</p>
-    <p class="lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></p>
+    <p class="lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-13">2026年12月13日</time><!--/LASTMOD--></p>
     </div>
     <picture class="hero-shot">
       <source media="(min-width: 760px)" srcset="img/hero-phone.webp" type="image/webp">
@@ -366,34 +484,42 @@
       <h2 class="resume-title" id="resume-title">前回の続きから</h2>
       <div class="resume-list" id="resume-list"></div>
     </section>
-    <h2 class="section-title">試験カタログ</h2>
+    <h2 class="section-title first">試験カタログ</h2>
     <div class="grid" id="exam-list"><!--CATALOG-->
-      <article class="card exam" data-app="ma-kentei/" data-resume-key="madojo_resume_v1" data-name="中小企業M&amp;A実務能力・倫理検定試験">
+      <article class="exam" data-app="ma-kentei/" data-resume-key="madojo_resume_v1" data-name="中小企業M&amp;A実務能力・倫理検定試験">
+        <div class="card exam-body">
         <div class="tags"><span class="tag cat"><span class="tag-t">中小企業庁の検定試験</span></span><span class="tag qtype"><span class="tag-t">オリジナル問題</span></span></div>
         <h3>中小企業M&amp;A実務能力・倫理検定試験</h3>
         <p class="org">中小企業庁</p>
-        <dl class="key"><div><dt>問題数</dt><dd>60問</dd></div><div><dt>次の試験</dt><dd class="next">2027年1月28日（木）〜30日（土）</dd></div><div class="deadline" data-deadline="2026-12-25"><dt>申込締切</dt><dd>2026年12月25日（金）</dd></div></dl>
+        <dl class="key"><div><dt>問題数</dt><dd>60問</dd></div><div><dt>次の試験</dt><dd class="next"><span class="nb">2027年1月28日（木）〜</span><span class="nb">30日（土）</span></dd></div><div class="deadline" data-deadline="2026-12-25"><dt>申込締切</dt><dd>2026年12月25日（金）</dd></div></dl>
         <a class="btn btn-primary" href="ma-kentei/">学習を始める</a>
+        </div>
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>令和8年度　2027年1月28日（木）〜30日（土）のうち1日を選択</dd></div><div><dt>申込期間</dt><dd>2026年11月30日（月）午前10時〜12月25日（金）午後11時59分（先着順）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／60問／120分</dd></div><div><dt>合格基準</dt><dd>総得点の70〜80％程度を基準に想定。科目別の最低基準（M&amp;A実務・財務・税務・法務50％、倫理・行動規範70％）と禁忌肢の基準あり</dd></div><div><dt>受験料</dt><dd>7,920円（税込）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月12日時点</p><div class="actions"><a class="btn btn-ghost" href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
       </article>
-      <article class="card exam" data-app="pr-planner/" data-resume-key="prdojo_resume_v1" data-name="PRプランナー資格認定検定試験（1次）">
+      <article class="exam" data-app="pr-planner/" data-resume-key="prdojo_resume_v1" data-name="PRプランナー資格認定検定試験（1次）">
+        <div class="card exam-body">
         <div class="tags"><span class="tag cat"><span class="tag-t">協会認定資格</span></span><span class="tag qtype"><span class="tag-t">オリジナル問題</span></span></div>
         <h3>PRプランナー資格認定検定試験（1次）</h3>
         <p class="org">公益社団法人 日本パブリックリレーションズ協会</p>
-        <dl class="key"><div><dt>問題数</dt><dd>112問</dd></div><div><dt>次の試験</dt><dd class="next">2027年2月6日（土）〜21日（日）</dd></div></dl>
+        <dl class="key"><div><dt>問題数</dt><dd>112問</dd></div><div><dt>次の試験</dt><dd class="next"><span class="nb">2027年2月6日（土）〜</span><span class="nb">21日（日）</span></dd></div></dl>
         <a class="btn btn-primary" href="pr-planner/">学習を始める</a>
+        </div>
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>第41回 2027年度前期　2027年2月6日（土）〜21日（日）</dd></div><div><dt>申込期間</dt><dd>2026年12月1日開始</dd></div><div><dt>方式・問題</dt><dd>CBT択一式／50問／80分</dd></div><div><dt>合格基準</dt><dd>正答率70%以上</dd></div><div><dt>受験料</dt><dd>一般11,000円（学生割引あり）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月10日時点</p><div class="actions"><a class="btn btn-ghost" href="https://pr-shikaku.prsj.or.jp/" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
       </article>
-      <article class="card exam" data-app="it-passport/" data-resume-key="ipdojo_resume_v1" data-name="ITパスポート試験">
+      <article class="exam" data-app="it-passport/" data-resume-key="ipdojo_resume_v1" data-name="ITパスポート試験">
+        <div class="card exam-body">
         <div class="tags"><span class="tag cat"><span class="tag-t">国家試験</span></span><span class="tag qtype"><span class="tag-t">公式過去問（IPA公開）</span></span></div>
         <h3>ITパスポート試験</h3>
         <p class="org">独立行政法人 情報処理推進機構（IPA）</p>
         <dl class="key"><div><dt>問題数</dt><dd>292問</dd></div><div><dt>次の試験</dt><dd class="next">随時（2026年12月28日〜2027年1月下旬は休止）</dd></div></dl>
         <a class="btn btn-primary" href="it-passport/">学習を始める</a>
+        </div>
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts"><div><dt>次回試験</dt><dd>CBT方式で随時実施（2026年12月28日〜2027年1月下旬は一時休止。2027年度から新試験制度に移行予定）</dd></div><div><dt>申込期間</dt><dd>随時（休止明けの申込受付は2027年1月中旬以降に開始予定）</dd></div><div><dt>方式・問題</dt><dd>CBT四肢択一式／100問／120分</dd></div><div><dt>合格基準</dt><dd>総合評価点600点以上、かつ分野別評価点がそれぞれ300点以上（いずれも1,000点満点）</dd></div><div><dt>受験料</dt><dd>7,500円（税込）</dd></div></dl><p class="checked">※ 情報確認日：2026年12月11日時点</p><div class="actions"><a class="btn btn-ghost" href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener noreferrer">公式サイト</a></div></details>
       </article>
     <!--/CATALOG--></div>
-    <a class="guide-link" href="books/"><span class="guide-link-t">試験別 参考書ガイド</span><span class="guide-link-d">公式教材の有無と、試験ごとの参考書をまとめています</span></a>
+    <!--BOOKS_BANNER-->
+    <a class="shelf-link" href="books/"><span class="shelf" aria-hidden="true"><span class="shelf-row"><span class="spine sp-navy" style="--h:186;--w:0;--i:0"><span class="sp-t"><span>広報・PR概説</span></span><span class="sp-p">同友館</span></span><span class="spine sp-shu" style="--h:204;--w:4;--i:1"><span class="sp-t"><span>広報・PR資格試験</span><span>参考問題集</span></span><span class="sp-p">同友館</span></span><span class="spine sp-navy" style="--h:178;--w:2;--i:2"><span class="sp-t"><span>いちばんやさしい</span><span>ITパスポート</span></span><span class="sp-p">SBクリエイティブ</span></span><span class="spine sp-kinari" style="--h:210;--w:0;--i:3"><span class="sp-t"><span>キタミ式イラストIT塾</span><span>ITパスポート</span></span><span class="sp-p">技術評論社</span></span><span class="spine sp-navy2" style="--h:194;--w:3;--i:4"><span class="sp-t"><span>かやのき先生の</span><span>ITパスポート教室</span></span><span class="sp-p">技術評論社</span></span><span class="spine sp-gold" style="--h:172;--w:1;--i:5"><span class="sp-t"><span>中小M&amp;A実務の基本</span></span><span class="sp-p">税務経理協会</span></span><span class="spine sp-navy" style="--h:200;--w:4;--i:6"><span class="sp-t"><span>中小企業M&amp;A</span><span>マニュアルQ&amp;A</span></span><span class="sp-p">中央経済社</span></span></span></span><span class="shelf-text"><span class="shelf-t">試験別 参考書ガイド</span><span class="shelf-d">公式教材と参考書を、<span class="shelf-nw">試験ごとにまとめました<span class="shelf-arr" aria-hidden="true"> →</span></span></span></span></a>
+    <!--/BOOKS_BANNER-->
 
     <h2 class="section-title">近日対応予定</h2>
     <div class="grid" id="upcoming-list"><!--UPCOMING-->
@@ -417,111 +543,123 @@
       </article>
     <!--/UPCOMING--></div>
 
-    <section class="intro" id="pr-planner-intro">
-      <h2 class="section-title">PRプランナーってどんな資格？</h2>
-      <div class="intro-body">
+    <section class="learn" aria-labelledby="learn-title">
+      <h2 class="section-title" id="learn-title">資格を知る</h2>
+      <div class="learn-grid">
+        <article class="learn-card">
+          <h3 class="learn-name">中小M&amp;A検定</h3>
+          <p class="learn-fit">M&amp;A専門業者や金融機関などで、仲介・FA業務に関わる人や、これから始める人を念頭に置いた試験です。</p>
+          <a class="learn-more" href="#ma-kentei-intro" aria-controls="ma-kentei-intro">詳しく読む<span class="learn-arr" aria-hidden="true">→</span></a>
+        </article>
+        <section class="learn-panel" id="ma-kentei-intro" aria-label="中小M&amp;A検定ってどんな試験？">
+          <div class="intro-body">
+          <h4 class="intro-q">中小M&amp;A検定ってどんな試験？</h4>
+        <p>正式名称は「中小企業M&amp;A実務能力・倫理検定試験」で、中小企業庁が実施しています。中小企業のM&amp;Aを支援する人に必要な知識と、中小M&amp;Aガイドラインなどに定められた倫理・行動規範の理解を確かめる試験です。「M&amp;A実務」「財務・税務」「法務」「倫理・行動規範」の4科目から60問が出題され、全国の会場のパソコンで受けるCBT方式で行われます（<a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener noreferrer">中小企業庁の試験ページ</a>）。</p>
+
+        <section>
+          <h4>どんな人に向いている？</h4>
+          <p>受検案内では、合格者像として、仲介者やFAなどのM&amp;A専門業者や金融機関などの支援機関で仲介・FA業務に関わる人、これから仲介・FA業務を始めようとする人を念頭に置いているとされています。受検資格はないので、誰でも受けられます。</p>
+        </section>
+
+        <section>
+          <h4>取る価値は？</h4>
+          <p>勉強の中心になるのは中小M&amp;Aガイドラインです。手数料の説明のしかた、利益相反への向き合い方、広告・営業のルール、専任条項やテール条項の考え方など、依頼者との信頼に直結するルールを一通り確かめられます。財務・税務や法務も、士業の専門家と連携するための基礎として整理できます。</p>
+        </section>
+
+        <section class="faq">
+          <h4>よくある質問</h4>
+          <div class="qa-list">
+          <details class="qa"><summary>Q. 中小M&amp;A検定の難易度・合格基準は？</summary><p>A. 四肢択一式の60問を120分で解きます。受検案内では、総得点の70〜80％程度の得点率を合格基準に想定しています。あわせて、M&amp;A実務・財務・税務・法務のいずれかが正答率50％未満、または倫理・行動規範が70％未満だと不合格になり、倫理・行動規範の「禁忌肢」を一定数以上選んだ場合も不合格です。難易度は「M&amp;A実務を行っている者であれば、習得しておくことが期待される基本的な水準」を想定しているとされています。</p></details>
+          <details class="qa"><summary>Q. 中小M&amp;A検定の次の試験はいつ？</summary><p>A. 令和8年度の試験は、2027年1月28日（木）・29日（金）・30日（土）のうち、申込時に選んだ1日に全国のCBT会場で受けます。申込期間は2026年11月30日（月）午前10時から12月25日（金）午後11時59分までで、座席数に上限があるため先着順です。</p></details>
+          <details class="qa"><summary>Q. 合格すると、M&amp;Aの仕事で独占的にできる業務が増える？</summary><p>A. 増えません。受検案内では、合格は既存の業法に基づく独占業務の実施を可能とするものではないとされています。弁護士や税理士などの士業だけができる業務に触れないよう、合格後も注意が必要です。</p></details>
+          </div>
+        </section>
+          </div>
+        </section>
+        <article class="learn-card">
+          <h3 class="learn-name">PRプランナー</h3>
+          <p class="learn-fit">広報の担当になったばかりの人や、PR会社・広告代理店の若手に向いています。</p>
+          <a class="learn-more" href="#pr-planner-intro" aria-controls="pr-planner-intro">詳しく読む<span class="learn-arr" aria-hidden="true">→</span></a>
+        </article>
+        <section class="learn-panel" id="pr-planner-intro" aria-label="PRプランナーってどんな資格？">
+          <div class="intro-body">
+          <h4 class="intro-q">PRプランナーってどんな資格？</h4>
         <p>広報・PRの知識を証明する検定で、公益社団法人日本パブリックリレーションズ協会が2007年から実施しています。試験は1次・2次・3次の3段階です。1次試験に合格したうえで認定申請を行い、審査を経ると「PRプランナー補」に認定されます。同じように、1次・2次試験に合格して認定申請と審査を経ると「准PRプランナー」、1次から3次試験まですべてに合格して認定申請と審査を経ると「PRプランナー」に認定されます（<a href="https://pr-shikaku.prsj.or.jp/prp" target="_blank" rel="noopener noreferrer">公式サイト「認定申請する」</a>）。公益社団法人が認定する広報の資格は、日本ではこれだけです。</p>
 
         <section>
-          <h3>どんな人に向いている？</h3>
+          <h4>どんな人に向いている？</h4>
           <p>いちばん多いのは、広報の担当になったばかりの人です。リリースの書き方もメディアとの付き合い方も、現場では断片的にしか教わりません。この試験の勉強は、その断片を一枚の地図にしてくれます。</p>
           <p>PR会社や広告代理店の若手にも定番です。クライアントの広報部と同じ言葉で話せるようになります。</p>
           <p>総務や人事で広報を兼ねている人、これから広報職を目指す学生や転職活動中の人にも向いています。1次は受験資格がないので、実務経験ゼロでも挑戦できます。</p>
         </section>
 
         <section>
-          <h3>取る価値は？</h3>
+          <h4>取る価値は？</h4>
           <p>名刺やプロフィールに書ける肩書きになることに加えて、勉強の過程でマーケティング、ブランド、IR、危機管理まで、経営に近い知識が一度に手に入ります。広報は何でも屋になりがちな仕事だからこそ、体系立てて学んだ経験があとで効いてきます。</p>
         </section>
 
         <section class="faq">
-          <h3>よくある質問</h3>
-          <dl>
-          <dt>Q. 難易度はどのくらい？</dt>
-          <dd>A. 1次試験は択一式50問を80分で解き、正答率70%以上で合格です。出題範囲は公式テキスト『広報・PR概説』に対応しています。</dd>
-          <dt>Q. 独学でも受かる？</dt>
-          <dd>A. 独学での受験が一般的です。教材は公式テキストと参考問題集が中心で、当サイトの無料アプリで繰り返し練習してから、公式問題集で仕上げる流れがおすすめです。</dd>
-          <dt>Q. 次の試験はいつ？</dt>
-          <dd>A. 第41回1次試験は2027年2月6日（土）から21日（日）、全国のテストセンターで実施されます。申込受付は2026年12月1日に始まっています。</dd>
-          </dl>
+          <h4>よくある質問</h4>
+          <div class="qa-list">
+          <details class="qa"><summary>Q. 難易度はどのくらい？</summary><p>A. 1次試験は択一式50問を80分で解き、正答率70%以上で合格です。出題範囲は公式テキスト『広報・PR概説』に対応しています。</p></details>
+          <details class="qa"><summary>Q. 独学でも受かる？</summary><p>A. 独学での受験が一般的です。教材は公式テキストと参考問題集が中心で、当サイトの無料アプリで繰り返し練習してから、公式問題集で仕上げる流れがおすすめです。</p></details>
+          <details class="qa"><summary>Q. 次の試験はいつ？</summary><p>A. 第41回1次試験は2027年2月6日（土）から21日（日）、全国のテストセンターで実施されます。申込受付は2026年12月1日に始まっています。</p></details>
+          </div>
         </section>
-      </div>
-    </section>
-
-    <section class="intro" id="it-passport-intro">
-      <h2 class="section-title">ITパスポートってどんな資格？</h2>
-      <div class="intro-body">
+          </div>
+        </section>
+        <article class="learn-card">
+          <h3 class="learn-name">ITパスポート</h3>
+          <p class="learn-fit">ITの専門職ではないけれど、社内のシステムやセキュリティの話に関わることが増えてきた人に向いています。</p>
+          <a class="learn-more" href="#it-passport-intro" aria-controls="it-passport-intro">詳しく読む<span class="learn-arr" aria-hidden="true">→</span></a>
+        </article>
+        <section class="learn-panel" id="it-passport-intro" aria-label="ITパスポートってどんな資格？">
+          <div class="intro-body">
+          <h4 class="intro-q">ITパスポートってどんな資格？</h4>
         <p>ITに関する基礎知識を証明する国家試験で、情報処理技術者試験のひとつとして、独立行政法人情報処理推進機構（IPA）が実施しています。経営戦略や法務などの「ストラテジ系」、システム開発やプロジェクト管理の「マネジメント系」、コンピュータやネットワーク、セキュリティの「テクノロジ系」の3分野から100問が出題されます。全国の試験会場のパソコンで受けるCBT方式で、年間を通じて受験できます。</p>
         <p>IPAは2027年度から新しい試験制度を始める予定で、ITパスポート試験についても新制度のシラバス案とサンプル問題が公表されています。サクッとドリルのアプリは、現行の試験の過去問題で練習するものです。</p>
 
         <section>
-          <h3>どんな人に向いている？</h3>
+          <h4>どんな人に向いている？</h4>
           <p>ITの専門職ではないけれど、社内のシステムやセキュリティの話に関わることが増えてきた人に向いています。総務や人事、広報の担当者もそのひとりです。用語の意味がわかるだけで、情報システム部門や外部の業者との会話がぐっと楽になります。</p>
           <p>就職や転職を控えた学生や社会人にも挑戦しやすい試験です。IPAも、事務系の社会人や文系の学生を対象に含めています。受験資格はないので、ITの知識がほとんどない状態からでも始められます。</p>
         </section>
 
         <section>
-          <h3>取る価値は？</h3>
+          <h4>取る価値は？</h4>
           <p>ITの基礎だけでなく、経営や会計、著作権や個人情報保護などの法律、プロジェクト管理まで、仕事で使う知識を広く整理できるのが特長です。情報漏えいやなりすましメールへの備えなど、セキュリティの基本を順を追って学べるのも、いまの職場ではありがたいところです。合格すれば履歴書の資格欄にも書けます。</p>
         </section>
 
         <section class="faq">
-          <h3>よくある質問</h3>
-          <dl>
-          <dt>Q. ITパスポートの難易度はどのくらい？</dt>
-          <dd>A. 四肢択一式の100問を120分で解きます。合格基準は、1,000点満点の総合評価点が600点以上で、かつストラテジ系・マネジメント系・テクノロジ系の3分野それぞれの評価点が300点以上です。総合点だけでなく、苦手な分野を作らないことが大切です。</dd>
-          <dt>Q. ITパスポートは過去問で対策できる？</dt>
-          <dd>A. 過去問題はIPAが公開していて、サクッとドリルでは令和6〜8年度分を解説つきで練習できます。過去問で出題の傾向に慣れたら、シラバスで出題範囲の全体も確かめておくと安心です。なお、2027年度からは新しい試験制度に変わる予定なので、受験の時期に合わせて最新の情報を確認してください。</dd>
-          <dt>Q. ITパスポートはいつ受けられる？</dt>
-          <dd>A. 全国の試験会場のパソコンで受けるCBT方式で、年間を通じて受験できます。ただし、システム更新のため2026年12月28日から一時休止し、2027年1月下旬に再開する予定です（申込受付は2027年1月中旬以降に開始予定）。また、2027年度からは新しい試験制度に変わる予定です。</dd>
-          </dl>
+          <h4>よくある質問</h4>
+          <div class="qa-list">
+          <details class="qa"><summary>Q. ITパスポートの難易度はどのくらい？</summary><p>A. 四肢択一式の100問を120分で解きます。合格基準は、1,000点満点の総合評価点が600点以上で、かつストラテジ系・マネジメント系・テクノロジ系の3分野それぞれの評価点が300点以上です。総合点だけでなく、苦手な分野を作らないことが大切です。</p></details>
+          <details class="qa"><summary>Q. ITパスポートは過去問で対策できる？</summary><p>A. 過去問題はIPAが公開していて、サクッとドリルでは令和6〜8年度分を解説つきで練習できます。過去問で出題の傾向に慣れたら、シラバスで出題範囲の全体も確かめておくと安心です。なお、2027年度からは新しい試験制度に変わる予定なので、受験の時期に合わせて最新の情報を確認してください。</p></details>
+          <details class="qa"><summary>Q. ITパスポートはいつ受けられる？</summary><p>A. 全国の試験会場のパソコンで受けるCBT方式で、年間を通じて受験できます。ただし、システム更新のため2026年12月28日から一時休止し、2027年1月下旬に再開する予定です（申込受付は2027年1月中旬以降に開始予定）。また、2027年度からは新しい試験制度に変わる予定です。</p></details>
+          </div>
+        </section>
+          </div>
         </section>
       </div>
-    </section>
-
-    <section class="intro" id="ma-kentei-intro">
-      <h2 class="section-title">中小M&amp;A検定ってどんな試験？</h2>
-      <div class="intro-body">
-        <p>正式名称は「中小企業M&amp;A実務能力・倫理検定試験」で、中小企業庁が実施しています。中小企業のM&amp;Aを支援する人に必要な知識と、中小M&amp;Aガイドラインなどに定められた倫理・行動規範の理解を確かめる試験です。「M&amp;A実務」「財務・税務」「法務」「倫理・行動規範」の4科目から60問が出題され、全国の会場のパソコンで受けるCBT方式で行われます（<a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html" target="_blank" rel="noopener noreferrer">中小企業庁の試験ページ</a>）。</p>
-
-        <section>
-          <h3>どんな人に向いている？</h3>
-          <p>受検案内では、合格者像として、仲介者やFAなどのM&amp;A専門業者や金融機関などの支援機関で仲介・FA業務に関わる人、これから仲介・FA業務を始めようとする人を念頭に置いているとされています。受検資格はないので、誰でも受けられます。</p>
-        </section>
-
-        <section>
-          <h3>取る価値は？</h3>
-          <p>勉強の中心になるのは中小M&amp;Aガイドラインです。手数料の説明のしかた、利益相反への向き合い方、広告・営業のルール、専任条項やテール条項の考え方など、依頼者との信頼に直結するルールを一通り確かめられます。財務・税務や法務も、士業の専門家と連携するための基礎として整理できます。</p>
-        </section>
-
-        <section class="faq">
-          <h3>よくある質問</h3>
-          <dl>
-          <dt>Q. 中小M&amp;A検定の難易度・合格基準は？</dt>
-          <dd>A. 四肢択一式の60問を120分で解きます。受検案内では、総得点の70〜80％程度の得点率を合格基準に想定しています。あわせて、M&amp;A実務・財務・税務・法務のいずれかが正答率50％未満、または倫理・行動規範が70％未満だと不合格になり、倫理・行動規範の「禁忌肢」を一定数以上選んだ場合も不合格です。難易度は「M&amp;A実務を行っている者であれば、習得しておくことが期待される基本的な水準」を想定しているとされています。</dd>
-          <dt>Q. 中小M&amp;A検定の次の試験はいつ？</dt>
-          <dd>A. 令和8年度の試験は、2027年1月28日（木）・29日（金）・30日（土）のうち、申込時に選んだ1日に全国のCBT会場で受けます。申込期間は2026年11月30日（月）午前10時から12月25日（金）午後11時59分までで、座席数に上限があるため先着順です。</dd>
-          <dt>Q. 合格すると、M&amp;Aの仕事で独占的にできる業務が増える？</dt>
-          <dd>A. 増えません。受検案内では、合格は既存の業法に基づく独占業務の実施を可能とするものではないとされています。弁護士や税理士などの士業だけができる業務に触れないよう、合格後も注意が必要です。</dd>
-          </dl>
-        </section>
-      </div>
+      <script>document.querySelectorAll('.learn-panel').forEach(function (p) { p.setAttribute('hidden', 'until-found'); });</script>
     </section>
 
     <section class="updates" id="updates">
       <h2 class="section-title">更新情報</h2>
-      <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></p>
+      <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-13">2026年12月13日</time><!--/LASTMOD--></p>
       <!--UPDATES-->
       <ul class="update-list">
+        <li><time datetime="2026-12-13">2026年12月13日</time>トップページをすっきり見やすく整理（資格の紹介はカードから開く形に、よくある質問は質問を押すと答えが開く形に、更新情報は最新3件を表示。PCの広い画面では試験カタログを3列に）。試験の詳細の開閉をなめらかにし、参考書ガイドへの入口を本の背表紙が並ぶ本棚風のバナーに。全ページに画面上部へ戻るボタンを追加</li>
+        <li><time datetime="2026-12-13">2026年12月13日</time>すべてのページの左上からトップに戻れるようにし、練習モードで正解したときに紙吹雪の演出を追加。参考書は本のカードと書名からもAmazonのページを開けるように</li>
         <li><time datetime="2026-12-12">2026年12月12日</time>新しいページ「試験別 参考書ガイド」を公開。試験ごとに公式教材と参考書、教材選びのポイントをまとめました</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>各試験の参考書の紹介に、書名・出版社・版を文字で組んだ「本のカード」を追加（PRプランナーは公式教材も同じ形で掲載）</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>中小M&amp;A検定のページに参考書を2冊追加（公式テキストは未刊行である旨と、正誤表へのリンクもあわせて掲載）</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>Amazonアソシエイト・プログラムに参加。書籍の紹介リンクと全ページのフッターにその旨を表示し、プライバシーポリシーを改定</li>
-        <li><time datetime="2026-12-12">2026年12月12日</time>トップの「近日対応予定」のカードで、開始時期と情報確認日の表示を整理（重複していた確認日を1回に）</li>
       </ul>
       <details class="update-more">
-        <summary>すべて見る（ほか20件）</summary>
+        <summary>すべて見る（ほか24件）</summary>
         <ul class="update-list">
+          <li><time datetime="2026-12-12">2026年12月12日</time>各試験の参考書の紹介に、書名・出版社・版を文字で組んだ「本のカード」を追加（PRプランナーは公式教材も同じ形で掲載）</li>
+          <li><time datetime="2026-12-12">2026年12月12日</time>中小M&amp;A検定のページに参考書を2冊追加（公式テキストは未刊行である旨と、正誤表へのリンクもあわせて掲載）</li>
+          <li><time datetime="2026-12-12">2026年12月12日</time>Amazonアソシエイト・プログラムに参加。書籍の紹介リンクと全ページのフッターにその旨を表示し、プライバシーポリシーを改定</li>
+          <li><time datetime="2026-12-12">2026年12月12日</time>トップの「近日対応予定」のカードで、開始時期と情報確認日の表示を整理（重複していた確認日を1回に）</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>トップの中小M&amp;A検定のカードに申込締切（2026年12月25日）を表示。資格カードのタグの表記と見た目を調整</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>中小M&amp;A検定の倫理・行動規範の問題を、中小企業庁のスキルマップ（使命、倫理・行動規範、知識スキルマップ）と照らし合わせて見直し、3問（MA-T05・MA-B18・MA-B19）の問題文・選択肢・解説を修正。倫理・行動規範の全14問の根拠にスキルマップのページと項目番号を追加（正解番号の変更はなし）</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>トップページを見やすく改善（途中まで解いた試験を「前回の続きから」で再開できるように。資格カードに区分・問題数・問題の種類・次の試験日をそろえて表示し、スマホでは最初の画面から資格を選べるように）</li>
@@ -559,6 +697,38 @@
 </footer>
 
 <script>
+/* 資格を知る：「詳しく読む」でカードの下の説明を開閉する（動きは全ページ共通の SiteUI.slide。
+   JavaScriptが動かなければ、説明は最初から表示されている）。#〇〇-intro のリンクやページ内検索で来たときも開く */
+(function () {
+  function setOpen(link, open) {
+    var panel = document.getElementById(link.getAttribute('aria-controls'));
+    link.setAttribute('aria-expanded', String(open));
+    link.closest('.learn-card').classList.toggle('is-open', open);
+    if (typeof SiteUI !== 'undefined') SiteUI.slide(panel, open); else if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', 'until-found');
+  }
+  var links = document.querySelectorAll('.learn-more');
+  links.forEach(function (a) {
+    a.setAttribute('role', 'button');
+    a.setAttribute('aria-expanded', 'false');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      setOpen(a, a.getAttribute('aria-expanded') !== 'true');
+    });
+    var panel = document.getElementById(a.getAttribute('aria-controls'));
+    panel.addEventListener('beforematch', function () { a.setAttribute('aria-expanded', 'true'); a.closest('.learn-card').classList.add('is-open'); });
+  });
+  function fromHash() {
+    var a = location.hash && document.querySelector('.learn-more[href="' + location.hash.replace(/"/g, '') + '"]');
+    if (!a) return;
+    var panel = document.getElementById(a.getAttribute('aria-controls'));
+    panel.removeAttribute('hidden');
+    a.setAttribute('aria-expanded', 'true');
+    a.closest('.learn-card').classList.add('is-open');
+    panel.scrollIntoView();
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
 /* 前回の続きから：各アプリの中断データ（localStorage）を読み、あるときだけトップの一番上に表示する。
    キーと試験名は資格カードの data-resume-key / data-name / data-app から取る（tools/catalog.json の resumeKey など） */
 /* 申込締切：日本時間で締切日を過ぎたら隠す（ビルド後に日付が変わった場合のため） */
@@ -594,5 +764,104 @@
   box.hidden = false;
 })();
 </script>
+<!--UI_JS--><button type="button" class="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4.5 4 10.5M10 4.5l6 6M10 4.8V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_JS--> に書き込む。ページ側は直接編集しない）
+   - <details> の開閉を、高さがなめらかに伸び縮みし中身がふわっと現れる動きにする（約0.28秒）。
+     JavaScriptが動かなければ、ブラウザ標準の開閉のまま。prefers-reduced-motion なら動きなしで開閉する
+   - SiteUI.slide(el, open)：hidden 属性で隠す部品を、同じ動きで開閉する（トップの「資格を知る」で使う）
+   - 画面上部へ戻るボタン：1画面分スクロールしたら右下に出し、上のほうに戻ると消す。
+     アプリの問題画面（選択肢 #opts があるとき）は、回答ボタンと重ならないよう出さない */
+const SiteUI = (() => {
+  const DUR = 280, EASE = 'cubic-bezier(.2,.7,.2,1)';
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fadeIn = (els) => els.forEach(c => c.animate && c.animate(
+    [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }],
+    { duration: DUR, easing: EASE, delay: 40, fill: 'backwards' }));
+
+  function animateHeight(el, from, to, done) {
+    if (el._anim) el._anim.cancel();
+    el.style.overflow = 'hidden';
+    const a = el.animate({ height: [from + 'px', to + 'px'] }, { duration: DUR, easing: EASE });
+    el._anim = a;
+    a.onfinish = () => { el._anim = null; el.style.overflow = ''; done && done(); };
+    a.oncancel = () => { el._anim = null; el.style.overflow = ''; };
+  }
+
+  function initDetails(d) {
+    const sum = d.querySelector(':scope > summary');
+    if (!sum || d._ui) return;
+    d._ui = true;
+    sum.addEventListener('click', (e) => {
+      if (reduced() || !d.animate) return; // 標準の開閉
+      e.preventDefault();
+      const closing = d.open && !d.classList.contains('is-closing');
+      const from = d.getBoundingClientRect().height;
+      // 開いた後・閉じた後の高さを、描画せずに測る
+      const wasOpen = d.open;
+      d.open = !closing;
+      d.classList.remove('is-closing');
+      const to = d.getBoundingClientRect().height;
+      d.open = wasOpen || !closing;
+      if (closing) {
+        d.classList.add('is-closing');
+        animateHeight(d, from, to, () => { d.open = false; d.classList.remove('is-closing'); });
+      } else {
+        d.open = true;
+        fadeIn([...d.children].filter(c => c !== sum));
+        animateHeight(d, from, to);
+      }
+    });
+  }
+
+  // hidden（または hidden="until-found"）で隠す部品の開閉
+  function slide(el, open) {
+    const isOpen = !el.hasAttribute('hidden') && !el.classList.contains('is-closing');
+    if (open === isOpen) return;
+    if (reduced() || !el.animate) {
+      if (open) el.removeAttribute('hidden'); else el.setAttribute('hidden', 'until-found');
+      return;
+    }
+    const from = el.hasAttribute('hidden') ? 0 : el.getBoundingClientRect().height;
+    if (open) {
+      el.classList.remove('is-closing');
+      el.removeAttribute('hidden');
+      el.style.height = '';
+      const to = el.getBoundingClientRect().height;
+      fadeIn([...el.children]);
+      animateHeight(el, from, to);
+    } else {
+      el.classList.add('is-closing');
+      animateHeight(el, from, 0, () => { el.classList.remove('is-closing'); el.setAttribute('hidden', 'until-found'); });
+    }
+  }
+
+  function initToTop() {
+    const btn = document.querySelector('.to-top');
+    if (!btn) return;
+    let shown = false, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY, h = window.innerHeight;
+      const quiz = document.getElementById('opts');
+      // 1画面分で出し、半画面より上で消す（境目でちらつかないように差をつける）
+      const want = !quiz && (shown ? y > h * 0.5 : y > h);
+      if (want !== shown) { shown = want; btn.classList.toggle('show', shown); }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      const h1 = document.querySelector('h1');
+      if (h1) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    });
+    update();
+  }
+
+  document.querySelectorAll('details').forEach(initDetails);
+  initToTop();
+  return { slide, reduced, initDetails };
+})();
+</script><!--/UI_JS-->
 </body>
 </html>

@@ -1,0 +1,36 @@
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_CSS--> に書き込む。ページ側は直接編集しない）
+   - 画面上部へ戻るボタン（.to-top）
+   - 開閉部品 <details> の矢印（▸ が回る。高さの動きは site_ui.js）
+   - ページ内リンクの移動先の余白（固定ヘッダーはないので小さめ） */
+[id] { scroll-margin-top: 16px; }
+
+.to-top {
+  position: fixed; z-index: 40;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #1b2a4a; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(27,42,74,.28);
+  opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+.to-top svg { width: 20px; height: 20px; }
+.to-top:focus-visible { outline: 3px solid #e8554d; outline-offset: 3px; }
+@media (hover: hover) { .to-top:hover { background: #2c3d63; } }
+@media (min-width: 760px) { .to-top { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); } }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "▸"; display: inline-block; width: 1em; margin-right: .25em; text-align: center;
+  transition: transform .28s ease;
+}
+details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top.show, details > summary::before { transition: none; }
+  .to-top { transform: none; }
+}

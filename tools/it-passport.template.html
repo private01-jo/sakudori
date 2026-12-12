@@ -29,7 +29,11 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:40px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
-header{background:var(--navy);color:#fff;padding:18px 0 14px}
+header{background:var(--navy);color:#fff;padding:0 0 14px}
+/* トップへ戻る（途中保存は pagehide で保存されるので、試験の途中で押しても続きから再開できる） */
+.home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-right:12px;color:#f4f2ec;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.04em}
+.home-link span{color:var(--accent);font-size:15px}
+@media (hover:hover){.home-link:hover{text-decoration:underline;text-underline-offset:3px}}
 header .wrap{display:flex;align-items:baseline;justify-content:space-between}
 .logo{font-weight:800;font-size:18px;letter-spacing:.04em}
 .logo span{color:var(--gold);font-size:11px;font-weight:600;display:block;letter-spacing:.12em}
@@ -139,6 +143,15 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .book-b{flex:1;min-width:0}
 .books-more{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;text-align:right}
 .books-more a{color:var(--navy2);font-weight:700}
+/* 本のカードと書名もAmazonへのリンク（ボタンと同じリンク先・rel・target）。タイルのリンクは読み上げ・Tab移動から外す（同じリンクを3回読ませない） */
+.book-cover-link{display:block;flex:0 0 84px;border-radius:3px 6px 6px 3px;text-decoration:none}
+.book-cover-link .book-cover{transition:transform .15s ease,box-shadow .15s ease}
+.book .book-t a{color:inherit;font-size:inherit;font-weight:inherit;text-decoration:none}
+@media (hover:hover){
+.book-cover-link:hover .book-cover{transform:translateY(-3px);box-shadow:inset 5px 0 0 rgba(0,0,0,.22),0 6px 14px rgba(27,42,74,.3)}
+.book .book-t a:hover{text-decoration:underline;text-underline-offset:3px}
+}
+.book .book-t a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .book:first-of-type{border-top:none;padding-top:4px}
 .book-target{display:inline-block;font-size:10.5px;font-weight:700;line-height:1.4;padding:1px 8px;border-radius:999px;margin-bottom:4px;background:#e8edf5;color:var(--navy)}
 .book-target.new{background:#fde9e7;color:#b8322b}
@@ -150,15 +163,53 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .qtext .neg{color:var(--accent);font-weight:800}
 .neg-note{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
 </style>
-<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ITパスポート過去問アプリ（無料・{{IP_COUNT}}問・解説つき）｜サクッとドリル", "url": "https://ukaru.upapp.jp/it-passport/", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ITパスポート過去問アプリ（無料・{{IP_COUNT}}問・解説つき）｜サクッとドリル", "url": "https://ukaru.upapp.jp/it-passport/", "dateModified": "2026-12-13", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+<!--UI_CSS--><style>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_CSS--> に書き込む。ページ側は直接編集しない）
+   - 画面上部へ戻るボタン（.to-top）
+   - 開閉部品 <details> の矢印（▸ が回る。高さの動きは site_ui.js）
+   - ページ内リンクの移動先の余白（固定ヘッダーはないので小さめ） */
+[id] { scroll-margin-top: 16px; }
+
+.to-top {
+  position: fixed; z-index: 40;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #1b2a4a; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(27,42,74,.28);
+  opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+.to-top svg { width: 20px; height: 20px; }
+.to-top:focus-visible { outline: 3px solid #e8554d; outline-offset: 3px; }
+@media (hover: hover) { .to-top:hover { background: #2c3d63; } }
+@media (min-width: 760px) { .to-top { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); } }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "▸"; display: inline-block; width: 1em; margin-right: .25em; text-align: center;
+  transition: transform .28s ease;
+}
+details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top.show, details > summary::before { transition: none; }
+  .to-top { transform: none; }
+}
+</style><!--/UI_CSS-->
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap"><a class="home-link" href="../" aria-label="サクッとドリル（トップページへ）"><span aria-hidden="true">←</span> サクッとドリル</a></div><div class="wrap">
   <div class="logo">ITパスポート 過去問道場<span>IT PASSPORT EXAM TRAINER</span></div>
   <div class="badge">{{IP_YEARS}}</div>
 </div></header>
 
-<div class="wrap lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></div>
+<div class="wrap lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-13">2026年12月13日</time><!--/LASTMOD--></div>
 <div class="wrap" id="app"></div>
 
 <footer class="wrap site-foot">本サイトは各試験の実施団体とは無関係の非公式学習サイトです。収録問題の著作権は独立行政法人情報処理推進機構（IPA）に帰属します。<br>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。
@@ -184,7 +235,7 @@ function reportLink(q){
   return `<a class="report" href="mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">この問題を報告</a>`;
 }
 /* ---------- 書籍（tools/books.json から tools/stamp_site.py が書き込む。ここは直接編集しない） ---------- */
-/*__BOOKS__*/const BOOKS=[{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"ITパスポート試験には、IPAが指定する公式テキストはありません。市販の参考書を紹介します。"},{"kind":"popular","title":"いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集","edition":"令和8年度","publisher":"SBクリエイティブ","isbn13":"9784815638207","isbn10":"4815638209","url":"https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22","cover":"","coverTitle":"いちばんやさしい ITパスポート","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る","blurb":"ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"キタミ式イラストIT塾 ITパスポート","edition":"令和08年","publisher":"技術評論社","isbn13":"9784297152994","isbn10":"4297152991","url":"https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22","cover":"","coverTitle":"","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る","blurb":"ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室","edition":"令和09年","publisher":"技術評論社","isbn13":"9784297160876","isbn10":"4297160870","url":"https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22","cover":"","coverTitle":"かやのき先生のITパスポート教室","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る","blurb":"2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。","target":"新試験（2027年度〜）向け"}];/*__/BOOKS__*/
+/*__BOOKS__*/const BOOKS=[{"kind":"note","title":"","edition":"","publisher":"","isbn13":"","isbn10":"","url":"","checked":"2026-12-11","basis":"","linkText":"","blurb":"ITパスポート試験には、IPAが指定する公式テキストはありません。市販の参考書を紹介します。"},{"kind":"popular","title":"いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集","edition":"令和8年度","publisher":"SBクリエイティブ","isbn13":"9784815638207","isbn10":"4815638209","url":"https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22","cover":"","coverTitle":"いちばんやさしい ITパスポート","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る","blurb":"ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"キタミ式イラストIT塾 ITパスポート","edition":"令和08年","publisher":"技術評論社","isbn13":"9784297152994","isbn10":"4297152991","url":"https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22","cover":"","coverTitle":"","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る","blurb":"ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。","target":"現行試験（2027年3月まで）向け"},{"kind":"popular","title":"イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室","edition":"令和09年","publisher":"技術評論社","isbn13":"9784297160876","isbn10":"4297160870","url":"https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22","cover":"","coverTitle":"かやのき先生のITパスポート教室","coverEdition":"","checked":"2026-12-11","basis":"2026年12月11日時点のAmazon売れ筋ランキング（コンピュータ・情報処理関連の資格・検定）を参考に選定","linkText":"『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る","blurb":"2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。","target":"新試験（2027年度〜）向け","spineLines":["かやのき先生の","ITパスポート教室"]}];/*__/BOOKS__*/
 /* Amazonリンク：url には tools/stamp_site.py がアソシエイトのトラッキングID（?tag=）を付けて書き込む */
 function bookUrl(b){return b.url}
 function escB(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
@@ -202,10 +253,10 @@ function popularBooksCard(){
   if(!list.length&&!notes.length)return '';
   const items=list.map(b=>`
       <div class="book">
-        ${bookCover(b)}
+        <a class="book-cover-link" href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true">${bookCover(b)}</a>
         <div class="book-b">
         ${b.target?`<span class="book-target${/新試験/.test(b.target)?' new':''}">${escB(b.target)}</span>`:''}
-        <div class="book-t">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</div>
+        <div class="book-t"><a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.edition?b.edition+' ':'')}${escB(b.title)}</a></div>
         <div class="book-p">${escB(b.publisher)}</div>
         ${b.blurb?`<p>${escB(b.blurb)}</p>`:''}
         <a href="${escB(bookUrl(b))}" target="_blank" rel="sponsored noopener">${escB(b.linkText)}</a>
@@ -337,6 +388,7 @@ const app=$('app');
 
 /* ---------- ホーム ---------- */
 function home(){
+  Confetti.stop();
   if(S){saveResume();if(S.timerId)clearInterval(S.timerId)}
   S=null;
   let answered=0,weak=0;
@@ -447,8 +499,65 @@ function tick(){
   el.classList.toggle('warn',rem<900);
 }
 
+/* ---------- 正解の紙吹雪（tools/confetti.js を stamp_site.py が書き込む。ここは直接編集しない） ---------- */
+/*__CONFETTI__*//* 正解の紙吹雪（3アプリ共通。tools/confetti.js を tools/stamp_site.py が各アプリの CONFETTI マーカーの間に書き込む。アプリ側は直接編集しない）
+   - 練習モードで正解したときだけ、選んだ選択肢のあたりからクラッカーのように弾けて、約1秒で消える
+   - 選択肢のまわりだけの小さな canvas に描く（画面全体は覆わない。pointer-events:none でタップも邪魔しない）
+   - canvas はページ上の位置に置く（正解後に解説へスクロールしても、紙吹雪は選択肢のところに残り、解説の上には重ならない）
+   - 連続で正解したら前の演出を止めて描き直す（canvas は常に1枚・粒は36個まで）
+   - prefers-reduced-motion がオンなら何もしない。音は出さない。外部ライブラリなし */
+const Confetti=(()=>{
+  const COLORS=['#e8554d','#1b2a4a','#d9a53c','#f4f2ec'];/* 朱・紺・金・生成り */
+  const N=36,DUR=1000,H=260;
+  let cv=null,raf=0;
+  const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;if(cv){cv.remove();cv=null}}
+  function burst(el){
+    if(!el||reduced())return;
+    stop();
+    const r=el.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+    const vw=document.documentElement.clientWidth,W=Math.min(320,vw);/* 横にはみ出して横スクロールを出さない */
+    /* 発射点：選択肢の右寄り・上端のあたり（選択肢の文字に重ねすぎない） */
+    const ox=Math.min(r.right-40,r.left+r.width*0.75),oy=r.top+8;
+    const left=Math.round(Math.max(0,Math.min(ox-W/2,vw-W))),top=Math.round(oy-H+40);
+    cv=document.createElement('canvas');
+    cv.width=W*dpr;cv.height=H*dpr;cv.setAttribute('aria-hidden','true');
+    cv.style.cssText=`position:absolute;left:${left+scrollX}px;top:${top+scrollY}px;width:${W}px;height:${H}px;pointer-events:none;z-index:50`;
+    document.body.appendChild(cv);
+    const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+    const sx=ox-left,sy=oy-top,ps=[];
+    for(let i=0;i<N;i++){
+      const a=(-90+(Math.random()*120-60))*Math.PI/180,v=260+Math.random()*260;/* 上向き±60°、px/秒 */
+      ps.push({x:sx,y:sy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*4,h:3+Math.random()*3,
+        rot:Math.random()*Math.PI,vr:(Math.random()-.5)*14,c:COLORS[i%COLORS.length],ph:Math.random()*6});
+    }
+    let t0=0,prev=0;
+    const step=ts=>{
+      if(!cv)return;
+      if(!t0){t0=ts;prev=ts}
+      const t=ts-t0,dt=Math.min((ts-prev)/1000,0.05);prev=ts;
+      if(t>=DUR){stop();return}
+      ctx.clearRect(0,0,W,H);
+      const fade=t>DUR*0.6?1-(t-DUR*0.6)/(DUR*0.4):1;
+      for(const p of ps){
+        p.vy+=900*dt;p.vx*=1-1.8*dt;p.vy*=1-1.2*dt;/* 重力と空気抵抗 */
+        p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+        ctx.save();ctx.globalAlpha=fade;ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+        ctx.scale(1,Math.abs(Math.cos(p.ph+t/90)));/* ひらひら */
+        ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        if(p.c==='#f4f2ec'){ctx.strokeStyle='rgba(27,42,74,.35)';ctx.lineWidth=.6;ctx.strokeRect(-p.w/2,-p.h/2,p.w,p.h)}/* 生成りは白地で見えるよう細い縁 */
+        ctx.restore();
+      }
+      raf=requestAnimationFrame(step);
+    };
+    raf=requestAnimationFrame(step);
+  }
+  return {burst,stop};
+})();
+/*__/CONFETTI__*/
 /* ---------- 出題画面 ---------- */
 function render(){
+  Confetti.stop();
   const qi=S.list[S.pos],q=QS[qi];
   const mock=S.mode==='mock';
   const picked=mock?S.ans[S.pos]:null;
@@ -498,6 +607,7 @@ function pick(i){
   if(ok){st.r++;st.lw=false}else{st.w++;st.lw=true}
   stats[q.id]=st;saveStats(stats);
   S.answered=true;saveResume(); /* 解答済みの問題は再開時に次の問題から */
+  if(ok)Confetti.burst(document.querySelectorAll('#opts .opt')[i]); /* 練習モードの正解だけ（模擬試験は上で return 済み） */
   document.querySelectorAll('#opts .opt').forEach((b,bi)=>{
     b.disabled=true;
     if(bi===q.a){b.classList.add('correct');b.insertAdjacentHTML('beforeend',`<span class="mark">○ 正解${ok?'（あなたの回答）':''}</span>`)}
@@ -605,5 +715,104 @@ if(location.hash==='#resume'){
   if(loadResume())resumeSession();else home();
 }else home();
 </script>
+<!--UI_JS--><button type="button" class="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4.5 4 10.5M10 4.5l6 6M10 4.8V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_JS--> に書き込む。ページ側は直接編集しない）
+   - <details> の開閉を、高さがなめらかに伸び縮みし中身がふわっと現れる動きにする（約0.28秒）。
+     JavaScriptが動かなければ、ブラウザ標準の開閉のまま。prefers-reduced-motion なら動きなしで開閉する
+   - SiteUI.slide(el, open)：hidden 属性で隠す部品を、同じ動きで開閉する（トップの「資格を知る」で使う）
+   - 画面上部へ戻るボタン：1画面分スクロールしたら右下に出し、上のほうに戻ると消す。
+     アプリの問題画面（選択肢 #opts があるとき）は、回答ボタンと重ならないよう出さない */
+const SiteUI = (() => {
+  const DUR = 280, EASE = 'cubic-bezier(.2,.7,.2,1)';
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fadeIn = (els) => els.forEach(c => c.animate && c.animate(
+    [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }],
+    { duration: DUR, easing: EASE, delay: 40, fill: 'backwards' }));
+
+  function animateHeight(el, from, to, done) {
+    if (el._anim) el._anim.cancel();
+    el.style.overflow = 'hidden';
+    const a = el.animate({ height: [from + 'px', to + 'px'] }, { duration: DUR, easing: EASE });
+    el._anim = a;
+    a.onfinish = () => { el._anim = null; el.style.overflow = ''; done && done(); };
+    a.oncancel = () => { el._anim = null; el.style.overflow = ''; };
+  }
+
+  function initDetails(d) {
+    const sum = d.querySelector(':scope > summary');
+    if (!sum || d._ui) return;
+    d._ui = true;
+    sum.addEventListener('click', (e) => {
+      if (reduced() || !d.animate) return; // 標準の開閉
+      e.preventDefault();
+      const closing = d.open && !d.classList.contains('is-closing');
+      const from = d.getBoundingClientRect().height;
+      // 開いた後・閉じた後の高さを、描画せずに測る
+      const wasOpen = d.open;
+      d.open = !closing;
+      d.classList.remove('is-closing');
+      const to = d.getBoundingClientRect().height;
+      d.open = wasOpen || !closing;
+      if (closing) {
+        d.classList.add('is-closing');
+        animateHeight(d, from, to, () => { d.open = false; d.classList.remove('is-closing'); });
+      } else {
+        d.open = true;
+        fadeIn([...d.children].filter(c => c !== sum));
+        animateHeight(d, from, to);
+      }
+    });
+  }
+
+  // hidden（または hidden="until-found"）で隠す部品の開閉
+  function slide(el, open) {
+    const isOpen = !el.hasAttribute('hidden') && !el.classList.contains('is-closing');
+    if (open === isOpen) return;
+    if (reduced() || !el.animate) {
+      if (open) el.removeAttribute('hidden'); else el.setAttribute('hidden', 'until-found');
+      return;
+    }
+    const from = el.hasAttribute('hidden') ? 0 : el.getBoundingClientRect().height;
+    if (open) {
+      el.classList.remove('is-closing');
+      el.removeAttribute('hidden');
+      el.style.height = '';
+      const to = el.getBoundingClientRect().height;
+      fadeIn([...el.children]);
+      animateHeight(el, from, to);
+    } else {
+      el.classList.add('is-closing');
+      animateHeight(el, from, 0, () => { el.classList.remove('is-closing'); el.setAttribute('hidden', 'until-found'); });
+    }
+  }
+
+  function initToTop() {
+    const btn = document.querySelector('.to-top');
+    if (!btn) return;
+    let shown = false, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY, h = window.innerHeight;
+      const quiz = document.getElementById('opts');
+      // 1画面分で出し、半画面より上で消す（境目でちらつかないように差をつける）
+      const want = !quiz && (shown ? y > h * 0.5 : y > h);
+      if (want !== shown) { shown = want; btn.classList.toggle('show', shown); }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      const h1 = document.querySelector('h1');
+      if (h1) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    });
+    update();
+  }
+
+  document.querySelectorAll('details').forEach(initDetails);
+  initToTop();
+  return { slide, reduced, initDetails };
+})();
+</script><!--/UI_JS-->
 </body>
 </html>

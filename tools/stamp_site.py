@@ -9,13 +9,18 @@
 書き込む場所（各ページのマーカーの間を毎回作り直す）:
   <!--LASTMOD-->…<!--/LASTMOD-->      最終更新日の表示（トップ・各アプリの上部）
   <!--PAGE_LD-->…<!--/PAGE_LD-->      WebPage の JSON-LD（dateModified）
-  <!--UPDATES-->…<!--/UPDATES-->      トップの更新履歴（最新5件＋「すべて見る」）
+  <!--UPDATES-->…<!--/UPDATES-->      トップの更新履歴（最新3件＋「すべて見る」）
   /*__BOOKS__*/…/*__/BOOKS__*/          アプリ内の書籍データ（const BOOKS=[...]）
+  /*__CONFETTI__*/…/*__/CONFETTI__*/    アプリ共通の正解の紙吹雪（tools/confetti.js）
   <!--HEAD_META-->…<!--/HEAD_META-->  canonical と OGP（title・description から作る。全ページ）
   <!--CATALOG-->…<!--/CATALOG-->      トップの試験カタログ（JavaScriptなしで読める静的HTML。問題数はアプリのビルド後に数えて入れる）
   <!--UPCOMING-->…<!--/UPCOMING-->    トップの近日対応予定
   <!--BOOKS_GUIDE-->…<!--/BOOKS_GUIDE-->  参考書ガイド（site/books/）の本文。books.json から試験ごと（catalog.json の順）に作る
   <!--BOOKS_LD-->…<!--/BOOKS_LD-->        参考書ガイドの JSON-LD（ItemList）
+  <!--BOOKS_BANNER-->…<!--/BOOKS_BANNER-->  トップの参考書ガイドへの入口（books.json の本のカードを本棚のように並べたバナー）
+  <!--UI_CSS-->…<!--/UI_CSS-->  <!--UI_JS-->…<!--/UI_JS-->
+      全ページ共通の部品（tools/site_ui.css・site_ui.js が原本）：画面上部へ戻るボタン、<details> の開閉の動き、
+      ページ内リンクのなめらかなスクロール（アプリ以外。アプリは画面切り替えで先頭へ飛ぶため付けない）
 あわせて site/sitemap.xml を PAGES から作り直す。
 
 使い方: python3 tools/stamp_site.py
@@ -30,7 +35,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://ukaru.upapp.jp/"
-SHOW_LATEST = 5
+SHOW_LATEST = 3
 
 # ページ: (ファイル, 公開URL, 種類)
 #   None=トップ / 試験キー=アプリ（書籍あり） / "article"=解説ページ（最終更新日あり） / "static"=運営者情報など（head だけ）
@@ -103,11 +108,19 @@ def head_meta(title, desc, url, is_top):
     return "\n" + "\n".join(tags) + "\n"
 
 
-def fact_row(label, value, cls=""):
+def date_range(text):
+    """「2027年2月6日（土）〜21日（日）」を「〜」のあとでだけ改行させる（短い範囲だけ。長い文はそのまま）"""
+    parts = text.split("〜")
+    if len(parts) != 2 or max(len(p) for p in parts) > 13:
+        return esc(text)
+    return f'<span class="nb">{esc(parts[0])}〜</span><span class="nb">{esc(parts[1])}</span>'
+
+
+def fact_row(label, value, cls="", fmt=esc):
     if not value:
         return ""
     c = f' class="{cls}"' if cls else ""
-    return f"<div><dt>{label}</dt><dd{c}>{esc(value)}</dd></div>"
+    return f"<div><dt>{label}</dt><dd{c}>{fmt(value)}</dd></div>"
 
 
 def app_counts():
@@ -144,18 +157,21 @@ def exam_card(e, counts):
     official = (f'<a class="btn btn-ghost" href="{esc(e["officialUrl"])}" target="_blank" rel="noopener noreferrer">公式サイト</a>'
                 if e.get("officialUrl") else "")
     count = f'{counts[e["countKey"]]}問' if e.get("countKey") else ""
-    key = "".join([fact_row("問題数", count), fact_row("次の試験", e.get("nextShort"), "next"), deadline_row(e.get("deadline"))])
+    key = "".join([fact_row("問題数", count), fact_row("次の試験", e.get("nextShort"), "next", date_range), deadline_row(e.get("deadline"))])
     tags = "".join(f'<span class="tag {c}"><span class="tag-t">{esc(e[k])}</span></span>' for k, c in (("category", "cat"), ("questionType", "qtype")) if e.get(k))
     start = f'<a class="btn btn-primary" href="{esc(e["appUrl"])}">学習を始める</a>' if e.get("appUrl") else ""
     data = (f' data-app="{esc(e["appUrl"])}" data-resume-key="{esc(e["resumeKey"])}" data-name="{esc(e["name"])}"'
             if e.get("resumeKey") and e.get("appUrl") else "")
+    # カード本体（.exam-body）と詳細（details）を分け、横に並んだカードは本体の高さだけそろえる（詳細は開いたカードだけ伸びる）
     return f"""
-      <article class="card exam"{data}>
+      <article class="exam"{data}>
+        <div class="card exam-body">
         <div class="tags">{tags}</div>
         <h3>{esc(e["name"])}</h3>
         <p class="org">{esc(e["org"])}</p>
         <dl class="key">{key}</dl>
         {start}
+        </div>
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts">{rows}</dl>{checked}<div class="actions">{official}</div></details>
       </article>"""
 
@@ -189,6 +205,36 @@ def book_cover_html(b):
             f'<div class="bc-band"><span>{esc(b["publisher"])}</span></div><div class="bc-foot"></div></div>')
 
 
+# 背表紙の色（紺を基本に、朱・生成り・金を少し混ぜる）と高さ・幅（本棚らしく少しずつ変える）。7冊を超えたら繰り返す
+SPINE_STYLES = [("navy", 186, 0), ("shu", 204, 4), ("navy", 178, 2), ("kinari", 210, 0), ("navy2", 194, 3), ("gold", 172, 1), ("navy", 200, 4)]
+SPINE_MAX = 11  # 背の1行の文字数の上限（英数字は0.6文字で数える）。超えたら books.json の spineLines で行を分ける
+
+
+def spine_lines(b):
+    """背表紙の書名の行（縦書きの列）。spineLines があればそれ、なければ書名を空白で分ける"""
+    lines = b.get("spineLines") or (b.get("coverTitle") or b["title"]).split()
+    for ln in lines:
+        w = sum(0.6 if ord(c) < 0x2000 else 1 for c in ln)
+        if w > SPINE_MAX:
+            sys.exit(f"背表紙の1行が長すぎる（{ln}）。books.json の spineLines で行を分ける: {b['title']}")
+    return lines
+
+
+def books_banner(books):
+    """トップの参考書ガイドへの入口。本の背表紙を本棚のように並べる（書名は縦書き。表紙画像は使わない）。
+    背の高さは最小値で、書名・出版社が長ければ伸びるので、文字は切れない"""
+    spines = ""
+    for i, b in enumerate(x for x in books if x["kind"] != "note"):
+        color, h, w = SPINE_STYLES[i % len(SPINE_STYLES)]
+        t = "".join(f'<span>{esc(ln)}</span>' for ln in spine_lines(b))
+        spines += (f'<span class="spine sp-{color}" style="--h:{h};--w:{w};--i:{i}">'
+                   f'<span class="sp-t">{t}</span><span class="sp-p">{esc(b["publisher"])}</span></span>')
+    return ('\n    <a class="shelf-link" href="books/">'
+            f'<span class="shelf" aria-hidden="true"><span class="shelf-row">{spines}</span></span>'
+            '<span class="shelf-text"><span class="shelf-t">試験別 参考書ガイド</span>'
+            '<span class="shelf-d">公式教材と参考書を、<span class="shelf-nw">試験ごとにまとめました<span class="shelf-arr" aria-hidden="true"> →</span></span></span></span></a>\n    ')
+
+
 def guide_book_html(b, tag):
     """参考書ガイドの1冊。紹介文がない公式教材は、根拠（basis）の最初の一文を出す"""
     labels = ""
@@ -200,9 +246,11 @@ def guide_book_html(b, tag):
     errata = (f'<p class="book-l"><a href="{esc(b["errataUrl"])}" target="_blank" rel="noopener">{esc(b.get("errataText") or "正誤表")}</a></p>'
               if b.get("errataUrl") else "")
     name = (b["edition"] + " " if b.get("edition") else "") + b["title"]
-    return (f'\n      <div class="book">{book_cover_html(b)}<div class="book-b">'
+    link = f'href="{esc(b["url"])}?tag={tag}" target="_blank" rel="sponsored noopener"'
+    # タイルと書名もボタンと同じAmazonリンク。タイルは読み上げ・Tab移動から外す
+    return (f'\n      <div class="book"><a class="book-cover-link" {link} tabindex="-1" aria-hidden="true">{book_cover_html(b)}</a><div class="book-b">'
             + (f"<div>{labels}</div>" if labels else "")
-            + f'<h3 class="book-t">{esc(name)}</h3><p class="book-p">{esc(b["publisher"])}</p>'
+            + f'<h3 class="book-t"><a {link}>{esc(name)}</a></h3><p class="book-p">{esc(b["publisher"])}</p>'
             + (f'<p class="book-d">{esc(desc)}</p>' if desc else "")
             + errata
             + f'<p class="book-l"><a href="{esc(b["url"])}?tag={tag}" target="_blank" rel="sponsored noopener">{esc(b["linkText"])}</a></p>'
@@ -279,6 +327,14 @@ def main():
         if b.get("errataUrl") and not b["errataUrl"].startswith("https://"):
             sys.exit(f"正誤表のURLが https でない: {b['title']}")
 
+    ui_css = open(os.path.join(ROOT, "tools/site_ui.css"), encoding="utf-8").read().strip()
+    ui_js = open(os.path.join(ROOT, "tools/site_ui.js"), encoding="utf-8").read().strip()
+    # ページ内リンク（#）はなめらかにスクロール。動きを減らす設定ならすぐ移動。アプリには付けない
+    smooth_css = "\n@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }"
+    to_top = ('<button type="button" class="to-top" aria-label="ページの先頭へ戻る">'
+              '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4.5 4 10.5M10 4.5l6 6M10 4.8V16" '
+              'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
+    confetti_js = open(os.path.join(ROOT, "tools/confetti.js"), encoding="utf-8").read().strip() + "\n"
     for rel, url, exam in PAGES:
         path = os.path.join(ROOT, rel)
         s = open(path, encoding="utf-8").read()
@@ -297,7 +353,12 @@ def main():
         s = replace_block(s, "<!--PAGE_LD-->", "<!--/PAGE_LD-->",
                           '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", rel,
                           required=not static)
+        is_app = exam not in (None, "article", "static", "books")
+        s = replace_block(s, "<!--UI_CSS-->", "<!--/UI_CSS-->",
+                          "<style>\n" + ui_css + ("" if is_app else smooth_css) + "\n</style>", rel)
+        s = replace_block(s, "<!--UI_JS-->", "<!--/UI_JS-->", to_top + "\n<script>\n" + ui_js + "\n</script>", rel)
         if exam is None:
+            s = replace_block(s, "<!--BOOKS_BANNER-->", "<!--/BOOKS_BANNER-->", books_banner(books), rel)
             s = replace_block(s, "<!--UPDATES-->", "<!--/UPDATES-->", updates_html(updates), rel)
             s = replace_block(s, "<!--UPCOMING-->", "<!--/UPCOMING-->",
                               "".join(upcoming_card(u) for u in catalog["upcoming"]) + "\n    ", rel)
@@ -313,6 +374,8 @@ def main():
                     for b in books if b["exam"] == exam]
             payload = json.dumps(mine, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
             s = replace_block(s, "/*__BOOKS__*/", "/*__/BOOKS__*/", f"const BOOKS={payload};", rel)
+            # 正解の紙吹雪（3アプリ共通。tools/confetti.js が原本）
+            s = replace_block(s, "/*__CONFETTI__*/", "/*__/CONFETTI__*/", confetti_js, rel)
         open(path, "w", encoding="utf-8").write(s)
         print("stamped", rel)
 

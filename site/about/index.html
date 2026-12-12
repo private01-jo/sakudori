@@ -44,10 +44,10 @@
   header {
     background: var(--navy);
     color: var(--kinari);
-    padding: 20px 20px 18px;
+    padding: 10px 20px 8px;
     border-bottom: 4px solid var(--shu);
   }
-  .site-name { font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--kinari); text-decoration: none; }
+  .site-name { display: inline-flex; align-items: center; min-height: 44px; padding-right: 8px; font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--kinari); text-decoration: none; }
   .site-name .dot { color: var(--shu); }
   main { padding: 24px 16px 40px; }
   h1 {
@@ -74,7 +74,7 @@
   .info th { width: 7.5em; color: var(--navy-soft); white-space: nowrap; }
   .info tr:last-child th, .info tr:last-child td { border-bottom: none; }
   @media (min-width: 760px) {
-    header { padding: 24px 24px 20px; }
+    header { padding: 14px 24px 10px; }
     main { padding: 36px 24px 56px; }
     .doc { padding: 30px 32px 14px; font-size: 1rem; }
   }
@@ -89,10 +89,49 @@
   .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
   .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
 </style>
+<!--UI_CSS--><style>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_CSS--> に書き込む。ページ側は直接編集しない）
+   - 画面上部へ戻るボタン（.to-top）
+   - 開閉部品 <details> の矢印（▸ が回る。高さの動きは site_ui.js）
+   - ページ内リンクの移動先の余白（固定ヘッダーはないので小さめ） */
+[id] { scroll-margin-top: 16px; }
+
+.to-top {
+  position: fixed; z-index: 40;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #1b2a4a; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(27,42,74,.28);
+  opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+.to-top svg { width: 20px; height: 20px; }
+.to-top:focus-visible { outline: 3px solid #e8554d; outline-offset: 3px; }
+@media (hover: hover) { .to-top:hover { background: #2c3d63; } }
+@media (min-width: 760px) { .to-top { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); } }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "▸"; display: inline-block; width: 1em; margin-right: .25em; text-align: center;
+  transition: transform .28s ease;
+}
+details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top.show, details > summary::before { transition: none; }
+  .to-top { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style><!--/UI_CSS-->
 </head>
 <body>
 <header>
-  <div class="wrap"><a class="site-name" href="../">サクッとドリル<span class="dot">.</span></a></div>
+  <div class="wrap"><a class="site-name" href="../" aria-label="サクッとドリル（トップページへ）">サクッとドリル<span class="dot">.</span></a></div>
 </header>
 
 <main>
@@ -136,5 +175,104 @@
     <a href="../">トップ</a><a href="../books/">参考書ガイド</a><a href="../editorial-policy/">編集方針</a><a href="./">運営者情報</a><a href="../privacy/">プライバシーポリシー</a>
   </nav>
 </footer>
+<!--UI_JS--><button type="button" class="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4.5 4 10.5M10 4.5l6 6M10 4.8V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_JS--> に書き込む。ページ側は直接編集しない）
+   - <details> の開閉を、高さがなめらかに伸び縮みし中身がふわっと現れる動きにする（約0.28秒）。
+     JavaScriptが動かなければ、ブラウザ標準の開閉のまま。prefers-reduced-motion なら動きなしで開閉する
+   - SiteUI.slide(el, open)：hidden 属性で隠す部品を、同じ動きで開閉する（トップの「資格を知る」で使う）
+   - 画面上部へ戻るボタン：1画面分スクロールしたら右下に出し、上のほうに戻ると消す。
+     アプリの問題画面（選択肢 #opts があるとき）は、回答ボタンと重ならないよう出さない */
+const SiteUI = (() => {
+  const DUR = 280, EASE = 'cubic-bezier(.2,.7,.2,1)';
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fadeIn = (els) => els.forEach(c => c.animate && c.animate(
+    [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }],
+    { duration: DUR, easing: EASE, delay: 40, fill: 'backwards' }));
+
+  function animateHeight(el, from, to, done) {
+    if (el._anim) el._anim.cancel();
+    el.style.overflow = 'hidden';
+    const a = el.animate({ height: [from + 'px', to + 'px'] }, { duration: DUR, easing: EASE });
+    el._anim = a;
+    a.onfinish = () => { el._anim = null; el.style.overflow = ''; done && done(); };
+    a.oncancel = () => { el._anim = null; el.style.overflow = ''; };
+  }
+
+  function initDetails(d) {
+    const sum = d.querySelector(':scope > summary');
+    if (!sum || d._ui) return;
+    d._ui = true;
+    sum.addEventListener('click', (e) => {
+      if (reduced() || !d.animate) return; // 標準の開閉
+      e.preventDefault();
+      const closing = d.open && !d.classList.contains('is-closing');
+      const from = d.getBoundingClientRect().height;
+      // 開いた後・閉じた後の高さを、描画せずに測る
+      const wasOpen = d.open;
+      d.open = !closing;
+      d.classList.remove('is-closing');
+      const to = d.getBoundingClientRect().height;
+      d.open = wasOpen || !closing;
+      if (closing) {
+        d.classList.add('is-closing');
+        animateHeight(d, from, to, () => { d.open = false; d.classList.remove('is-closing'); });
+      } else {
+        d.open = true;
+        fadeIn([...d.children].filter(c => c !== sum));
+        animateHeight(d, from, to);
+      }
+    });
+  }
+
+  // hidden（または hidden="until-found"）で隠す部品の開閉
+  function slide(el, open) {
+    const isOpen = !el.hasAttribute('hidden') && !el.classList.contains('is-closing');
+    if (open === isOpen) return;
+    if (reduced() || !el.animate) {
+      if (open) el.removeAttribute('hidden'); else el.setAttribute('hidden', 'until-found');
+      return;
+    }
+    const from = el.hasAttribute('hidden') ? 0 : el.getBoundingClientRect().height;
+    if (open) {
+      el.classList.remove('is-closing');
+      el.removeAttribute('hidden');
+      el.style.height = '';
+      const to = el.getBoundingClientRect().height;
+      fadeIn([...el.children]);
+      animateHeight(el, from, to);
+    } else {
+      el.classList.add('is-closing');
+      animateHeight(el, from, 0, () => { el.classList.remove('is-closing'); el.setAttribute('hidden', 'until-found'); });
+    }
+  }
+
+  function initToTop() {
+    const btn = document.querySelector('.to-top');
+    if (!btn) return;
+    let shown = false, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY, h = window.innerHeight;
+      const quiz = document.getElementById('opts');
+      // 1画面分で出し、半画面より上で消す（境目でちらつかないように差をつける）
+      const want = !quiz && (shown ? y > h * 0.5 : y > h);
+      if (want !== shown) { shown = want; btn.classList.toggle('show', shown); }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      const h1 = document.querySelector('h1');
+      if (h1) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    });
+    update();
+  }
+
+  document.querySelectorAll('details').forEach(initDetails);
+  initToTop();
+  return { slide, reduced, initDetails };
+})();
+</script><!--/UI_JS-->
 </body>
 </html>

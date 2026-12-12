@@ -45,10 +45,10 @@
   header {
     background: var(--navy);
     color: var(--kinari);
-    padding: 20px 20px 18px;
+    padding: 10px 20px 8px;
     border-bottom: 4px solid var(--shu);
   }
-  .site-name { font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--kinari); text-decoration: none; }
+  .site-name { display: inline-flex; align-items: center; min-height: 44px; padding-right: 8px; font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--kinari); text-decoration: none; }
   .site-name .dot { color: var(--shu); }
   main { padding: 24px 16px 40px; }
   h1 {
@@ -90,6 +90,15 @@
   .bc-band span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
   .bc-foot { position: absolute; left: 11px; right: 6px; bottom: 4px; height: 2px; background: rgba(255,255,255,.35); }
   .book-b { flex: 1; min-width: 0; }
+  /* タイルと書名もAmazonへのリンク（各アプリと同じ動き）。タイルは読み上げ・Tab移動から外す */
+  .book-cover-link { display: block; flex: 0 0 84px; border-radius: 3px 6px 6px 3px; text-decoration: none; }
+  .book-cover-link .book-cover { transition: transform .15s ease, box-shadow .15s ease; }
+  .book-t a { color: inherit; text-decoration: none; }
+  @media (hover: hover) {
+    .book-cover-link:hover .book-cover { transform: translateY(-3px); box-shadow: inset 5px 0 0 rgba(0,0,0,.22), 0 6px 14px rgba(27,42,74,.3); }
+    .book-t a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  .book-t a:focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; }
   .book-label { display: inline-block; font-size: 10.5px; font-weight: 700; line-height: 1.4; padding: 1px 8px; border-radius: 999px; margin-bottom: 4px; background: #e8edf5; color: var(--navy); }
   .book-label.new { background: #fde9e7; color: #b8322b; }
   .book-label.official { background: var(--navy); color: #fff; }
@@ -98,7 +107,7 @@
   .book-d { font-size: .88rem; line-height: 1.8; margin: 6px 0; }
   .book-l { font-size: .85rem; font-weight: 600; margin: 4px 0 0; }
   @media (min-width: 760px) {
-    header { padding: 24px 24px 20px; }
+    header { padding: 14px 24px 10px; }
     main { padding: 36px 24px 56px; }
     .exam { padding: 28px 32px 14px; }
     .book { gap: 20px; }
@@ -115,17 +124,56 @@
   .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
 </style>
 <!--BOOKS_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "試験別 参考書ガイド", "url": "https://ukaru.upapp.jp/books/", "numberOfItems": 7, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Book", "name": "中小M&A実務の基本　事前相談からDD、最終契約、リスクマネジメントまで", "isbn": "9784419073282", "publisher": {"@type": "Organization", "name": "税務経理協会"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Book", "name": "買い手の視点からみた中小企業M&AマニュアルQ&A〈第3版〉", "isbn": "9784502544217", "publisher": {"@type": "Organization", "name": "中央経済社"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Book", "name": "広報・PR概説", "isbn": "9784496058233", "publisher": {"@type": "Organization", "name": "同友館"}, "bookEdition": "2026年度版"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Book", "name": "広報・PR資格試験 参考問題集", "isbn": "9784496058424", "publisher": {"@type": "Organization", "name": "同友館"}, "bookEdition": "2026年度版"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Book", "name": "いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集", "isbn": "9784815638207", "publisher": {"@type": "Organization", "name": "SBクリエイティブ"}, "bookEdition": "令和8年度"}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Book", "name": "キタミ式イラストIT塾 ITパスポート", "isbn": "9784297152994", "publisher": {"@type": "Organization", "name": "技術評論社"}, "bookEdition": "令和08年"}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Book", "name": "イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室", "isbn": "9784297160876", "publisher": {"@type": "Organization", "name": "技術評論社"}, "bookEdition": "令和09年"}}]}</script><!--/BOOKS_LD-->
-<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "試験別 参考書ガイド｜サクッとドリル", "url": "https://ukaru.upapp.jp/books/", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+<!--PAGE_LD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "試験別 参考書ガイド｜サクッとドリル", "url": "https://ukaru.upapp.jp/books/", "dateModified": "2026-12-13", "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": "https://ukaru.upapp.jp/"}}</script><!--/PAGE_LD-->
+<!--UI_CSS--><style>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_CSS--> に書き込む。ページ側は直接編集しない）
+   - 画面上部へ戻るボタン（.to-top）
+   - 開閉部品 <details> の矢印（▸ が回る。高さの動きは site_ui.js）
+   - ページ内リンクの移動先の余白（固定ヘッダーはないので小さめ） */
+[id] { scroll-margin-top: 16px; }
+
+.to-top {
+  position: fixed; z-index: 40;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #1b2a4a; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(27,42,74,.28);
+  opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+.to-top svg { width: 20px; height: 20px; }
+.to-top:focus-visible { outline: 3px solid #e8554d; outline-offset: 3px; }
+@media (hover: hover) { .to-top:hover { background: #2c3d63; } }
+@media (min-width: 760px) { .to-top { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); } }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "▸"; display: inline-block; width: 1em; margin-right: .25em; text-align: center;
+  transition: transform .28s ease;
+}
+details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top.show, details > summary::before { transition: none; }
+  .to-top { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style><!--/UI_CSS-->
 </head>
 <body>
 <header>
-  <div class="wrap"><a class="site-name" href="../">サクッとドリル<span class="dot">.</span></a></div>
+  <div class="wrap"><a class="site-name" href="../" aria-label="サクッとドリル（トップページへ）">サクッとドリル<span class="dot">.</span></a></div>
 </header>
 
 <main>
   <div class="wrap">
     <h1>試験別 参考書ガイド</h1>
-    <p class="lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-12">2026年12月12日</time><!--/LASTMOD--></p>
+    <p class="lastmod">最終更新日：<!--LASTMOD--><time datetime="2026-12-13">2026年12月13日</time><!--/LASTMOD--></p>
     <p class="lead">サクッとドリルで扱っている試験ごとに、公式教材と市販の参考書をまとめました。書名・版・出版社は、実施団体や出版社のページなどで確かめています。紹介文はサクッとドリルのオリジナルです。</p>
     <p class="disclose">本のリンクはAmazonのアソシエイトリンクです。価格・順位・レビューは載せていません。本の選び方は<a href="../editorial-policy/#books">編集方針</a>に書いています。表紙の画像は使わず、書名と出版社を文字で組んだカードで紹介しています。</p>
 <!--BOOKS_GUIDE-->
@@ -136,8 +184,8 @@
       <p class="src">出典：<a href="https://www.ginken.biz/ma/question.html" target="_blank" rel="noopener">試験の公式FAQ</a>／<a href="https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken/guide.pdf" target="_blank" rel="noopener">受検案内（PDF）</a></p>
       <p class="drill"><a href="../ma-kentei/">この試験のドリルを開く</a></p>
       <p class="sub">参考書</p>
-      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed"></div><div class="bc-t">中小M&amp;A実務の基本</div><div class="bc-band"><span>税務経理協会</span></div><div class="bc-foot"></div></div><div class="book-b"><h3 class="book-t">中小M&amp;A実務の基本　事前相談からDD、最終契約、リスクマネジメントまで</h3><p class="book-p">税務経理協会</p><p class="book-d">この検定に対応すると出版社が明記している、今のところ唯一の市販書です。中小M&amp;Aガイドライン（第3版）とスキルマップをもとに、4科目すべてを扱っています。試験範囲と章の対応表が付いているので、ドリルで間違えた分野を本で確かめる使い方に向いています。</p><p class="book-l"><a href="https://hondana-storage.s3.amazonaws.com/112/files/%E6%AD%A3%E8%AA%A4%E8%A1%A8%EF%BC%8820261119%EF%BC%897328%E4%B8%AD%E5%B0%8FM%26A%E5%AE%9F%E5%8B%99%E3%81%AE%E5%9F%BA%E6%9C%AC.pdf" target="_blank" rel="noopener">正誤表（税務経理協会・PDF）</a></p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4419073284?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『中小M&amp;A実務の基本』をAmazonで見る</a></p></div></div>
-      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">第3版</div><div class="bc-t">中小企業M&amp;AマニュアルQ&amp;A</div><div class="bc-band"><span>中央経済社</span></div><div class="bc-foot"></div></div><div class="book-b"><h3 class="book-t">買い手の視点からみた中小企業M&amp;AマニュアルQ&amp;A〈第3版〉</h3><p class="book-p">中央経済社</p><p class="book-d">ガイドライン第3版の概要から、基本合意、DD、最終契約、PMIまでをQ&amp;A形式で追える一冊です。M&amp;A実務と法務の流れをつかみたい人に向いています。買い手側の視点で書かれているので、『中小M&amp;A実務の基本』とあわせて読むと理解が深まります。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4502544213?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『買い手の視点からみた中小企業M&amp;AマニュアルQ&amp;A〈第3版〉』をAmazonで見る</a></p></div></div>
+      <div class="book"><a class="book-cover-link" href="https://www.amazon.co.jp/dp/4419073284?tag=upapp0a-22" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true"><div class="book-cover" aria-hidden="true"><div class="bc-ed"></div><div class="bc-t">中小M&amp;A実務の基本</div><div class="bc-band"><span>税務経理協会</span></div><div class="bc-foot"></div></div></a><div class="book-b"><h3 class="book-t"><a href="https://www.amazon.co.jp/dp/4419073284?tag=upapp0a-22" target="_blank" rel="sponsored noopener">中小M&amp;A実務の基本　事前相談からDD、最終契約、リスクマネジメントまで</a></h3><p class="book-p">税務経理協会</p><p class="book-d">この検定に対応すると出版社が明記している、今のところ唯一の市販書です。中小M&amp;Aガイドライン（第3版）とスキルマップをもとに、4科目すべてを扱っています。試験範囲と章の対応表が付いているので、ドリルで間違えた分野を本で確かめる使い方に向いています。</p><p class="book-l"><a href="https://hondana-storage.s3.amazonaws.com/112/files/%E6%AD%A3%E8%AA%A4%E8%A1%A8%EF%BC%8820261119%EF%BC%897328%E4%B8%AD%E5%B0%8FM%26A%E5%AE%9F%E5%8B%99%E3%81%AE%E5%9F%BA%E6%9C%AC.pdf" target="_blank" rel="noopener">正誤表（税務経理協会・PDF）</a></p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4419073284?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『中小M&amp;A実務の基本』をAmazonで見る</a></p></div></div>
+      <div class="book"><a class="book-cover-link" href="https://www.amazon.co.jp/dp/4502544213?tag=upapp0a-22" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true"><div class="book-cover" aria-hidden="true"><div class="bc-ed">第3版</div><div class="bc-t">中小企業M&amp;AマニュアルQ&amp;A</div><div class="bc-band"><span>中央経済社</span></div><div class="bc-foot"></div></div></a><div class="book-b"><h3 class="book-t"><a href="https://www.amazon.co.jp/dp/4502544213?tag=upapp0a-22" target="_blank" rel="sponsored noopener">買い手の視点からみた中小企業M&amp;AマニュアルQ&amp;A〈第3版〉</a></h3><p class="book-p">中央経済社</p><p class="book-d">ガイドライン第3版の概要から、基本合意、DD、最終契約、PMIまでをQ&amp;A形式で追える一冊です。M&amp;A実務と法務の流れをつかみたい人に向いています。買い手側の視点で書かれているので、『中小M&amp;A実務の基本』とあわせて読むと理解が深まります。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4502544213?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『買い手の視点からみた中小企業M&amp;AマニュアルQ&amp;A〈第3版〉』をAmazonで見る</a></p></div></div>
     </section>
     <section class="exam" id="pr-planner">
       <h2>PRプランナー資格認定検定試験（1次）</h2>
@@ -145,8 +193,8 @@
       <p class="src">出典：<a href="https://pr-shikaku.prsj.or.jp/" target="_blank" rel="noopener">PRプランナー資格制度（公式サイト）</a></p>
       <p class="drill"><a href="../pr-planner/">この試験のドリルを開く</a></p>
       <p class="sub">公式教材</p>
-      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">2026年度版</div><div class="bc-t">広報・PR概説</div><div class="bc-band"><span>同友館</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label official">公式教材</span> </div><h3 class="book-t">2026年度版 広報・PR概説</h3><p class="book-p">同友館</p><p class="book-d">日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22" target="_blank" rel="sponsored noopener">公式テキスト『2026年度版 広報・PR概説』をAmazonで見る</a></p></div></div>
-      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">2026年度版</div><div class="bc-t">広報・PR資格試験 参考問題集</div><div class="bc-band"><span>同友館</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label official">公式教材</span> </div><h3 class="book-t">2026年度版 広報・PR資格試験 参考問題集</h3><p class="book-p">同友館</p><p class="book-d">日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22" target="_blank" rel="sponsored noopener">公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る</a></p></div></div>
+      <div class="book"><a class="book-cover-link" href="https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true"><div class="book-cover" aria-hidden="true"><div class="bc-ed">2026年度版</div><div class="bc-t">広報・PR概説</div><div class="bc-band"><span>同友館</span></div><div class="bc-foot"></div></div></a><div class="book-b"><div><span class="book-label official">公式教材</span> </div><h3 class="book-t"><a href="https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22" target="_blank" rel="sponsored noopener">2026年度版 広報・PR概説</a></h3><p class="book-p">同友館</p><p class="book-d">日本パブリックリレーションズ協会の公式テキスト（1次試験対応）。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4496058235?tag=upapp0a-22" target="_blank" rel="sponsored noopener">公式テキスト『2026年度版 広報・PR概説』をAmazonで見る</a></p></div></div>
+      <div class="book"><a class="book-cover-link" href="https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true"><div class="book-cover" aria-hidden="true"><div class="bc-ed">2026年度版</div><div class="bc-t">広報・PR資格試験 参考問題集</div><div class="bc-band"><span>同友館</span></div><div class="bc-foot"></div></div></a><div class="book-b"><div><span class="book-label official">公式教材</span> </div><h3 class="book-t"><a href="https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22" target="_blank" rel="sponsored noopener">2026年度版 広報・PR資格試験 参考問題集</a></h3><p class="book-p">同友館</p><p class="book-d">日本パブリックリレーションズ協会編の公式参考問題集（1次・2次・3次）。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4496058421?tag=upapp0a-22" target="_blank" rel="sponsored noopener">公式『2026年度版 広報・PR資格試験 参考問題集』をAmazonで見る</a></p></div></div>
     </section>
     <section class="exam" id="it-passport">
       <h2>ITパスポート試験</h2>
@@ -154,9 +202,9 @@
       <p class="src">出典：<a href="https://www3.jitec.ipa.go.jp/JitesCbt/index.html" target="_blank" rel="noopener">ITパスポート試験（IPA公式サイト）</a></p>
       <p class="drill"><a href="../it-passport/">この試験のドリルを開く</a></p>
       <p class="sub">参考書</p>
-      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和8年度</div><div class="bc-t">いちばんやさしい ITパスポート</div><div class="bc-band"><span>SBクリエイティブ</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label">現行試験（2027年3月まで）向け</span></div><h3 class="book-t">令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集</h3><p class="book-p">SBクリエイティブ</p><p class="book-d">ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る</a></p></div></div>
-      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和08年</div><div class="bc-t">キタミ式イラストIT塾 ITパスポート</div><div class="bc-band"><span>技術評論社</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label">現行試験（2027年3月まで）向け</span></div><h3 class="book-t">令和08年 キタミ式イラストIT塾 ITパスポート</h3><p class="book-p">技術評論社</p><p class="book-d">ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る</a></p></div></div>
-      <div class="book"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和09年</div><div class="bc-t">かやのき先生のITパスポート教室</div><div class="bc-band"><span>技術評論社</span></div><div class="bc-foot"></div></div><div class="book-b"><div><span class="book-label new">新試験（2027年度〜）向け</span></div><h3 class="book-t">令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室</h3><p class="book-p">技術評論社</p><p class="book-d">2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る</a></p></div></div>
+      <div class="book"><a class="book-cover-link" href="https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和8年度</div><div class="bc-t">いちばんやさしい ITパスポート</div><div class="bc-band"><span>SBクリエイティブ</span></div><div class="bc-foot"></div></div></a><div class="book-b"><div><span class="book-label">現行試験（2027年3月まで）向け</span></div><h3 class="book-t"><a href="https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22" target="_blank" rel="sponsored noopener">令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集</a></h3><p class="book-p">SBクリエイティブ</p><p class="book-d">ITの知識がほとんどない状態から始める人向けに、教科書と問題集を1冊にまとめた本です。図やイラストが多く、英語の用語には読み方や略語のもとの言葉が添えてあります。章を読み終えるたびに、サクッとドリルの中分類別練習で同じ分野の過去問を解くと、覚えたことをその場で確かめられます。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4815638209?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和8年度 いちばんやさしい ITパスポート 絶対合格の教科書＋出る順問題集』をAmazonで見る</a></p></div></div>
+      <div class="book"><a class="book-cover-link" href="https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和08年</div><div class="bc-t">キタミ式イラストIT塾 ITパスポート</div><div class="bc-band"><span>技術評論社</span></div><div class="bc-foot"></div></div></a><div class="book-b"><div><span class="book-label">現行試験（2027年3月まで）向け</span></div><h3 class="book-t"><a href="https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22" target="_blank" rel="sponsored noopener">令和08年 キタミ式イラストIT塾 ITパスポート</a></h3><p class="book-p">技術評論社</p><p class="book-d">ほとんどの項目をイラストで説明していて、読み物に近い感覚で進められる参考書です。用語を暗記する前に、仕組みのイメージをつかみたい人に向いています。1章読んだらサクッとドリルで同じ分野を解き、解説と本のイラストを見比べると理解が深まります。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4297152991?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和08年 キタミ式イラストIT塾 ITパスポート』をAmazonで見る</a></p></div></div>
+      <div class="book"><a class="book-cover-link" href="https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true"><div class="book-cover" aria-hidden="true"><div class="bc-ed">令和09年</div><div class="bc-t">かやのき先生のITパスポート教室</div><div class="bc-band"><span>技術評論社</span></div><div class="bc-foot"></div></div></a><div class="book-b"><div><span class="book-label new">新試験（2027年度〜）向け</span></div><h3 class="book-t"><a href="https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22" target="_blank" rel="sponsored noopener">令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室</a></h3><p class="book-p">技術評論社</p><p class="book-d">2027年度春から始まる新しい試験制度に合わせて作られた、参考書と問題集を兼ねた1冊です。ITの経験がない社会人や学生を想定していて、付属の赤シートで要点を隠しながら覚えられます。新制度で受ける人はこの本を軸にして、サクッとドリルの過去問は基礎の確認に使うのがおすすめです。</p><p class="book-l"><a href="https://www.amazon.co.jp/dp/4297160870?tag=upapp0a-22" target="_blank" rel="sponsored noopener">『令和09年 イメージ＆クレバー方式でよくわかる かやのき先生のITパスポート教室』をAmazonで見る</a></p></div></div>
     </section>
     <!--/BOOKS_GUIDE-->
   </div>
@@ -169,5 +217,104 @@
     <a href="../">トップ</a><a href="../books/">参考書ガイド</a><a href="../editorial-policy/">編集方針</a><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a>
   </nav>
 </footer>
+<!--UI_JS--><button type="button" class="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4.5 4 10.5M10 4.5l6 6M10 4.8V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+/* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_JS--> に書き込む。ページ側は直接編集しない）
+   - <details> の開閉を、高さがなめらかに伸び縮みし中身がふわっと現れる動きにする（約0.28秒）。
+     JavaScriptが動かなければ、ブラウザ標準の開閉のまま。prefers-reduced-motion なら動きなしで開閉する
+   - SiteUI.slide(el, open)：hidden 属性で隠す部品を、同じ動きで開閉する（トップの「資格を知る」で使う）
+   - 画面上部へ戻るボタン：1画面分スクロールしたら右下に出し、上のほうに戻ると消す。
+     アプリの問題画面（選択肢 #opts があるとき）は、回答ボタンと重ならないよう出さない */
+const SiteUI = (() => {
+  const DUR = 280, EASE = 'cubic-bezier(.2,.7,.2,1)';
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fadeIn = (els) => els.forEach(c => c.animate && c.animate(
+    [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }],
+    { duration: DUR, easing: EASE, delay: 40, fill: 'backwards' }));
+
+  function animateHeight(el, from, to, done) {
+    if (el._anim) el._anim.cancel();
+    el.style.overflow = 'hidden';
+    const a = el.animate({ height: [from + 'px', to + 'px'] }, { duration: DUR, easing: EASE });
+    el._anim = a;
+    a.onfinish = () => { el._anim = null; el.style.overflow = ''; done && done(); };
+    a.oncancel = () => { el._anim = null; el.style.overflow = ''; };
+  }
+
+  function initDetails(d) {
+    const sum = d.querySelector(':scope > summary');
+    if (!sum || d._ui) return;
+    d._ui = true;
+    sum.addEventListener('click', (e) => {
+      if (reduced() || !d.animate) return; // 標準の開閉
+      e.preventDefault();
+      const closing = d.open && !d.classList.contains('is-closing');
+      const from = d.getBoundingClientRect().height;
+      // 開いた後・閉じた後の高さを、描画せずに測る
+      const wasOpen = d.open;
+      d.open = !closing;
+      d.classList.remove('is-closing');
+      const to = d.getBoundingClientRect().height;
+      d.open = wasOpen || !closing;
+      if (closing) {
+        d.classList.add('is-closing');
+        animateHeight(d, from, to, () => { d.open = false; d.classList.remove('is-closing'); });
+      } else {
+        d.open = true;
+        fadeIn([...d.children].filter(c => c !== sum));
+        animateHeight(d, from, to);
+      }
+    });
+  }
+
+  // hidden（または hidden="until-found"）で隠す部品の開閉
+  function slide(el, open) {
+    const isOpen = !el.hasAttribute('hidden') && !el.classList.contains('is-closing');
+    if (open === isOpen) return;
+    if (reduced() || !el.animate) {
+      if (open) el.removeAttribute('hidden'); else el.setAttribute('hidden', 'until-found');
+      return;
+    }
+    const from = el.hasAttribute('hidden') ? 0 : el.getBoundingClientRect().height;
+    if (open) {
+      el.classList.remove('is-closing');
+      el.removeAttribute('hidden');
+      el.style.height = '';
+      const to = el.getBoundingClientRect().height;
+      fadeIn([...el.children]);
+      animateHeight(el, from, to);
+    } else {
+      el.classList.add('is-closing');
+      animateHeight(el, from, 0, () => { el.classList.remove('is-closing'); el.setAttribute('hidden', 'until-found'); });
+    }
+  }
+
+  function initToTop() {
+    const btn = document.querySelector('.to-top');
+    if (!btn) return;
+    let shown = false, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY, h = window.innerHeight;
+      const quiz = document.getElementById('opts');
+      // 1画面分で出し、半画面より上で消す（境目でちらつかないように差をつける）
+      const want = !quiz && (shown ? y > h * 0.5 : y > h);
+      if (want !== shown) { shown = want; btn.classList.toggle('show', shown); }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      const h1 = document.querySelector('h1');
+      if (h1) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    });
+    update();
+  }
+
+  document.querySelectorAll('details').forEach(initDetails);
+  initToTop();
+  return { slide, reduced, initDetails };
+})();
+</script><!--/UI_JS-->
 </body>
 </html>
