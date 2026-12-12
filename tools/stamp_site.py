@@ -18,6 +18,7 @@
 
 使い方: python3 tools/stamp_site.py
 """
+import datetime
 import html
 import json
 import os
@@ -116,6 +117,18 @@ def app_counts():
     }
 
 
+def deadline_row(iso):
+    """申込締切の行。日本時間で締切日を過ぎていたら出さない（公開後に過ぎた分はトップのJavaScriptが隠す）"""
+    if not iso:
+        return ""
+    d = datetime.date.fromisoformat(iso)
+    today_jst = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    if today_jst > d:
+        return ""
+    label = f"{d.year}年{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）"
+    return f'<div class="deadline" data-deadline="{iso}"><dt>申込締切</dt><dd>{label}</dd></div>'
+
+
 def exam_card(e, counts):
     if e["status"] == "soon":
         return f'\n      <article class="card soon">{esc(e.get("label") or "準備中")}</article>'
@@ -126,7 +139,7 @@ def exam_card(e, counts):
     official = (f'<a class="btn btn-ghost" href="{esc(e["officialUrl"])}" target="_blank" rel="noopener noreferrer">公式サイト</a>'
                 if e.get("officialUrl") else "")
     count = f'{counts[e["countKey"]]}問' if e.get("countKey") else ""
-    key = "".join([fact_row("問題数", count), fact_row("次の試験", e.get("nextShort"), "next")])
+    key = "".join([fact_row("問題数", count), fact_row("次の試験", e.get("nextShort"), "next"), deadline_row(e.get("deadline"))])
     tags = "".join(f'<span class="tag {c}">{esc(e[k])}</span>' for k, c in (("category", "cat"), ("questionType", "qtype")) if e.get(k))
     start = f'<a class="btn btn-primary" href="{esc(e["appUrl"])}">学習を始める</a>' if e.get("appUrl") else ""
     data = (f' data-app="{esc(e["appUrl"])}" data-resume-key="{esc(e["resumeKey"])}" data-name="{esc(e["name"])}"'

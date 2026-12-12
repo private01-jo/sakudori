@@ -6,7 +6,7 @@
 - ページを増やしたら tools/stamp_site.py の PAGES に足す。canonical・OGP（<!--HEAD_META-->）と site/sitemap.xml はそこから作られる。各ページに <html lang="ja"> とフッターの「編集方針」リンクを入れる
 - シェア画像 site/og.png（1200×630）は実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/og/og.html、`python3 tools/make_og.py` で撮り直す。アプリの見た目を大きく変えたら撮り直す。人物の写真・イラストは使わない。IPA過去問の画面を写す場合は、出典（令和○年度 ITパスポート試験 問○）が画像内で読める大きさで写ること（読めないならPRプランナーのオリジナル問題の画面にする）
 - トップのヒーロー画像 site/img/hero-phone.webp（PCだけ表示。WebP・150KB以下・背景透明）も実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/hero/hero.html、`python3 tools/make_hero.py` で作り直す。og.png と同じく、人物の写真・イラストは使わず、IPA過去問を写す場合は出典が読めること
-- 資格カードは catalog.json の category（区分）・questionType（問題の種類）・nextShort（次の試験日）・countKey・resumeKey から作る。問題数は stamp_site.py がビルド済みのアプリから数える（手で書かない）。resumeKey はアプリの中断データのキーで、トップの「前回の続きから」が読む。アプリ側は URL の #resume で中断データから再開する
+- 資格カードは catalog.json の category（区分）・questionType（問題の種類）・nextShort（次の試験日）・countKey・resumeKey から作る。問題数は stamp_site.py がビルド済みのアプリから数える（手で書かない）。deadline（申込締切日 YYYY-MM-DD）があれば「申込締切」を強調色で出し、日本時間で締切日を過ぎるとビルド時にもページ上のJavaScriptでも消える（曜日は自動）。resumeKey はアプリの中断データのキーで、トップの「前回の続きから」が読む。アプリ側は URL の #resume で中断データから再開する
 - site/robots.txt：検索・回答用クローラー（OAI-SearchBot、Claude-SearchBot など）は許可、AI学習用（GPTBot、ClaudeBot、Google-Extended など）は不許可
 - 編集方針（site/editorial-policy/）に書いた内容（AIで作成し人が確認、誤り報告と訂正の方針）と運用をそろえる。正解・解説を変える訂正は更新履歴に載せる
 - 試験ごとに site/<slug>/index.html の自己完結1ファイル（外部依存なし）

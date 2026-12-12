@@ -4,7 +4,8 @@
     "exams.status: open（公開中）/ soon（準備中。label だけ表示）。日程・受験料等は必ず公式サイトで確認し checkedAt に確認日を入れる。確認できない項目は空文字（行ごと非表示）。",
     "upcoming: 試験名・開始時期は実施団体の最新表記で確認。未確定の情報は tentative に「（確認日時点・案）」。pageUrl は解説ページができたら入れる（なければリンクなし）。",
     "カードの表示用：category（区分）、questionType（問題の種類）、nextShort（カードに出す次の試験日。短く）、countKey（問題数を数えるアプリ。pr/ip/ma。数は stamp_site.py がビルド済みのアプリから数えて入れる）、resumeKey（アプリの中断データの localStorage キー。トップの「前回の続きから」に使う）",
-    "並び順：申込締切が近い試験を先頭にする。2026年12月現在は中小M&A検定を先頭にしている（申込締切 2026年12月25日）。試験（2027年1月28〜30日）が終わったら、元の順（PRプランナー → ITパスポート → 中小M&A検定）に戻す"
+    "並び順：申込締切が近い試験を先頭にする。2026年12月現在は中小M&A検定を先頭にしている（申込締切 2026年12月25日）。試験（2027年1月28〜30日）が終わったら、元の順（PRプランナー → ITパスポート → 中小M&A検定）に戻す",
+    "deadline：申込締切日（YYYY-MM-DD、日本時間）。あればカードの「次の試験」の下に「申込締切：○年○月○日（曜）」を強調色で出す。曜日は自動。日本時間でその日を過ぎると、ビルド時には出力せず、公開中のページでもJavaScriptで隠す。締切が決まっていない試験は書かない"
   ],
   "exams": [
     {
@@ -25,7 +26,8 @@
       "questionType": "オリジナル問題",
       "nextShort": "2027年1月28日（木）〜30日（土）",
       "countKey": "ma",
-      "resumeKey": "madojo_resume_v1"
+      "resumeKey": "madojo_resume_v1",
+      "deadline": "2026-12-25"
     },
     {
       "status": "open",
@@ -41,7 +43,7 @@
       "checkedAt": "2026年12月10日",
       "appUrl": "pr-planner/",
       "officialUrl": "https://pr-shikaku.prsj.or.jp/",
-      "category": "日本パブリックリレーションズ協会 認定資格",
+      "category": "協会認定資格",
       "questionType": "オリジナル問題",
       "nextShort": "2027年2月6日（土）〜21日（日）",
       "countKey": "pr",
