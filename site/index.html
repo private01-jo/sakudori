@@ -209,8 +209,13 @@
     background: linear-gradient(90deg, rgba(27, 42, 74, .92) 0, rgba(27, 42, 74, .88) 62%, rgba(27, 42, 74, .7) 100%); }
   @media (min-width: 760px) {
     .hero-bg img { object-position: 62% 78%; }
+    /* PC：写真全体にごく薄く紺（12%）を重ねて色味をそろえ、その上に左から紺のグラデーション。
+       左端は約84%（ビル群がうっすら透ける）、30%まではほぼ同じ濃さ、そこから95%まで（画面幅の65%）イーズ（smoothstep）で透明へ。段階は tools で計算した13点 */
+    /* 写真が透けるぶん、小さい文字のコントラスト（AA）を文字の背後だけのぼかした紺の影で補う */
+    .hero-copy { text-shadow: 0 0 16px rgba(27, 42, 74, .55), 0 0 5px rgba(27, 42, 74, .4); }
     header.hero::after {
-      background: linear-gradient(90deg, rgba(27, 42, 74, .94) 0, rgba(27, 42, 74, .9) max(44%, 560px), rgba(27, 42, 74, .45) calc(max(44%, 560px) + 170px), rgba(27, 42, 74, .08) calc(max(44%, 560px) + 330px), rgba(27, 42, 74, 0) calc(max(44%, 560px) + 420px)); }
+      background: linear-gradient(90deg, rgba(27, 42, 74, .82) 0, rgba(27, 42, 74, 0.780) 30.0%, rgba(27, 42, 74, 0.765) 35.4%, rgba(27, 42, 74, 0.722) 40.8%, rgba(27, 42, 74, 0.658) 46.2%, rgba(27, 42, 74, 0.578) 51.7%, rgba(27, 42, 74, 0.487) 57.1%, rgba(27, 42, 74, 0.390) 62.5%, rgba(27, 42, 74, 0.293) 67.9%, rgba(27, 42, 74, 0.202) 73.3%, rgba(27, 42, 74, 0.122) 78.8%, rgba(27, 42, 74, 0.058) 84.2%, rgba(27, 42, 74, 0.015) 89.6%, rgba(27, 42, 74, 0.000) 95.0%),
+        linear-gradient(rgba(27, 42, 74, .12), rgba(27, 42, 74, .12)); }
   }
   @media (min-width: 760px) {
     header.hero { padding: 28px 24px 0; overflow: hidden; }
@@ -219,7 +224,7 @@
     .hero .site-name { font-size: 2.6rem; }
     .hero .sub-copy { margin-top: 8px; font-size: 1.15rem; font-weight: 700; opacity: 1; }
     .hero-feat { display: block; margin: 14px 0 0; font-size: .9rem; opacity: .85; }
-    .hero .lastmod { margin-top: 18px; font-size: .75rem; }
+    .hero .lastmod { margin-top: 18px; font-size: .75rem; opacity: .85; }
     .hero-shot { display: block; align-self: end; height: 300px; overflow: hidden; }
     .hero-shot img { display: block; width: 240px; height: auto; aspect-ratio: 240 / 495; filter: drop-shadow(0 14px 24px rgba(0,0,0,.35)); }
     /* 写真の右側（画面幅の約78%より右）には机のノート・カップと奥の人がいるので、スマホ画面の右端を画面幅の76%までに寄せて窓とビルの上に置く。
