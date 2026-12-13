@@ -5,7 +5,7 @@
 - 公開物はすべて site/ 配下。トップは試験カタログ（site/index.html）。カードのデータは tools/catalog.json の exams / upcoming 配列で管理し、`python3 tools/stamp_site.py` でJavaScriptなしで読める静的HTMLとして書き込む（index.html のカードを手で書かない）
 - ページを増やしたら tools/stamp_site.py の PAGES に足す。canonical・OGP（<!--HEAD_META-->）と site/sitemap.xml はそこから作られる。各ページに <html lang="ja"> とフッターの「編集方針」リンクを入れる
 - シェア画像 site/og.png（1200×630）は実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/og/og.html、`python3 tools/make_og.py` で撮り直す。アプリの見た目を大きく変えたら撮り直す。人物の写真・イラストは使わない。IPA過去問の画面を写す場合は、出典（令和○年度 ITパスポート試験 問○）が画像内で読める大きさで写ること（読めないならPRプランナーのオリジナル問題の画面にする）
-- トップのヒーロー画像 site/img/hero-phone.webp（PCだけ表示。WebP・150KB以下・背景透明）も実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/hero/hero.html、`python3 tools/make_hero.py` で作り直す。og.png と同じく、人物の写真・イラストは使わず、IPA過去問を写す場合は出典が読めること
+- トップのヒーロー画像 site/img/hero-phone.webp（PCだけ表示。WebP・150KB以下・背景透明）も実際のアプリ画面をスマホ枠に入れたもの。原稿は tools/hero/hero.html、`python3 tools/make_hero.py` で作り直す。og.png と同じく人物の写真・イラストは使わないが、顔が分からない後ろ姿の小さな人物はOK（ヒーローの背景写真など）。IPA過去問を写す場合は出典が読めること
 - 資格カードは catalog.json の category（区分）・questionType（問題の種類）・nextShort（次の試験日）・countKey・resumeKey から作る。問題数は stamp_site.py がビルド済みのアプリから数える（手で書かない）。deadline（申込締切日 YYYY-MM-DD）があれば「申込締切」を強調色で出し、日本時間で締切日を過ぎるとビルド時にもページ上のJavaScriptでも消える（曜日は自動）。resumeKey はアプリの中断データのキーで、トップの「前回の続きから」が読む。アプリ側は URL の #resume で中断データから再開する
 - site/robots.txt：検索・回答用クローラー（OAI-SearchBot、Claude-SearchBot など）は許可、AI学習用（GPTBot、ClaudeBot、Google-Extended など）は不許可
 - 編集方針（site/editorial-policy/）に書いた内容（AIで作成し人が確認、誤り報告と訂正の方針）と運用をそろえる。正解・解説を変える訂正は更新履歴に載せる
@@ -18,6 +18,8 @@
 - トップの資格カードは本体（.exam-body）と「試験の詳細・公式サイト」（details）に分け、subgrid で横に並んだ本体の高さだけそろえる（ボタンの位置がそろう）。詳細を開いても隣のカードは伸びない
 - 全ページ共通の部品は tools/site_ui.css・tools/site_ui.js が原本で、stamp_site.py が各ページの <!--UI_CSS-->・<!--UI_JS--> に書き込む（ページ側は直接編集しない）：<details> の開閉の動き（約0.28秒、▸ が回る。JavaScriptなしでも標準の開閉はできる）、画面上部へ戻るボタン（1画面分スクロールで右下に出る。48px・セーフエリア考慮・ラベル「ページの先頭へ戻る」。アプリの問題画面では回答ボタンと重ねないよう出さない）、ページ内リンクのなめらかなスクロール（アプリ以外。アプリは画面切り替えで先頭へ飛ぶため付けない）。prefers-reduced-motion なら動きなし。固定ヘッダーはないので scroll-margin-top は16px
 - トップの参考書ガイドへの入口（<!--BOOKS_BANNER-->）は books.json の本の背表紙を本棚のように並べたバナーで、stamp_site.py が作る（表紙画像は使わない）。書名は縦書きで、英字も立てる。背の行は書名を空白で分けたもの、または books.json の spineLines。1行が長すぎると stamp_site.py がエラーにする（SPINE_MAX）。背の高さは最小値で、文字が長ければ伸びるので書名は切れない。色・高さ・幅は SPINE_STYLES（紺を基本に朱・生成り・金）。収まらない本は2段目に回して隠す（いまは375pxでも7冊すべて見える）。バナーの文は見出し・1行目・2行目・「〇試験・〇冊を掲載 →」で、試験数と冊数は books.json から数える。「人気」「おすすめ」「売れ筋」などは使わない（stamp_site.py の BANNER_NG で検出したらエラー）
+- 試験のイメージ画像（生成AIで作成。編集方針に1行あり）は site/img/exam/<key>-1200.webp・<key>-800.webp（ma・pr・it・fp。各100KB以下）。元画像のPNGはリポジトリに入れず、`python3 tools/make_exam_images.py <元画像のフォルダ>` で作り直す。置き場所はトップの「資格を知る」の各カードの上部（loading="lazy"）と、各アプリのヘッダーの見出しの横（スマホは見出しの上で、高さを16:9の6割に横長に切り取り、小物が中央に来るよう object-position で調整。ホーム画面だけ表示し、問題・結果の画面では body.in-quiz で隠す）。試験カタログのカードには置かない。fp はFPのアプリを作るときに使う（いまは未配置）。alt には写っている物を短く書く
+- トップのヒーローの背景写真（生成AI。窓の外のビル街。奥に人の後ろ姿が小さく写る。顔が分からない後ろ姿の小さな人物なのでOK）は site/img/hero-bg-1914.webp・-1280.webp（PC用、200KB以下）と -800.webp（スマホ用）。元画像 hero.png から make_exam_images.py が作る。スマホは写真全体に濃い紺を重ね、最初の画面なので遅延読み込みにしない（fetchpriority=high）。左に紺のグラデーション（文字の終わり＝少なくとも560pxまでは濃いまま）で白文字のコントラストをWCAG AA以上に保つ。写真の右側（画面幅の約78%より右）は机の小物と人なので、スマホ画面（hero-phone.webp）は右端を画面幅の76%までに寄せる（.hero-shot の --shot-right）
 - mainへのpushで自動公開される。壊れた状態でpushしない。push前にJSの構文確認を行う
 
 ## 問題作成の型（全試験共通・必須工程）

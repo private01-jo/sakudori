@@ -34,6 +34,12 @@ header{background:var(--navy);color:#fff;padding:0 0 14px}
 .home-link span{color:var(--accent);font-size:15px}
 @media (hover:hover){.home-link:hover{text-decoration:underline;text-underline-offset:3px}}
 header .wrap{display:flex;align-items:baseline;justify-content:space-between}
+/* 試験のイメージ画像（生成AI）：ホームだけ表示。PCは見出しの左、スマホ（639px以下）は見出しの上に横いっぱい */
+.hdr-img{display:block;width:180px;height:auto;aspect-ratio:16/9;contain:size;object-fit:cover;border-radius:10px;margin-right:16px;align-self:center;flex:none;background:rgba(255,255,255,.12)}
+header .wrap.hdr-main{align-items:center}
+.hdr-main .logo{flex:1}
+body.in-quiz .hdr-img{display:none}
+@media (max-width:639px){header .wrap.hdr-main{flex-wrap:wrap}.hdr-img{width:100%;margin:2px 0 12px;aspect-ratio:16/5.4;object-position:50% 70%}}
 .logo{font-weight:800;font-size:18px;letter-spacing:.04em}
 .logo span{color:var(--gold);font-size:11px;font-weight:600;display:block;letter-spacing:.12em}
 .badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:3px 10px;font-weight:700}
@@ -194,7 +200,8 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
 </style><!--/UI_CSS-->
 </head>
 <body>
-<header><div class="wrap"><a class="home-link" href="../" aria-label="サクッとドリル（トップページへ）"><span aria-hidden="true">←</span> サクッとドリル</a></div><div class="wrap">
+<header><div class="wrap"><a class="home-link" href="../" aria-label="サクッとドリル（トップページへ）"><span aria-hidden="true">←</span> サクッとドリル</a></div><div class="wrap hdr-main">
+  <img class="hdr-img" src="../img/exam/pr-800.webp" srcset="../img/exam/pr-800.webp 800w, ../img/exam/pr-1200.webp 1200w" sizes="(min-width: 640px) 180px, calc(100vw - 32px)" width="1200" height="676" alt="ノートパソコンとプレスリリース、新聞が置かれたオフィスの机" decoding="async">
   <div class="logo">PRプランナー1次 対策道場<span>PR PLANNER EXAM TRAINER</span></div>
   <div class="badge" id="hdr-badge">第41回対応</div>
 </div></header>
@@ -465,6 +472,7 @@ function home(){
     const mast=qs.filter((q)=>{const gi=QS.indexOf(q);const st=stats[gi];return st&&(st.r||0)>0&&!st.lw}).length;
     return `<button class="ch-btn" onclick="startChapter(${c})"><span class="nm">第${c}章　${nm}</span><span class="pg ${mast===qs.length?'done':''}">${mast===qs.length?'✓ ':''}${mast}/${qs.length}</span></button>`;
   }).join('');
+  document.body.classList.toggle('in-quiz',false);
   app.innerHTML=`
   <div class="stats">
     <div class="stat"><b>${total}</b><small>収録問題数</small></div>
@@ -630,6 +638,7 @@ function render(){
   const picked=mock?S.ans[S.pos]:null;
   S.answered=false;
   saveResume();
+  document.body.classList.toggle('in-quiz',true);
   app.innerHTML=`
   <div class="topbar">
     <span>${mock?'模擬試験':S.label}　${S.pos+1} / ${S.list.length}問</span>
@@ -717,6 +726,7 @@ function confirmFinish(){
 function practiceDone(){
   clearResume();
   const n=S.list.length,r=S.right,p=Math.round(r/n*100);
+  document.body.classList.toggle('in-quiz',true);
   app.innerHTML=`
   <div class="card">
     <h2>${S.label}の結果</h2>
@@ -748,6 +758,7 @@ function finishMock(){
   }).join('');
   const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【第${w.q.c}章】${w.q.q}</div><div class="ra">正解：${w.q.a+1}. ${w.q.o[w.q.a]}${w.a===null?'（未解答）':''}</div><div class="re">${negNote(w.q,w.a)}${w.q.e}</div>${reportLink(w.q)}</div>`).join('');
   const mm=Math.floor(used/60),ss=used%60;
+  document.body.classList.toggle('in-quiz',true);
   app.innerHTML=`
   <div class="card">
     <div class="score-ring"><b>${right}</b><span class="pct"> / ${n}問（${p}%）</span></div>

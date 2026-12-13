@@ -35,6 +35,12 @@ header{background:var(--navy);color:#fff;padding:0 0 14px}
 .home-link span{color:var(--accent);font-size:15px}
 @media (hover:hover){.home-link:hover{text-decoration:underline;text-underline-offset:3px}}
 header .wrap{display:flex;align-items:baseline;justify-content:space-between}
+/* 試験のイメージ画像（生成AI）：ホームだけ表示。PCは見出しの左、スマホ（639px以下）は見出しの上に横いっぱい */
+.hdr-img{display:block;width:180px;height:auto;aspect-ratio:16/9;contain:size;object-fit:cover;border-radius:10px;margin-right:16px;align-self:center;flex:none;background:rgba(255,255,255,.12)}
+header .wrap.hdr-main{align-items:center}
+.hdr-main .logo{flex:1}
+body.in-quiz .hdr-img{display:none}
+@media (max-width:639px){header .wrap.hdr-main{flex-wrap:wrap}.hdr-img{width:100%;margin:2px 0 12px;aspect-ratio:16/5.4;object-position:50% 70%}}
 .logo{font-weight:800;font-size:18px;letter-spacing:.04em}
 .logo span{color:var(--gold);font-size:11px;font-weight:600;display:block;letter-spacing:.12em}
 .badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:3px 10px;font-weight:700;white-space:nowrap}
@@ -221,7 +227,8 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
 </style><!--/UI_CSS-->
 </head>
 <body>
-<header><div class="wrap"><a class="home-link" href="../" aria-label="サクッとドリル（トップページへ）"><span aria-hidden="true">←</span> サクッとドリル</a></div><div class="wrap">
+<header><div class="wrap"><a class="home-link" href="../" aria-label="サクッとドリル（トップページへ）"><span aria-hidden="true">←</span> サクッとドリル</a></div><div class="wrap hdr-main">
+  <img class="hdr-img" src="../img/exam/ma-800.webp" srcset="../img/exam/ma-800.webp 800w, ../img/exam/ma-1200.webp 1200w" sizes="(min-width: 640px) 180px, calc(100vw - 32px)" width="1200" height="675" alt="契約書と万年筆、組み合わさった木のパズルが置かれたオフィスの机" decoding="async">
   <div class="logo">中小M&amp;A検定 対策ドリル<span>M&amp;A PRACTICE &amp; ETHICS EXAM TRAINER</span></div>
   <div class="badge">オリジナル60問</div>
 </div></header>
@@ -363,6 +370,7 @@ function home(){
     return `<button class="ch-btn" onclick="startSubj('${s}')"><span class="nm">${SUBJ[s]}<small class="cut">本番${MOCK_MIX[s]}問・最低基準${CUT[s]}%</small></span><span class="pg ${mast===qs.length?'done':''}">${mast===qs.length?'✓ ':''}${mast}/${qs.length}</span></button>`;
   }).join('');
   const nk=QS.filter(q=>q.k!==undefined).length;
+  document.body.classList.toggle('in-quiz',false);
   app.innerHTML=`
   <div class="stats">
     <div class="stat"><b>${QS.length}</b><small>収録問題数</small></div>
@@ -535,6 +543,7 @@ function render(){
   const picked=mock?S.ans[S.pos]:null;
   S.answered=false;
   saveResume();
+  document.body.classList.toggle('in-quiz',true);
   app.innerHTML=`
   <div class="topbar">
     <span>${mock?'模擬試験':esc(S.label)}　${S.pos+1} / ${S.list.length}問</span>
@@ -629,6 +638,7 @@ function practiceDone(){
   clearResume();
   const n=S.list.length,r=S.right,p=Math.round(r/n*100);
   const kin=S.list.some(i=>QS[i].k!==undefined)?`<div class="verdict-note">禁忌肢を選んだ数：${S.kin||0}個</div>`:'';
+  document.body.classList.toggle('in-quiz',true);
   app.innerHTML=`
   <div class="card">
     <h2>${esc(S.label)}の結果</h2>
@@ -670,6 +680,7 @@ function finishMock(){
   const shortNote=short.length?`<div class="cut-warn">足切りの目安に届いていません：${short.map(s=>`${SUBJ[s]}（${Math.round(byS[s].r/byS[s].n*100)}%／目安${CUT[s]}%）`).join('、')}</div>`:'';
   const rev=wrongs.map(w=>`<div class="rev-q"><div class="rq">【${SUBJ[w.q.s]}】${w.q.id}　${rich(w.q.q)}</div><div class="ra">正解：${NUMS[w.q.a]}. ${rich(w.q.o[w.q.a])}${w.a===null?'（未解答）':'（あなたの回答：'+NUMS[w.a]+(isKinki(w.q,w.a)?'・禁忌肢':'')+'）'}</div><div class="re">${rich(w.q.e)}</div>${kinkiBlock(w.q,w.a)}${basisHtml(w.q)}${reportLink(w.q)}</div>`).join('');
   const mm=Math.floor(used/60),ss=used%60;
+  document.body.classList.toggle('in-quiz',true);
   app.innerHTML=`
   <div class="card">
     <div class="score-ring"><b>${right}</b><span class="pct"> / ${n}問（${p}%）</span></div>

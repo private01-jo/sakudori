@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><title>PNG→WebP 変換（make_hero.py 用）</title></head>
+<html lang="ja"><head><meta charset="UTF-8"><title>PNG→WebP 変換（make_hero.py・make_exam_images.py 用）</title></head>
 <body><script>
-/* ?src=<png> &q=<0〜1>。ヘッドレスChromeの --dump-dom で、本文に WebP の data URL を書き出す */
+/* ?src=<png> &q=<0〜1>（&w=<幅> を付けると縦横比を保って縮小）。ヘッドレスChromeの --dump-dom で、本文に WebP の data URL を書き出す */
 const p = new URLSearchParams(location.search), img = new Image();
 img.onload = () => {
-  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
-  c.getContext('2d').drawImage(img, 0, 0);
+  const w = Number(p.get('w')) || img.naturalWidth, h = Math.round(img.naturalHeight * w / img.naturalWidth);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, w, h);
   document.body.textContent = 'WEBP:' + c.toDataURL('image/webp', Number(p.get('q'))) + ':END';
 };
 img.src = p.get('src');
