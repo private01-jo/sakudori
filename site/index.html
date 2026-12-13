@@ -343,8 +343,9 @@
   .learn-card + .learn-panel + .learn-card { margin-top: 14px; }
   .learn-panel { padding-top: 14px; }
   .learn-panel[hidden] { padding: 0; }
-  .learn-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 16px; transition: border-color .2s ease; }
-  .learn-card.is-open { border-color: var(--navy); }
+  .learn-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 16px; transition: border-color .2s ease, box-shadow .2s ease; }
+  /* 開いている（選択中の）カード：枠を朱にし（太さは影で足して、位置がずれないように）、矢印を下向きに */
+  .learn-card.is-open, .learn-card.is-open:hover { border-color: var(--shu); box-shadow: 0 0 0 1px var(--shu); }
   /* イメージ画像（生成AI）：カードの上部いっぱい。width/height を指定して読み込み中も高さを確保し、最初の画面より下なので遅れて読み込む */
   .learn-img { display: block; width: calc(100% + 40px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -20px -20px 14px; border-radius: 11px 11px 0 0; background: var(--line); }
   .learn-name { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.5; letter-spacing: .02em; }
@@ -355,7 +356,7 @@
   .learn-card.is-open .learn-arr { transform: rotate(90deg); }
   .learn-more:focus-visible { outline: none; }
   .learn-more:focus-visible::after { outline: 3px solid var(--shu); outline-offset: 2px; }
-  @media (hover: hover) { .learn-card:hover { border-color: var(--navy-soft); } .learn-card:hover .learn-more { text-decoration: underline; text-underline-offset: 4px; } }
+  @media (hover: hover) { .learn-card:hover { border-color: var(--navy-soft); } .learn-card:hover .learn-lbl { text-decoration: underline; text-underline-offset: 4px; } }
   @media (min-width: 760px) {
     .learn-grid { grid-template-columns: repeat(3, 1fr); }
     .learn-card + .learn-panel + .learn-card { margin-top: 0; }
@@ -583,7 +584,7 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
           <img class="learn-img" src="img/exam/ma-800.webp" srcset="img/exam/ma-800.webp 800w, img/exam/ma-1200.webp 1200w" sizes="(min-width: 1100px) 330px, (min-width: 760px) 31vw, calc(100vw - 32px)" width="1200" height="675" alt="契約書と万年筆、組み合わさった木のパズルが置かれたオフィスの机" loading="lazy" decoding="async">
           <h3 class="learn-name">中小M&amp;A検定</h3>
           <p class="learn-fit">M&amp;A専門業者や金融機関などで、仲介・FA業務に関わる人や、これから始める人を念頭に置いた試験です。</p>
-          <a class="learn-more" href="#ma-kentei-intro" aria-controls="ma-kentei-intro">詳しく読む<span class="learn-arr" aria-hidden="true">→</span></a>
+          <a class="learn-more" href="#ma-kentei-intro" aria-controls="ma-kentei-intro"><span class="learn-lbl">詳しく読む</span><span class="learn-arr" aria-hidden="true">→</span></a>
         </article>
         <section class="learn-panel" id="ma-kentei-intro" aria-label="中小M&amp;A検定ってどんな試験？">
           <div class="intro-body">
@@ -614,7 +615,7 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
           <img class="learn-img" src="img/exam/pr-800.webp" srcset="img/exam/pr-800.webp 800w, img/exam/pr-1200.webp 1200w" sizes="(min-width: 1100px) 330px, (min-width: 760px) 31vw, calc(100vw - 32px)" width="1200" height="676" alt="ノートパソコンとプレスリリース、新聞が置かれたオフィスの机" loading="lazy" decoding="async">
           <h3 class="learn-name">PRプランナー</h3>
           <p class="learn-fit">広報の担当になったばかりの人や、PR会社・広告代理店の若手に向いています。</p>
-          <a class="learn-more" href="#pr-planner-intro" aria-controls="pr-planner-intro">詳しく読む<span class="learn-arr" aria-hidden="true">→</span></a>
+          <a class="learn-more" href="#pr-planner-intro" aria-controls="pr-planner-intro"><span class="learn-lbl">詳しく読む</span><span class="learn-arr" aria-hidden="true">→</span></a>
         </article>
         <section class="learn-panel" id="pr-planner-intro" aria-label="PRプランナーってどんな資格？">
           <div class="intro-body">
@@ -647,7 +648,7 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
           <img class="learn-img" src="img/exam/it-800.webp" srcset="img/exam/it-800.webp 800w, img/exam/it-1200.webp 1200w" sizes="(min-width: 1100px) 330px, (min-width: 760px) 31vw, calc(100vw - 32px)" width="1200" height="675" alt="グラフが映ったノートパソコンと南京錠、ネットワーク図を描いたノートが置かれた机" loading="lazy" decoding="async">
           <h3 class="learn-name">ITパスポート</h3>
           <p class="learn-fit">ITの専門職ではないけれど、社内のシステムやセキュリティの話に関わることが増えてきた人に向いています。</p>
-          <a class="learn-more" href="#it-passport-intro" aria-controls="it-passport-intro">詳しく読む<span class="learn-arr" aria-hidden="true">→</span></a>
+          <a class="learn-more" href="#it-passport-intro" aria-controls="it-passport-intro"><span class="learn-lbl">詳しく読む</span><span class="learn-arr" aria-hidden="true">→</span></a>
         </article>
         <section class="learn-panel" id="it-passport-intro" aria-label="ITパスポートってどんな資格？">
           <div class="intro-body">
@@ -685,13 +686,14 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
       <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-13">2026年12月13日</time><!--/LASTMOD--></p>
       <!--UPDATES-->
       <ul class="update-list">
+        <li><time datetime="2026-12-13">2026年12月13日</time>トップの「資格を知る」の説明は1つずつ開くように（別の資格を開くと、前の説明は自動で閉じます）</li>
         <li><time datetime="2026-12-13">2026年12月13日</time>トップの上部を、写真を生かした明るいデザインに変更</li>
         <li><time datetime="2026-12-13">2026年12月13日</time>トップの上部に写真を入れ、「資格を知る」と各アプリの最初の画面に試験のイメージ画像を追加</li>
-        <li><time datetime="2026-12-13">2026年12月13日</time>練習モードで正解したときの紙吹雪を、解説欄の「○ 正解！」の文字から左右に広がるように変更（解説へスクロールしている間も文字と一緒に動き、「○ 正解！」が画面に見えてから弾けます）</li>
       </ul>
       <details class="update-more">
-        <summary>すべて見る（ほか28件）</summary>
+        <summary>すべて見る（ほか29件）</summary>
         <ul class="update-list">
+          <li><time datetime="2026-12-13">2026年12月13日</time>練習モードで正解したときの紙吹雪を、解説欄の「○ 正解！」の文字から左右に広がるように変更（解説へスクロールしている間も文字と一緒に動き、「○ 正解！」が画面に見えてから弾けます）</li>
           <li><time datetime="2026-12-13">2026年12月13日</time>トップの「試験別 参考書ガイド」の入口に、どんな内容をまとめたページかの説明と、掲載している試験数・冊数を追加</li>
           <li><time datetime="2026-12-13">2026年12月13日</time>トップページをすっきり見やすく整理（資格の紹介はカードから開く形に、よくある質問は質問を押すと答えが開く形に、更新情報は最新3件を表示。PCの広い画面では試験カタログを3列に）。試験の詳細の開閉をなめらかにし、参考書ガイドへの入口を本の背表紙が並ぶ本棚風のバナーに。全ページに画面上部へ戻るボタンを追加</li>
           <li><time datetime="2026-12-13">2026年12月13日</time>すべてのページの左上からトップに戻れるようにし、練習モードで正解したときに紙吹雪の演出を追加。参考書は本のカードと書名からもAmazonのページを開けるように</li>
@@ -737,34 +739,86 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
 </footer>
 
 <script>
-/* 資格を知る：「詳しく読む」でカードの下の説明を開閉する（動きは全ページ共通の SiteUI.slide。
-   JavaScriptが動かなければ、説明は最初から表示されている）。#〇〇-intro のリンクやページ内検索で来たときも開く */
+/* 資格を知る：「詳しく読む」でカードの下の説明を開閉する。開くのは1つだけ（別の資格を押すと、開いている説明を閉じてから開く。
+   同じカードをもう一度押すと閉じる）。動きは全ページ共通の SiteUI.slide（約0.28秒）で、閉じる→開くを順につなげる。
+   閉じている間は押したカードの画面上の位置を保ち（上の説明が縮んでもカードが逃げない）、開いたあと説明の見出しが見えなければ、必要な分だけなめらかにスクロールする。
+   JavaScriptが動かなければ、説明は最初から表示されている。#〇〇-intro のリンクやページ内検索で来たときも、それだけを開いて他は閉じる */
 (function () {
-  function setOpen(link, open) {
-    var panel = document.getElementById(link.getAttribute('aria-controls'));
-    link.setAttribute('aria-expanded', String(open));
-    link.closest('.learn-card').classList.toggle('is-open', open);
-    if (typeof SiteUI !== 'undefined') SiteUI.slide(panel, open); else if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', 'until-found');
+  var links = [].slice.call(document.querySelectorAll('.learn-more'));
+  var seq = 0;
+  function panelOf(a) { return document.getElementById(a.getAttribute('aria-controls')); }
+  function mark(a, open) {
+    a.setAttribute('aria-expanded', String(open));
+    a.closest('.learn-card').classList.toggle('is-open', open);
   }
-  var links = document.querySelectorAll('.learn-more');
+  function slide(panel, open, done) {
+    if (typeof SiteUI !== 'undefined') { SiteUI.slide(panel, open, done); return; }
+    if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', 'until-found');
+    done && done();
+  }
+  function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  /* 開いた説明の見出し（なければ説明の先頭）が画面に入るよう、足りない分だけスクロールする */
+  function reveal(panel) {
+    var head = panel.querySelector('h3, h4') || panel;
+    var r = head.getBoundingClientRect(), vh = window.innerHeight, margin = 16, dy = 0;
+    if (r.top < margin) dy = r.top - margin;
+    else if (r.bottom > vh - margin) dy = Math.min(r.top - margin, r.bottom - (vh - margin) + Math.min(160, vh * 0.25));
+    if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: reduced() ? 'auto' : 'smooth' });
+  }
+  /* 閉じる動きのあいだ、押したカードの画面上の位置を保つ（ブラウザのスクロールアンカーとは二重にならないよう止める） */
+  function keepInPlace(card, my) {
+    var y0 = card.getBoundingClientRect().top, root = document.documentElement;
+    root.style.overflowAnchor = 'none';
+    (function f() {
+      if (my !== seq) { root.style.overflowAnchor = ''; return; }
+      var d = card.getBoundingClientRect().top - y0;
+      if (Math.abs(d) >= 0.5) window.scrollBy({ top: d, behavior: 'instant' });
+      if (card._keeping) requestAnimationFrame(f); else root.style.overflowAnchor = '';
+    })();
+  }
+  function openOnly(target) {
+    var my = ++seq;
+    var others = links.filter(function (a) { return a !== target && a.getAttribute('aria-expanded') === 'true'; });
+    others.forEach(function (a) { mark(a, false); });
+    mark(target, true);
+    var card = target.closest('.learn-card');
+    var openIt = function () {
+      if (my !== seq) return;
+      card._keeping = false;
+      var panel = panelOf(target);
+      slide(panel, true, function () { if (my === seq) reveal(panel); });
+    };
+    if (!others.length) { openIt(); return; }
+    card._keeping = true; keepInPlace(card, my);
+    var left = others.length;
+    others.forEach(function (a) { slide(panelOf(a), false, function () { if (--left === 0) openIt(); }); });
+  }
+  function closeIt(a) { ++seq; mark(a, false); slide(panelOf(a), false); }
+  /* ページ内リンク・ページ内検索：動きなしで、それだけを開く */
+  function openInstant(target) {
+    ++seq;
+    links.forEach(function (a) {
+      var on = a === target, p = panelOf(a);
+      mark(a, on);
+      if (p.getAnimations) p.getAnimations().forEach(function (x) { x.cancel(); });
+      p.classList.remove('is-closing');
+      if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', 'until-found');
+    });
+  }
   links.forEach(function (a) {
     a.setAttribute('role', 'button');
     a.setAttribute('aria-expanded', 'false');
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      setOpen(a, a.getAttribute('aria-expanded') !== 'true');
+      if (a.getAttribute('aria-expanded') === 'true') closeIt(a); else openOnly(a);
     });
-    var panel = document.getElementById(a.getAttribute('aria-controls'));
-    panel.addEventListener('beforematch', function () { a.setAttribute('aria-expanded', 'true'); a.closest('.learn-card').classList.add('is-open'); });
+    panelOf(a).addEventListener('beforematch', function () { openInstant(a); });
   });
   function fromHash() {
     var a = location.hash && document.querySelector('.learn-more[href="' + location.hash.replace(/"/g, '') + '"]');
     if (!a) return;
-    var panel = document.getElementById(a.getAttribute('aria-controls'));
-    panel.removeAttribute('hidden');
-    a.setAttribute('aria-expanded', 'true');
-    a.closest('.learn-card').classList.add('is-open');
-    panel.scrollIntoView();
+    openInstant(a);
+    panelOf(a).scrollIntoView();
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
@@ -809,7 +863,8 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
 /* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_JS--> に書き込む。ページ側は直接編集しない）
    - <details> の開閉を、高さがなめらかに伸び縮みし中身がふわっと現れる動きにする（約0.28秒）。
      JavaScriptが動かなければ、ブラウザ標準の開閉のまま。prefers-reduced-motion なら動きなしで開閉する
-   - SiteUI.slide(el, open)：hidden 属性で隠す部品を、同じ動きで開閉する（トップの「資格を知る」で使う）
+   - SiteUI.slide(el, open, done)：hidden 属性で隠す部品を、同じ動きで開閉する（トップの「資格を知る」で使う）。
+     done は開閉の動きが終わったら呼ぶ（動きなし・すでにその状態のときはすぐ呼ぶ。途中で別の開閉に切り替わったら呼ばない）
    - 画面上部へ戻るボタン：1画面分スクロールしたら右下に出し、上のほうに戻ると消す。
      アプリの問題画面（選択肢 #opts があるとき）は、回答ボタンと重ならないよう出さない */
 const SiteUI = (() => {
@@ -855,11 +910,12 @@ const SiteUI = (() => {
   }
 
   // hidden（または hidden="until-found"）で隠す部品の開閉
-  function slide(el, open) {
+  function slide(el, open, done) {
     const isOpen = !el.hasAttribute('hidden') && !el.classList.contains('is-closing');
-    if (open === isOpen) return;
+    if (open === isOpen) { done && done(); return; }
     if (reduced() || !el.animate) {
       if (open) el.removeAttribute('hidden'); else el.setAttribute('hidden', 'until-found');
+      done && done();
       return;
     }
     const from = el.hasAttribute('hidden') ? 0 : el.getBoundingClientRect().height;
@@ -869,10 +925,10 @@ const SiteUI = (() => {
       el.style.height = '';
       const to = el.getBoundingClientRect().height;
       fadeIn([...el.children]);
-      animateHeight(el, from, to);
+      animateHeight(el, from, to, done);
     } else {
       el.classList.add('is-closing');
-      animateHeight(el, from, 0, () => { el.classList.remove('is-closing'); el.setAttribute('hidden', 'until-found'); });
+      animateHeight(el, from, 0, () => { el.classList.remove('is-closing'); el.setAttribute('hidden', 'until-found'); done && done(); });
     }
   }
 
