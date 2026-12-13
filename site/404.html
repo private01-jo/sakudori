@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません｜サクッとドリル</title>
+<meta name="description" content="お探しのページは見つかりませんでした。">
+<meta name="robots" content="noindex">
+<!-- 存在しないURLで表示するページ（GitHub Pages・Cloudflare Pages のどちらも site/404.html を使う）。
+     どのURLでも表示されるので、リンクはすべて / から始める。stamp_site.py の PAGES には入れない（canonical・サイトマップ不要） -->
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-soft: #2c3d63;
+    --shu: #e8554d;
+    --kinari: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #1b2a4a;
+    --muted: #5b6478;
+    --line: #dcd8cc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--kinari);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--navy-soft); }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header {
+    background: var(--navy);
+    color: var(--kinari);
+    padding: 10px 20px 8px;
+    border-bottom: 4px solid var(--shu);
+  }
+  .site-name { display: inline-flex; align-items: center; min-height: 44px; padding-right: 8px; font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--kinari); text-decoration: none; }
+  .site-name .dot { color: var(--shu); }
+  main { padding: 24px 16px 40px; }
+  h1 {
+    font-size: 1.3rem;
+    margin: 0 0 16px;
+    padding-left: 10px;
+    border-left: 4px solid var(--shu);
+    line-height: 1.5;
+  }
+  .doc {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 18px 8px;
+    font-size: .95rem;
+  }
+  .doc h2 { font-size: 1.05rem; margin: 0 0 6px; color: var(--navy); }
+  .doc h2::before { content: "■ "; color: var(--shu); font-size: .8em; }
+  .doc section { margin-bottom: 22px; }
+  .doc p, .doc ul { margin: 0 0 10px; }
+  .doc ul { padding-left: 1.3em; }
+  .info { width: 100%; border-collapse: collapse; }
+  .info th, .info td { text-align: left; vertical-align: top; padding: 10px 4px; border-bottom: 1px dashed var(--line); }
+  .info th { width: 7.5em; color: var(--navy-soft); white-space: nowrap; }
+  .info tr:last-child th, .info tr:last-child td { border-bottom: none; }
+  @media (min-width: 760px) {
+    header { padding: 14px 24px 10px; }
+    main { padding: 36px 24px 56px; }
+    .doc { padding: 30px 32px 14px; font-size: 1rem; }
+  }
+  footer {
+    background: var(--navy);
+    color: var(--kinari);
+    font-size: .8rem;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  footer p { margin: 2px 0; opacity: .9; }
+  .foot-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  .foot-nav a { color: var(--kinari); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+  .lead { margin: 0 0 14px; }
+  .go { list-style: none; padding: 0 !important; margin: 0 0 16px !important; display: grid; gap: 8px; }
+  .go a { display: flex; align-items: center; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--kinari); color: var(--navy); font-weight: 700; text-decoration: none; }
+  .go a::after { content: "→"; margin-left: auto; padding-left: 12px; color: var(--shu); }
+  @media (hover: hover) { .go a:hover { border-color: var(--navy-soft); } }
+  .go a:focus-visible { outline: 3px solid var(--shu); outline-offset: 2px; }
+  .note { color: var(--muted); font-size: .88rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="site-name" href="/" aria-label="サクッとドリル（トップページへ）">サクッとドリル<span class="dot">.</span></a></div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>ページが見つかりません</h1>
+    <div class="doc">
+      <section>
+        <p class="lead">お探しのページは、移動したか削除された可能性があります。URLに間違いがないかご確認ください。</p>
+        <ul class="go">
+          <li><a href="/">トップ（試験カタログ）</a></li>
+          <li><a href="/pr-planner/">PRプランナー（1次）の問題演習</a></li>
+          <li><a href="/it-passport/">ITパスポートの問題演習</a></li>
+          <li><a href="/ma-kentei/">中小M&amp;A検定の問題演習</a></li>
+          <li><a href="/books/">試験別 参考書ガイド</a></li>
+        </ul>
+        <p class="note">学習の記録はこの端末のブラウザに残っています。各アプリを開くと、続きから学習できます。</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>本サイトは各試験の実施団体とは無関係の非公式学習サイトです。</p>
+  <p>Amazonのアソシエイトとして、サクッとドリルは適格販売により収入を得ています。</p>
+  <nav class="foot-nav" aria-label="サイト情報">
+    <a href="/">トップ</a><a href="/books/">参考書ガイド</a><a href="/editorial-policy/">編集方針</a><a href="/about/">運営者情報</a><a href="/privacy/">プライバシーポリシー</a>
+  </nav>
+</footer>
+</body>
+</html>

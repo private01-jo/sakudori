@@ -21,6 +21,7 @@
 - 試験のイメージ画像（生成AIで作成。編集方針に1行あり）は site/img/exam/<key>-1200.webp・<key>-800.webp（ma・pr・it・fp。各100KB以下）。元画像のPNGはリポジトリに入れず、`python3 tools/make_exam_images.py <元画像のフォルダ>` で作り直す。置き場所はトップの「資格を知る」の各カードの上部（loading="lazy"）と、各アプリのヘッダーの見出しの横（スマホは見出しの上で、横長に切り取る。高さと切り取り位置はアプリごと：PR・M&Aは16:9の6割、ITはノートPCの画面とノートが切れないよう約7割。ホーム画面だけ表示し、問題・結果の画面では body.in-quiz で隠す）。試験カタログのカードには置かない。fp はFPのアプリを作るときに使う（いまは未配置）。alt には写っている物を短く書く
 - トップのヒーローの背景写真（生成AI。窓の外のビル街。奥に人の後ろ姿が小さく写る。顔が分からない後ろ姿の小さな人物なのでOK）は site/img/hero-bg-1914.webp・-1280.webp（PC用、200KB以下）と -800.webp（スマホ用）。元画像 hero.png から make_exam_images.py が作る。明るいヒーロー：写真に紺は重ねず、左側だけ生成り〜白でやわらかく抜き（PCは左端90%から画面幅の60%をかけて smoothstep で透明へ、13段階。スマホは全体に左90%〜右62%）、見出し・説明文は紺の文字（影なし、朱の「.」はそのまま）。写真が読めなくても読めるよう地は明るい色（#eef3f8）。コントラストはAA以上（2026-12-13確認：最小8.1:1）。最初の画面なので遅延読み込みにしない（fetchpriority=high）。PCのスマホ画面（hero-phone.webp）は見出しより目立たないよう 192px（1100px以上は200px）・-4°傾け・やわらかい紺の影。写真の右側（画面幅の約78%より右）は机の小物と人なので、右端を画面幅の76%までに寄せる（.hero-shot の --shot-right）。ヒーローの高さはPC 352px（1100px以上）／スマホ106px。PCのマウスだけ奥行きの演出あり（index.html の「ヒーローの奥行き演出」）：マウス位置でスマホ画面が左右±10px・上下±6px・傾き -4°±2°、背景写真は逆向きに±4px・±3px（端が見えないよう最初から1.03倍）。少し遅れて追従（係数0.08）、外に出るとゆっくり戻る（0.04）。transform だけを requestAnimationFrame で書き換え、止まったらループも止める。hover: none・pointer が粗い端末・prefers-reduced-motion・760px未満では動かさない
 - 共有ボタン（tools/site_ui.css・site_ui.js の .share > .share-btn。全ページ共通）：トップは「試験カタログ」の見出しの右に「サイトを共有」、各アプリはホーム画面のモード一覧の下に「この試験のドリルを共有」、模擬試験の結果画面の点数のカードの直下に「結果を共有」（文は「サクッとドリルの〇〇模擬試験で、正答率〇%（〇問中〇問正解）でした」。押したときだけ共有画面・メニューに入る）。問題を解いている画面には置かない。タッチ端末で navigator.share があればOSの共有画面、それ以外（主にPC）は「リンクをコピー」「LINEで送る」（https://social-plugins.line.me/lineit/share?url=&text= 。LINE公式の共有ボタンのページの例）「Xでポスト」（https://x.com/intent/tweet?text=&url= 。X公式の Web Intent）のメニュー。SNSの公式ボタン・スクリプトは読み込まない。共有URLは data-share-url がなければ canonical（OGP画像は og.png）
+- 存在しないURLは site/404.html（noindex。どのURLでも出るのでリンクはすべて / から始める。stamp_site.py の PAGES には入れない）。公開中のサイトの確認は `python3 tools/check_deploy.py <URL> [--expect cloudflare|github]`（サイトマップの全URL・canonical・404・配信元。Cloudflare Pages への移行の確認用）
 - mainへのpushで自動公開される。壊れた状態でpushしない。push前にJSの構文確認を行う
 
 ## 問題作成の型（全試験共通・必須工程）
@@ -66,4 +67,4 @@
 
 ## マネタイズ方針
 - 無料公開＋Amazonアソシエイト（トラッキングID upapp0a-22。tools/books.json の associateTag）＋将来、履歴管理等の月300円課金
-- 広告は当面入れない
+- 広告はPhase 3で条件つきで試験導入を検討（事業方針改訂 Ver.2.0。勤務先規定・契約主体の確認が前提。それまでは入れない）

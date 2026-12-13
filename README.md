@@ -2,15 +2,14 @@
 
 仕事に効くビジネス資格・デジタル資格の試験対策アプリ集（略称：サクドリ）。ITパスポート、PRプランナーなど、ビジネスパーソンが仕事のために取る資格を扱います。非公式の学習サイトです。
 
-- 公開先: https://ukaru.upapp.jp （GitHub Pages）
-- ホスティング: GitHub Pages。`main` への push で `.github/workflows/pages.yml` が `site/` を公開する
-- 将来 S3 + CloudFront へ移す場合も、`site/` の中身をそのまま配信すればよい
+- 公開先: https://ukaru.upapp.jp
+- ホスティング: いまは GitHub Pages（`main` への push で `.github/workflows/pages.yml` が `site/` を公開）。Cloudflare Pages へ移す方針（`site/` の中身をそのまま配信し、ドメイン・URLは変えない）
 
 ## 構成
 
 ```
 site/
-  index.html          試験カタログ（トップ）。試験は JS の exams 配列に1件足すだけで増やせる
+  index.html          試験カタログ（トップ）。カードは tools/catalog.json から `python3 tools/stamp_site.py` が静的HTMLとして書き込む（手で書かない）
   pr-planner/         PRプランナー資格認定検定試験（1次）対策アプリ
   it-passport/        ITパスポート試験 過去問アプリ（ビルドで生成。直接編集しない）
   about/ privacy/     運営者情報・プライバシーポリシー
