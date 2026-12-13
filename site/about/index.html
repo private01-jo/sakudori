@@ -93,7 +93,8 @@
 /* 全ページ共通の部品（原本。stamp_site.py が各ページの <!--UI_CSS--> に書き込む。ページ側は直接編集しない）
    - 画面上部へ戻るボタン（.to-top）
    - 開閉部品 <details> の矢印（▸ が回る。高さの動きは site_ui.js）
-   - ページ内リンクの移動先の余白（固定ヘッダーはないので小さめ） */
+   - ページ内リンクの移動先の余白（固定ヘッダーはないので小さめ）
+   - 共有ボタン（.share > .share-btn）と、Web Share API が使えないとき（主にPC）に出す小さなメニュー（.share-menu） */
 [id] { scroll-margin-top: 16px; }
 
 .to-top {
@@ -121,6 +122,37 @@ details > summary::before {
   transition: transform .28s ease;
 }
 details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
+
+/* 共有：控えめな紺の線のアイコン＋文字。アイコンは CSS の mask（画像ファイルなし） */
+.share { position: relative; display: inline-block; }
+.share-row { display: flex; justify-content: flex-end; margin: 10px 0 4px; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; margin: 0 -10px 0 0;
+  border: 0; border-radius: 10px; background: transparent; color: #1b2a4a; font: inherit; font-size: .85rem; font-weight: 700;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.share-btn::before, .share-menu .sm-ic {
+  content: ""; width: 18px; height: 18px; flex: none; background: currentColor;
+  -webkit-mask: var(--share-ic) center / contain no-repeat; mask: var(--share-ic) center / contain no-repeat;
+}
+.share-btn, .share-menu { --share-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'/%3E%3C/svg%3E"); }
+.share-btn[aria-expanded="true"] { background: rgba(27,42,74,.07); }
+.share-btn:focus-visible, .share-menu a:focus-visible, .share-menu button:focus-visible { outline: 3px solid #e8554d; outline-offset: 2px; }
+@media (hover: hover) { .share-btn:hover { background: rgba(27,42,74,.07); } }
+.share-menu {
+  position: absolute; z-index: 30; top: calc(100% + 4px); right: 0; min-width: 190px; padding: 6px;
+  display: flex; flex-direction: column; background: #fff; border: 1px solid #dcd8cc; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(27,42,74,.14);
+}
+.share-menu[hidden] { display: none; }
+.share-menu a, .share-menu button {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
+  background: transparent; color: #1b2a4a; font: inherit; font-size: .88rem; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
+}
+@media (hover: hover) { .share-menu a:hover, .share-menu button:hover { background: rgba(27,42,74,.07); } }
+.share-menu .sm-ic { --share-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M5 15V6a2 2 0 0 1 2-2h9'/%3E%3C/svg%3E"); }
+.share-menu .sm-line, .share-menu .sm-x { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 4px; font-size: 10px; font-weight: 800; line-height: 1; border: 1.6px solid currentColor; }
+.share-menu .sm-done { color: #2e7d32; }
 
 @media (prefers-reduced-motion: reduce) {
   .to-top, .to-top.show, details > summary::before { transition: none; }
@@ -183,7 +215,11 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
    - SiteUI.slide(el, open, done)：hidden 属性で隠す部品を、同じ動きで開閉する（トップの「資格を知る」で使う）。
      done は開閉の動きが終わったら呼ぶ（動きなし・すでにその状態のときはすぐ呼ぶ。途中で別の開閉に切り替わったら呼ばない）
    - 画面上部へ戻るボタン：1画面分スクロールしたら右下に出し、上のほうに戻ると消す。
-     アプリの問題画面（選択肢 #opts があるとき）は、回答ボタンと重ならないよう出さない */
+     アプリの問題画面（選択肢 #opts があるとき）は、回答ボタンと重ならないよう出さない
+   - 共有ボタン（.share-btn。あとから innerHTML で入れたボタンにも効くよう document で受ける）：
+     スマホ（タッチ端末）で navigator.share があれば OS の共有画面。それ以外（主にPC）は「リンクをコピー」「LINEで送る」「Xでポスト」のメニュー。
+     SNSの公式ボタンやスクリプトは読み込まず、共有用のURLへのリンクだけ（押すまで外部には何も送らない）。
+     共有するURLは data-share-url、なければ canonical。文は data-share-text、なければ document.title */
 const SiteUI = (() => {
   const DUR = 280, EASE = 'cubic-bezier(.2,.7,.2,1)';
   const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -271,8 +307,86 @@ const SiteUI = (() => {
     update();
   }
 
+  function shareData(btn) {
+    const canon = document.querySelector('link[rel="canonical"]');
+    const url = btn.dataset.shareUrl || (canon && canon.href) || location.href.split('#')[0];
+    return { url, text: btn.dataset.shareText || document.title };
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise((res, rej) => {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } finally { ta.remove(); }
+    });
+  }
+  function closeMenus(except) {
+    document.querySelectorAll('.share-menu:not([hidden])').forEach(m => {
+      if (m === except) return;
+      m.hidden = true;
+      const b = m.parentNode.querySelector('.share-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function openMenu(btn) {
+    const box = btn.closest('.share') || btn.parentNode;
+    let m = box.querySelector('.share-menu');
+    if (!m) {
+      m = document.createElement('div');
+      m.className = 'share-menu'; m.hidden = true;
+      m.id = 'share-menu-' + Math.random().toString(36).slice(2, 8);
+      box.appendChild(m);
+      btn.setAttribute('aria-controls', m.id);
+    }
+    if (!m.hidden) { closeMenus(); return; }
+    const d = shareData(btn), enc = encodeURIComponent;
+    // 文（点数など）は押したときに読み、リンクはそのとき作る
+    m.innerHTML =
+      '<button type="button" class="sm-copy"><span class="sm-ic" aria-hidden="true"></span><span class="sm-t">リンクをコピー</span></button>' +
+      '<a class="sm-a" href="https://social-plugins.line.me/lineit/share?url=' + enc(d.url) + '&text=' + enc(d.text) + '" target="_blank" rel="noopener noreferrer"><span class="sm-line" aria-hidden="true">L</span>LINEで送る</a>' +
+      '<a class="sm-a" href="https://x.com/intent/tweet?text=' + enc(d.text) + '&url=' + enc(d.url) + '" target="_blank" rel="noopener noreferrer"><span class="sm-x" aria-hidden="true">X</span>Xでポスト</a>' +
+      '<span class="sm-live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>';
+    m.querySelector('.sm-copy').addEventListener('click', () => {
+      const t = m.querySelector('.sm-t'), live = m.querySelector('.sm-live');
+      copyText(d.url).then(() => {
+        t.textContent = 'コピーしました'; t.parentNode.classList.add('sm-done'); live.textContent = 'リンクをコピーしました';
+        setTimeout(() => { t.textContent = 'リンクをコピー'; t.parentNode.classList.remove('sm-done'); live.textContent = ''; }, 1600);
+      }, () => { t.textContent = 'コピーできませんでした'; setTimeout(() => { t.textContent = 'リンクをコピー'; }, 1600); });
+    });
+    m.querySelectorAll('.sm-a').forEach(a => a.addEventListener('click', () => setTimeout(() => closeMenus(), 0)));
+    closeMenus(m);
+    m.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  function initShare() {
+    const touch = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('.share-btn');
+      if (!btn) {
+        if (!(e.target.closest && e.target.closest('.share-menu'))) closeMenus();
+        return;
+      }
+      e.preventDefault();
+      if (touch && navigator.share) {
+        const d = shareData(btn);
+        navigator.share({ title: document.title, text: d.text, url: d.url }).catch((err) => { if (!err || err.name !== 'AbortError') openMenu(btn); });
+      } else {
+        openMenu(btn);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = document.querySelector('.share-menu:not([hidden])');
+      if (!open) return;
+      const b = open.parentNode.querySelector('.share-btn');
+      closeMenus(); if (b) b.focus();
+    });
+  }
+
   document.querySelectorAll('details').forEach(initDetails);
   initToTop();
+  initShare();
   return { slide, reduced, initDetails };
 })();
 </script><!--/UI_JS-->
