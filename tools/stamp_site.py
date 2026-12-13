@@ -379,7 +379,7 @@ def main():
         else:
             # Amazonリンクには、書き込むときにアソシエイトのトラッキングIDを付ける（books.json の url には付けない）
             mine = [{k: (f"{v}?tag={tag}" if k == "url" and v else v) for k, v in b.items() if k != "exam"}
-                    for b in books if b["exam"] == exam]
+                    for b in books if b["exam"] == exam and b.get("inApp", True)]  # inApp=false は参考書ガイドだけ
             payload = json.dumps(mine, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
             s = replace_block(s, "/*__BOOKS__*/", "/*__/BOOKS__*/", f"const BOOKS={payload};", rel)
             # 正解の紙吹雪（3アプリ共通。tools/confetti.js が原本）
