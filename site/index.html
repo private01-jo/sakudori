@@ -200,33 +200,34 @@
   .hero .lastmod { margin-top: 4px; font-size: .7rem; }
   .hero-shot { display: none; }
   /* 背景の写真（生成AI。窓の外のビル街）：最初の画面なので遅延読み込みにしない。スマホは幅800pxの画像。
-     左に紺のグラデーション（左ほど濃く、文字の終わり＝少なくとも560pxまでは濃いまま、そこから透明へ）をかけ、白い文字のコントラストを保つ */
-  header.hero { position: relative; isolation: isolate; }
+     明るさを保ったまま、左側だけ生成り〜白で写真をやわらかく抜き、文字は紺（影なし）。写真が読み込めなくても読めるよう地は明るい色 */
+  header.hero { position: relative; isolation: isolate; background: #eef3f8; color: var(--navy); }
+  .hero .sub-copy { opacity: 1; }
+  .hero .lastmod { opacity: .85; }
   .hero-bg { display: block; position: absolute; inset: 0; z-index: -2; }
   .hero-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% 62%; }
-  /* スマホは文字が横いっぱいなので、写真全体に濃い紺を重ねる */
+  /* スマホは文字が横いっぱいなので、全体に生成り〜白をかける（左ほど濃い） */
   header.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(90deg, rgba(27, 42, 74, .92) 0, rgba(27, 42, 74, .88) 62%, rgba(27, 42, 74, .7) 100%); }
+    background: linear-gradient(90deg, rgba(250, 248, 243, .9) 0, rgba(250, 248, 243, .82) 55%, rgba(250, 248, 243, .62) 100%); }
   @media (min-width: 760px) {
     .hero-bg img { object-position: 62% 78%; }
-    /* PC：写真全体にごく薄く紺（12%）を重ねて色味をそろえ、その上に左から紺のグラデーション。
-       左端は約84%（ビル群がうっすら透ける）、30%まではほぼ同じ濃さ、そこから95%まで（画面幅の65%）イーズ（smoothstep）で透明へ。段階は tools で計算した13点 */
-    /* 写真が透けるぶん、小さい文字のコントラスト（AA）を文字の背後だけのぼかした紺の影で補う */
-    .hero-copy { text-shadow: 0 0 16px rgba(27, 42, 74, .55), 0 0 5px rgba(27, 42, 74, .4); }
+    /* PC：左端90%から画面幅の60%をかけてイーズ（smoothstep）で透明へ。13点の段階（縞なし） */
     header.hero::after {
-      background: linear-gradient(90deg, rgba(27, 42, 74, .82) 0, rgba(27, 42, 74, 0.780) 30.0%, rgba(27, 42, 74, 0.765) 35.4%, rgba(27, 42, 74, 0.722) 40.8%, rgba(27, 42, 74, 0.658) 46.2%, rgba(27, 42, 74, 0.578) 51.7%, rgba(27, 42, 74, 0.487) 57.1%, rgba(27, 42, 74, 0.390) 62.5%, rgba(27, 42, 74, 0.293) 67.9%, rgba(27, 42, 74, 0.202) 73.3%, rgba(27, 42, 74, 0.122) 78.8%, rgba(27, 42, 74, 0.058) 84.2%, rgba(27, 42, 74, 0.015) 89.6%, rgba(27, 42, 74, 0.000) 95.0%),
-        linear-gradient(rgba(27, 42, 74, .12), rgba(27, 42, 74, .12)); }
+      background: linear-gradient(90deg, rgba(250, 248, 243, .9) 0, rgba(250, 248, 243, 0.882) 5.0%, rgba(250, 248, 243, 0.833) 10.0%, rgba(250, 248, 243, 0.759) 15.0%, rgba(250, 248, 243, 0.667) 20.0%, rgba(250, 248, 243, 0.561) 25.0%, rgba(250, 248, 243, 0.450) 30.0%, rgba(250, 248, 243, 0.339) 35.0%, rgba(250, 248, 243, 0.233) 40.0%, rgba(250, 248, 243, 0.141) 45.0%, rgba(250, 248, 243, 0.067) 50.0%, rgba(250, 248, 243, 0.018) 55.0%, rgba(250, 248, 243, 0.000) 60.0%); }
   }
   @media (min-width: 760px) {
     header.hero { padding: 28px 24px 0; overflow: hidden; }
     .hero-inner { display: grid; grid-template-columns: 1fr 240px; gap: 32px; align-items: center; }
     .hero-copy { padding-bottom: 28px; }
     .hero .site-name { font-size: 2.6rem; }
-    .hero .sub-copy { margin-top: 8px; font-size: 1.15rem; font-weight: 700; opacity: 1; }
+    .hero .sub-copy { margin-top: 8px; font-size: 1.15rem; font-weight: 700; }
     .hero-feat { display: block; margin: 14px 0 0; font-size: .9rem; opacity: .85; }
-    .hero .lastmod { margin-top: 18px; font-size: .75rem; opacity: .85; }
-    .hero-shot { display: block; align-self: end; height: 300px; overflow: hidden; }
-    .hero-shot img { display: block; width: 240px; height: auto; aspect-ratio: 240 / 495; filter: drop-shadow(0 14px 24px rgba(0,0,0,.35)); }
+    .hero .lastmod { margin-top: 18px; font-size: .75rem; }
+    /* スマホの問題画面：見出しより目立たないよう小さめ（192px、1100px以上は200px）、-4°傾け、やわらかい紺の影。
+       下端はヒーローの下で切れる（傾けた左端が切れないよう .hero-shot では切らない） */
+    .hero-shot { display: block; align-self: end; height: 300px; padding-top: 22px; }
+    .hero-shot img { display: block; width: 192px; height: auto; aspect-ratio: 240 / 495; transform: rotate(-4deg); transform-origin: 50% 100%;
+      filter: drop-shadow(0 18px 28px rgba(27, 42, 74, .22)) drop-shadow(0 4px 8px rgba(27, 42, 74, .12)); }
     /* 写真の右側（画面幅の約78%より右）には机のノート・カップと奥の人がいるので、スマホ画面の右端を画面幅の76%までに寄せて窓とビルの上に置く。
        ただし見出しの文とは重ねない（682px＝左余白24＋文の幅約386＋間32＋画面240） */
     .hero-shot { --shot-right: max(76vw, 682px); transform: translateX(calc(-1 * max(0px, min(100vw - 24px, 50vw + 480px) - var(--shot-right)))); }
@@ -234,7 +235,7 @@
   @media (min-width: 1100px) {
     .hero-inner { grid-template-columns: 1fr 250px; }
     .hero-shot { height: 320px; --shot-right: max(76vw, 770px); }
-    .hero-shot img { width: 250px; }
+    .hero-shot img { width: 200px; }
   }
   main { padding-top: 16px; }
   @media (min-width: 760px) { main { padding-top: 32px; } }
@@ -684,13 +685,14 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
       <p class="updated">最終更新日：<!--LASTMOD--><time datetime="2026-12-13">2026年12月13日</time><!--/LASTMOD--></p>
       <!--UPDATES-->
       <ul class="update-list">
+        <li><time datetime="2026-12-13">2026年12月13日</time>トップの上部を、写真を生かした明るいデザインに変更</li>
         <li><time datetime="2026-12-13">2026年12月13日</time>トップの上部に写真を入れ、「資格を知る」と各アプリの最初の画面に試験のイメージ画像を追加</li>
         <li><time datetime="2026-12-13">2026年12月13日</time>練習モードで正解したときの紙吹雪を、解説欄の「○ 正解！」の文字から左右に広がるように変更（解説へスクロールしている間も文字と一緒に動き、「○ 正解！」が画面に見えてから弾けます）</li>
-        <li><time datetime="2026-12-13">2026年12月13日</time>トップの「試験別 参考書ガイド」の入口に、どんな内容をまとめたページかの説明と、掲載している試験数・冊数を追加</li>
       </ul>
       <details class="update-more">
-        <summary>すべて見る（ほか27件）</summary>
+        <summary>すべて見る（ほか28件）</summary>
         <ul class="update-list">
+          <li><time datetime="2026-12-13">2026年12月13日</time>トップの「試験別 参考書ガイド」の入口に、どんな内容をまとめたページかの説明と、掲載している試験数・冊数を追加</li>
           <li><time datetime="2026-12-13">2026年12月13日</time>トップページをすっきり見やすく整理（資格の紹介はカードから開く形に、よくある質問は質問を押すと答えが開く形に、更新情報は最新3件を表示。PCの広い画面では試験カタログを3列に）。試験の詳細の開閉をなめらかにし、参考書ガイドへの入口を本の背表紙が並ぶ本棚風のバナーに。全ページに画面上部へ戻るボタンを追加</li>
           <li><time datetime="2026-12-13">2026年12月13日</time>すべてのページの左上からトップに戻れるようにし、練習モードで正解したときに紙吹雪の演出を追加。参考書は本のカードと書名からもAmazonのページを開けるように</li>
           <li><time datetime="2026-12-12">2026年12月12日</time>新しいページ「試験別 参考書ガイド」を公開。試験ごとに公式教材と参考書、教材選びのポイントをまとめました</li>
