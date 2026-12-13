@@ -41,6 +41,8 @@
 - 例外として、IPAのように実施団体が許諾不要と明示している公開問題は、指定の形式で出典を明記したうえで収録してよい。改変した場合は（一部改変）を付ける
 - トップページの試験情報（日程・受験料等）は必ず公式サイトで確認し、情報確認日を明記する。確認できない項目は載せない
 
+- 勤務先・副業・個人の事情に関わる内容は、公開されるファイル（site/、CLAUDE.md、README.md、コミットメッセージ）に書かない。docs/ にだけ記載する
+
 ## 更新時の確認項目
 - 問題数・収録年度は文言にも出てくる。問題を増減したら次をそろえ、`python3 tools/check_counts.py` で確認してから push する
   - ITパスポート：title・description・バッジ・注意書きの収録数と年度は `tools/build_it_passport.py` が収録データから自動で埋める（手で数字を書かない）
@@ -58,13 +60,20 @@
 - 人気書籍は根拠（ランキング確認日）を明記し、紹介文はオリジナル。価格・順位・レビューは表示しない。年2回見直す
 
 ## 作業メモ（2026-12-13 時点。次のセッションへの引き継ぎ）
-- 2026-12-13 に push 済み：1bc8fd9（トップ整理・共通部品・本棚バナー・カタログ3列）→ bf1a88e / 4aef92c（バナーの文）→ 36c74c0（紙吹雪を画面中央から）→ 2eb54e4（紙吹雪を「○ 正解！」の文字から。見えてから弾け、スクロールで一緒に動く）→ 4f6edb0（スマホも左右の広がりをPCと同じに戻す）。どれも本番で確認済み。未完了の作業はない
-- 紙吹雪の最終仕様は「構成ルール」の紙吹雪の項のとおり。375pxでは「○ 正解！」が左寄り（中心が画面左端から約75px）なので、左側の一部は画面の外で切れる（ユーザー了承済み）。画面内に見える量は左が右の約5〜7割、横スクロールなし
+- 方針・計画の正本は docs/（STRATEGY.md・ROADMAP.md・TECH.md。事業方針改訂 Ver.2.0 をまとめたもの）。**docs/ はコミットしない（Mac の中だけ）**。リポジトリを非公開にしたあとでコミットするかを決める
+- 公開環境は Cloudflare Pages に移す（決定済み）。手順書は ~/Downloads/sakudori-design/cloudflare_runbook.md（同じ内容が docs/TECH.md の 2-3）
+  - 手順1（site/404.html と tools/check_deploy.py）は済み（7b83ee0）。次は手順2以降で、ユーザーの作業（確認用の学習記録づくり → Cloudflare アカウント作成 → GitHub 連携 → ビルド設定）から始まる。ユーザーから「手順○が終わった」と連絡が来たら、Claude の手順（7：pages.dev の確認、10：本番の確認、12：GitHub Pages の停止、14：非公開リポジトリからのビルド確認、15：プライバシーポリシー）を進める
+  - 確認は `python3 tools/check_deploy.py <URL> --expect cloudflare|github`。DNS はムームードメイン（ukaru は CNAME）。Cloudflare 側でカスタムドメインを追加してから CNAME を変える（逆は522）
+- 公開リポジトリの点検は 2026-12-13 に実施済み（結果と判断は docs/ に記録）。このリポジトリのコミットの名前は `sakudori`（このリポジトリだけの git 設定。メールは GitHub の noreply）
+- 残りの作業
+  - Phase 0（計測）：プライバシーポリシーの改定 → Search Console → GA4 とイベント計測（docs/ROADMAP.md。book_click では ISBN を送ってよい）→ 28日間の計測。ホスティングの移行を先に終える
+  - PRプランナー1次の学習記録を、問題の番号ではなく問題ID（PR1-001〜）で保存する方式に移す。計画は docs/TECH.md の5章。実装はユーザーの確認後、Cloudflare への移行とは別のコミットで
+  - PRプランナー2次（data/pr-planner-2nd/questions.json、未コミット・未公開）：科目A〜Cは公式テキスト『広報・ＰＲ実践』が届くまで止める。科目D（時事）は続けてよいが、文化・芸能・国際を優先し、経済はしばらく足さない。20問ごとに止めて報告。全文の確認用は ~/Downloads/sakudori-design/pr2_review_01-20.md
 - アプリの回答の流れ：pick(i) が解説欄 #exp に `<span class="verdict">○ 正解！</span>` を入れ、exp.scrollIntoView({behavior:'smooth',block:'nearest'}) のあと、練習モードの正解なら Confetti.burst(exp.querySelector('.verdict'))。render()・home() で Confetti.stop()
-- 確認のしかた：ヘッドレスChromeをCDPで動かすNodeスクリプト＋ `python3 -m http.server`（空いているポート）で site/ を配信。3アプリ×375px・1280px×解説が短い問題/長い問題、連続正解、模擬試験・不正解・reduced-motion で出ないこと、を見る。スクリーンショット・連続画像は ~/Downloads/sakudori-design/（例：confetti_verdict_frames_375.png・_1280.png）
-- テストでの注意：アプリ以外のページはなめらかスクロールなので、テストのスクロールは behavior:'instant'。startAll() は中断データがあると confirm を出すので、ダイアログは自動で承認する。.verdict は横幅いっぱいのブロックなので、文字の位置は Range（selectNodeContents）で測る。紙吹雪は「○ 正解！」が見えてから出るので、pick 直後ではなく少し待ってから canvas を数える
-- push 前の確認：`python3 tools/stamp_site.py` → `python3 tools/check_counts.py`（NG がないこと）→ 各ページの `<script>` を取り出して `node --check`。更新したら site_meta.json の updates と lastModified も
+- 確認のしかた：ヘッドレスChromeをCDPで動かすNodeスクリプト＋ `python3 -m http.server`（空いているポート）で site/ を配信し、375px・1280px で見る（Emulation.setDeviceMetricsOverride を使う。--window-size だけだと375pxにならない）。スクリーンショットは ~/Downloads/sakudori-design/
+- テストでの注意：アプリ以外のページはなめらかスクロールなので、テストのスクロールは behavior:'instant'。startAll() は中断データがあると confirm を出すので、ダイアログは自動で承認する。.verdict は横幅いっぱいのブロックなので、文字の位置は Range（selectNodeContents）で測る
+- push 前の確認：`python3 tools/stamp_site.py` → `python3 tools/check_counts.py`（NG がないこと）→ 各ページの `<script>` を取り出して `node --check`。更新したら site_meta.json の updates と lastModified も。push 後は check_deploy.py で本番を確認
 
 ## マネタイズ方針
 - 無料公開＋Amazonアソシエイト（トラッキングID upapp0a-22。tools/books.json の associateTag）＋将来、履歴管理等の月300円課金
-- 広告はPhase 3で条件つきで試験導入を検討（事業方針改訂 Ver.2.0。勤務先規定・契約主体の確認が前提。それまでは入れない）
+- 広告はPhase 3で条件つきで試験導入を検討（詳細は docs/ の事業方針）
