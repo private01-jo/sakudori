@@ -68,6 +68,7 @@
 - 残りの作業
   - Phase 0（計測）：プライバシーポリシーの改定 → Search Console → GA4 とイベント計測（docs/ROADMAP.md。book_click では ISBN を送ってよい）→ 28日間の計測。ホスティングの移行を先に終える
   - PRプランナー1次の学習記録を、問題の番号ではなく問題ID（PR1-001〜）で保存する方式に移す。計画は docs/TECH.md の5章。実装はユーザーの確認後、Cloudflare への移行とは別のコミットで
+  - 問題の精査（2026-12-14 完了。誤りが明らかな6問 PR-01-08・PR-05-01・PR-11-06・MA-B10・MA-B15・MA-B30 は反映済み、残りは未反映）：PRプランナー1次112問は ~/Downloads/sakudori-design/pr1_audit.md（要修正89・要確認1。最優先は正解の位置の偏り 1番45/2番4/3番18/4番45 と、PR-01-08・PR-05-01・PR-11-06）、中小M&A検定60問は ma_audit.md（要修正15・要確認1。MA-B30 の解説の計算の誤りほか）。章ごとの元ファイルは pr1_audit_parts/・ma_audit_parts/。残り（PRの作り直しと正解の位置の偏り、M&Aの要修正）は、章ごとの修正案のファイルをユーザーが確認してから反映する。正解・解説を変える訂正は更新履歴に載せる
   - PRプランナー2次（data/pr-planner-2nd/questions.json、未コミット・未公開）：科目A〜Cは公式テキスト『広報・ＰＲ実践』が届くまで止める。科目D（時事）は続けてよいが、文化・芸能・国際を優先し、経済はしばらく足さない。20問ごとに止めて報告。全文の確認用は ~/Downloads/sakudori-design/pr2_review_01-20.md
 - アプリの回答の流れ：pick(i) が解説欄 #exp に `<span class="verdict">○ 正解！</span>` を入れ、exp.scrollIntoView({behavior:'smooth',block:'nearest'}) のあと、練習モードの正解なら Confetti.burst(exp.querySelector('.verdict'))。render()・home() で Confetti.stop()
 - 確認のしかた：ヘッドレスChromeをCDPで動かすNodeスクリプト＋ `python3 -m http.server`（空いているポート）で site/ を配信し、375px・1280px で見る（Emulation.setDeviceMetricsOverride を使う。--window-size だけだと375pxにならない）。スクリーンショットは ~/Downloads/sakudori-design/
