@@ -277,7 +277,8 @@ def books_guide(books, guides, catalog, tag):
         if not g:
             sys.exit(f"books.json の examGuides に {slug} がない")
         mine.sort(key=lambda b: 0 if b["kind"] == "official" else 1)
-        toc.append(f'<li><a href="#{slug}">{esc(e["name"])}</a></li>')
+        title = g.get("heading") or e["name"]  # ガイドだけの見出し（例：PRプランナー（1次・2次））。カタログの名称は変えない
+        toc.append(f'<li><a href="#{slug}">{esc(title)}</a></li>')
         src = "／".join(f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["label"])}</a>' for x in g.get("sources", []))
         body = "".join(guide_book_html(b, tag) for b in mine)
         n_off = sum(b["kind"] == "official" for b in mine)
@@ -289,7 +290,7 @@ def books_guide(books, guides, catalog, tag):
                 body += '\n      <p class="sub">参考書</p>' + "".join(guide_book_html(b, tag) for b in mine if b["kind"] != "official")
         else:
             body = '\n      <p class="sub">参考書</p>' + body
-        secs.append(f'\n    <section class="exam" id="{slug}">\n      <h2>{esc(e["name"])}</h2>'
+        secs.append(f'\n    <section class="exam" id="{slug}">\n      <h2>{esc(title)}</h2>'
                     f'\n      <p class="points">{esc(g["points"])}</p>'
                     + (f'\n      <p class="src">出典：{src}</p>' if src else "")
                     + f'\n      <p class="drill"><a href="../{esc(e["appUrl"])}">この試験のドリルを開く</a></p>'
