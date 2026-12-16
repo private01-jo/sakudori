@@ -71,6 +71,8 @@ def main():
                 continue
             # 分野は中分類から決める（分野の境目の問番号は回によって1問前後ずれるため、問番号では決めない）
             f = FIELD_OF_M(m)
+            if el.get("f") and el["f"] != f:
+                errors.append(f"{tag}: 分野 f={el['f']} が中分類 {m} の分野 {f} と合わない")
             if not (el.get("q") or "").strip() or not (el.get("e") or "").strip():
                 errors.append(f"{tag}: 問題文か解説が空")
             if "{{TBL}}" in el["q"] and not el.get("tbl"):
