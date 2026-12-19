@@ -1,7 +1,11 @@
 {
   "_comment": "最終更新日と更新履歴。サイトを更新したら updates の先頭に1件足し、lastModified を更新して python3 tools/stamp_site.py を実行する（新しい順）",
-  "lastModified": "2026-12-19",
+  "lastModified": "2026-12-20",
   "updates": [
+    {
+      "date": "2026-12-20",
+      "text": "問題の見直し（PRプランナー）：第6章・第7章の問題を見直し"
+    },
     {
       "date": "2026-12-19",
       "text": "問題の見直し（PRプランナー）：第4章・第5章の問題を見直し、第1章の1問を修正"
