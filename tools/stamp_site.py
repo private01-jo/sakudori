@@ -44,6 +44,8 @@ PAGES = [
     ("site/index.html", SITE_URL, None),
     ("site/pr-planner/index.html", SITE_URL + "pr-planner/", "pr-planner"),
     ("tools/it-passport.template.html", SITE_URL + "it-passport/", "it-passport"),
+    # ITパスポート新試験（ベータ）。書籍は現行のITパスポートと同じもの（books.json の exam=it-passport）を出す
+    ("tools/it-passport-2027.template.html", SITE_URL + "it-passport-2027/", "it-passport"),
     ("tools/ma-kentei.template.html", SITE_URL + "ma-kentei/", "ma-kentei"),
     ("site/it-strategist/index.html", SITE_URL + "it-strategist/", "article"),
     ("site/books/index.html", SITE_URL + "books/", "books"),
@@ -131,6 +133,7 @@ def app_counts():
     return {
         "pr": len(re.findall(r"^\{(?:id:\"PR-\d+-\d+\",)?c:\d+", pr_qs, re.M)),
         "ip": len(json.loads(re.search(r"const QS=(\[.*?\]);\n", read("site/it-passport/index.html"), re.S).group(1))),
+        "ip27": len(json.loads(re.search(r"const QS=(\[.*?\]);\n", read("site/it-passport-2027/index.html"), re.S).group(1))),
         "ma": len(json.loads(re.search(r"const QS=(\[.*?\]);\n", read("site/ma-kentei/index.html"), re.S).group(1))),
     }
 
@@ -160,6 +163,9 @@ def exam_card(e, counts):
     key = "".join([fact_row("問題数", count), fact_row("次の試験", e.get("nextShort"), "next", date_range), deadline_row(e.get("deadline"))])
     tags = "".join(f'<span class="tag {c}"><span class="tag-t">{esc(e[k])}</span></span>' for k, c in (("category", "cat"), ("questionType", "qtype")) if e.get(k))
     start = f'<a class="btn btn-primary" href="{esc(e["appUrl"])}">学習を始める</a>' if e.get("appUrl") else ""
+    # 別の版のアプリへの1行（ITパスポートの新試験ベータなど）。ボタンの位置がそろうよう、ボタンの上に置く
+    beta = (f'<p class="beta-link"><a href="{esc(e["betaUrl"])}">{esc(e["betaLabel"])} <span aria-hidden="true">→</span></a></p>'
+            if e.get("betaUrl") else "")
     data = (f' data-app="{esc(e["appUrl"])}" data-resume-key="{esc(e["resumeKey"])}" data-name="{esc(e["name"])}"'
             if e.get("resumeKey") and e.get("appUrl") else "")
     # カード本体（.exam-body）と詳細（details）を分け、横に並んだカードは本体の高さだけそろえる（詳細は開いたカードだけ伸びる）
@@ -170,7 +176,7 @@ def exam_card(e, counts):
         <h3>{esc(e["name"])}</h3>
         <p class="org">{esc(e["org"])}</p>
         <dl class="key">{key}</dl>
-        {start}
+        {beta}{start}
         </div>
         <details class="more"><summary>試験の詳細・公式サイト</summary><dl class="facts">{rows}</dl>{checked}<div class="actions">{official}</div></details>
       </article>"""
@@ -392,6 +398,7 @@ def main():
     print("wrote site/sitemap.xml")
 
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_it_passport.py")], check=True)
+    subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_it_passport_2027.py")], check=True)
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_ma_kentei.py")], check=True)
 
     # 試験カタログは問題数をビルド済みのアプリから数えるため、ビルドのあとに書き込む

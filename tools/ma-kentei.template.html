@@ -172,6 +172,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .opt{flex-wrap:wrap}
 .opt>span:not(.num):not(.mark){flex:1;min-width:0}
 .opt .mark{flex-basis:100%;margin-left:34px;padding-left:0;text-align:left;margin-top:-2px}
+/* スマホは、ほかのアプリとそろえて印を選択肢の下の行の右端に出す */
+@media (max-width:639px){.opt .mark{margin-left:0;text-align:right;margin-top:-4px}}
 .qmeta .qid{float:right;color:var(--sub);font-weight:600;letter-spacing:0}
 .ch-btn .cut{display:block;font-size:11px;color:var(--sub);font-weight:400}
 .opt.kinki-opt{border-color:#b07a2a;border-style:dashed}

@@ -78,6 +78,8 @@ h2{font-size:15px;color:var(--navy);margin-bottom:10px;border-left:4px solid var
 .opt:disabled{opacity:1;color:var(--ink)}
 .opt .mark{margin-left:auto;flex-shrink:0;align-self:center;font-size:12px;font-weight:800;white-space:nowrap;padding-left:6px}
 .opt.correct .mark{color:var(--ok)} .opt.wrong .mark{color:var(--ng)}
+/* スマホは選択肢の文が長いので、「○ 正解」などの印を文の右ではなく下の行に出す（文の幅を狭めない） */
+@media (max-width:639px){.opt.correct,.opt.wrong{flex-wrap:wrap}.opt>span:not(.num):not(.mark){flex:1 1 0;min-width:0}.opt .mark{flex-basis:100%;text-align:right;padding-left:0;margin-top:-4px}}
 .opt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .kbd-hint{display:none;font-size:11px;color:var(--sub);margin-top:8px}
 @media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}

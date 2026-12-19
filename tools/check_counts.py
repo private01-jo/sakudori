@@ -30,6 +30,9 @@ def main():
     nums = sorted({int(q["y"][1:]) for q in ip_qs})
     ip_years = f"令和{nums[0]}〜{nums[-1]}年度" if len(nums) > 1 else f"令和{nums[0]}年度"
 
+    ipn_html = read("site/it-passport-2027/index.html")
+    ipn_count = len(json.loads(re.search(r"const QS=(\[.*?\]);\n", ipn_html, re.S).group(1)))
+
     ma_html = read("site/ma-kentei/index.html")
     ma_count = len(json.loads(re.search(r"const QS=(\[.*?\]);\n", ma_html, re.S).group(1)))
 
@@ -47,8 +50,11 @@ def main():
         ("pr-planner title に問題数", f"{pr_count}問" in pr_title),
         ("pr-planner description に問題数", f"{pr_count}問" in pr_desc),
         ("it-passport に未置換のプレースホルダがない", "{{IP_" not in ip_html),
+        ("it-passport-2027 に未置換のプレースホルダがない", "{{IPN_" not in ipn_html and "/*__NAMES__*/{}" not in ipn_html),
+        ("it-passport-2027 の title に問題数", f"{ipn_count}問" in re.search(r"<title>(.*?)</title>", ipn_html).group(1)),
+        ("it-passport-2027 にベータ版の表示", "シラバス案（Ver.0.1）にもとづくベータ版です。確定版の公表後に見直します" in ipn_html),
     ]
-    print(f"PRプランナー {pr_count}問 / ITパスポート {ip_count}問（{ip_years}） / 中小M&A検定 {ma_count}問")
+    print(f"PRプランナー {pr_count}問 / ITパスポート {ip_count}問（{ip_years}） / ITパスポート新試験ベータ {ipn_count}問 / 中小M&A検定 {ma_count}問")
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
         print(("OK  " if ok else "NG  ") + name)
