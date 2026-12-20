@@ -73,6 +73,12 @@
   .info th, .info td { text-align: left; vertical-align: top; padding: 10px 4px; border-bottom: 1px dashed var(--line); }
   .info th { width: 7.5em; color: var(--navy-soft); white-space: nowrap; }
   .info tr:last-child th, .info tr:last-child td { border-bottom: none; }
+  /* 外部送信の表：スマホでは項目名を上、内容を下に置く（内容の幅を確保する） */
+  @media (max-width: 639px) {
+    #analytics .info th, #analytics .info td { display: block; width: auto; }
+    #analytics .info th { padding-bottom: 0; border-bottom: none; }
+  }
+  #analytics .info ul { margin: 0; }
   @media (min-width: 760px) {
     header { padding: 14px 24px 10px; }
     main { padding: 36px 24px 56px; }
@@ -160,6 +166,17 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style><!--/UI_CSS-->
+<!--GA4--><script>
+/* Googleアナリティクス（GA4）。本番のドメインでだけ読み込む。送る内容はプライバシーポリシーの「2.」のとおり */
+(function(){
+if(location.hostname!=="ukaru.upapp.jp")return;
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+gtag("js",new Date());
+gtag("config","G-ZD928X36EB",{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-ZD928X36EB";document.head.appendChild(s);
+})();
+</script><!--/GA4-->
 </head>
 <body>
 <header>
@@ -176,15 +193,32 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
 
       <section>
         <h2>1. 学習履歴の保存について</h2>
-        <p>本サイトの学習アプリで記録される解答状況・正答数・中断した位置などの学習履歴は、利用者の端末のブラウザ内（ローカルストレージ）にのみ保存されます。これらの情報が運営者のサーバーやその他の外部に送信されることはありません。</p>
+        <p>本サイトの学習アプリで記録される解答状況・正答数・中断した位置などの学習履歴は、利用者の端末のブラウザ内（ローカルストレージ）にのみ保存されます。学習履歴そのものが運営者のサーバーやその他の外部に送信されることはありません（模擬試験を終えたときに、正答率の帯（10%刻み）だけを「2.」のアクセス解析に送信します）。</p>
         <p>学習履歴は、ブラウザの閲覧データ（サイトデータ）を削除することで、利用者ご自身でいつでも消去できます。別の端末やブラウザとの間で学習履歴が引き継がれることはありません。</p>
         <p>本サイトは、会員登録や氏名・メールアドレスなどの個人情報の入力を求めるフォームを設けていません。</p>
       </section>
 
-      <section>
-        <h2>2. アクセス解析ツールについて</h2>
-        <p>本サイトでは、現在アクセス解析ツールを導入していません。</p>
-        <p>今後、サイト改善のためにアクセス解析ツール（Google アナリティクス等）を導入する場合は、Cookie 等を利用して閲覧状況に関する情報を収集することがあります。これらの情報は匿名で収集され、個人を特定するものではありません。導入する際は、利用するツールの名称、収集する情報、無効化の方法を本ポリシーに追記したうえで導入します。</p>
+      <section id="analytics">
+        <h2>2. アクセス解析（Googleアナリティクス）について</h2>
+        <p>本サイトは、よく使われるページを知り、サイトをよりよくするために、Google LLC が提供するアクセス解析ツール「Googleアナリティクス」を使っています。本サイトのページ（存在しないURLで表示される「ページが見つかりません」のページを除きます）を開くと、Googleアナリティクスのプログラムが読み込まれ、次の情報が利用者の端末から Google LLC に送信されます（電気通信事業法の外部送信規律に基づく公表事項です）。</p>
+        <table class="info">
+          <tr><th scope="row">送信先</th><td>Google LLC（Googleアナリティクス）</td></tr>
+          <tr><th scope="row">送信される情報</th><td>
+            <ul>
+              <li>見たページ（ページのURL〔「?」以降は除きます〕と題名）と、見た日時</li>
+              <li>どこから来たか（直前に見ていたページやサイト）</li>
+              <li>端末やブラウザの種類（OS、画面の大きさ、言語の設定を含みます）</li>
+              <li>おおよその地域（通信に使われる IP アドレスから推定されます）</li>
+              <li>Cookie に保存されるランダムな識別子（同じブラウザからの再訪問を数えるためのものです）</li>
+              <li>本サイトでの次の操作：練習・模擬試験を始めたこと（試験名と、練習か模擬試験か）、模擬試験を終えたこと（試験名と、正答率の帯〔10%刻み〕）、参考書の Amazon へのリンクを押したこと（試験名と書籍の ISBN）、共有ボタンを使ったこと（共有の方法と、サイト・試験・結果のどれを共有したか）、「この問題を報告」を押したこと（試験名と問題の番号）</li>
+            </ul>
+          </td></tr>
+          <tr><th scope="row">利用目的</th><td>よく使われるページや機能を知り、問題やサイトをよりよくするため</td></tr>
+          <tr><th scope="row">Cookie</th><td>Googleアナリティクスは、上の識別子を保存するために Cookie を使います。</td></tr>
+          <tr><th scope="row">送信しない情報</th><td>氏名・メールアドレスなどの個人情報（本サイトには入力欄がありません）、学習履歴の中身（どの問題に正解・不正解したか、正確な点数など）、報告メールの本文など入力された文字は送信しません。</td></tr>
+          <tr><th scope="row">送信を止める方法</th><td>Google が提供する <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Googleアナリティクス オプトアウト アドオン</a> をブラウザに入れると、送信を止められます。ブラウザの設定で Cookie を無効にしたり削除したりすることもできます。送信を止めても、本サイトの学習アプリはこれまでどおり使えます。</td></tr>
+          <tr><th scope="row">情報の取り扱い</th><td>広告には使いません。広告に関する保存や送信は、初めから行わない設定にしています（Googleシグナルと広告のパーソナライズも無効にしています）。Google による情報の取り扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシーポリシー</a> をご確認ください。</td></tr>
+        </table>
       </section>
 
       <section>
@@ -215,7 +249,7 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
       </section>
 
       <section>
-        <p>制定日：2026年12月11日<br>改定日：2026年12月12日（4. アフィリエイトプログラムについて）</p>
+        <p>制定日：2026年12月11日<br>改定日：2026年12月12日（4. アフィリエイトプログラムについて）、2026年12月20日（1. 学習履歴の保存について、2. アクセス解析（Googleアナリティクス）について）</p>
       </section>
     </div>
   </div>
@@ -240,7 +274,11 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
    - 共有ボタン（.share-btn。あとから innerHTML で入れたボタンにも効くよう document で受ける）：
      スマホ（タッチ端末）で navigator.share があれば OS の共有画面。それ以外（主にPC）は「リンクをコピー」「LINEで送る」「Xでポスト」のメニュー。
      SNSの公式ボタンやスクリプトは読み込まず、共有用のURLへのリンクだけ（押すまで外部には何も送らない）。
-     共有するURLは data-share-url、なければ canonical。文は data-share-text、なければ document.title */
+     共有するURLは data-share-url、なければ canonical。文は data-share-text、なければ document.title
+   - アクセス解析（GA4）のイベント：SiteUI.track(name, params)。gtag は本番のドメインでだけ読み込む（stamp_site.py の GA4 タグ）ので、
+     ローカル確認では gtag がなく何もしない。送るのは下のイベントだけで、学習記録の中身・入力された文字・URLのクエリは送らない。
+       book_click（AmazonのリンクのISBN-10と試験）、share（共有の方法と種類）、report_problem（「この問題を報告」と問題ID）は、ここで document で受ける。
+       drill_start（練習・模擬試験の開始）、drill_complete（模擬試験の完了。正答率は10%刻みの帯だけ）は、各アプリが SiteUI.track を呼ぶ */
 const SiteUI = (() => {
   const DUR = 280, EASE = 'cubic-bezier(.2,.7,.2,1)';
   const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -328,6 +366,39 @@ const SiteUI = (() => {
     update();
   }
 
+  // 試験はURLの最初の階層（トップは top）。参考書ガイドでは、リンクがある試験の節（section.exam の id）
+  const PAGE_EXAM = location.pathname.split('/')[1] || 'top';
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', name, Object.assign({ exam: PAGE_EXAM }, params || {})); } catch (e) { /* 計測の失敗で画面を止めない */ }
+  }
+  function scoreBand(pct) {
+    const b = Math.max(0, Math.min(90, Math.floor(pct / 10) * 10));
+    return b + '-' + (b === 90 ? 100 : b + 9);
+  }
+  function initTrackClicks() {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const m = a.href.match(/^https:\/\/www\.amazon\.co\.jp\/dp\/([0-9X]{10})/);
+      if (m) {
+        const box = a.closest('[data-exam], section.exam[id]');
+        track('book_click', { isbn: m[1], exam: box ? (box.dataset.exam || box.id) : PAGE_EXAM });
+        return;
+      }
+      if (a.classList.contains('report')) {
+        // 件名「【サクッとドリル】問題の報告：アプリ名 問題ID」から問題IDだけを取る（本文は送らない）
+        const sub = (a.href.match(/[?&]subject=([^&]*)/) || [])[1];
+        let id = '';
+        try { id = (decodeURIComponent(sub || '').match(/\s(\S+)$/) || [])[1] || ''; } catch (err) { id = ''; }
+        track('report_problem', id ? { question_id: id } : {});
+      }
+    }, true);
+  }
+  function shareType(btn) {
+    return btn.dataset.shareType || (/結果/.test(btn.textContent) ? 'result' : (PAGE_EXAM === 'top' ? 'site' : 'exam'));
+  }
+
   function shareData(btn) {
     const canon = document.querySelector('link[rel="canonical"]');
     const url = btn.dataset.shareUrl || (canon && canon.href) || location.href.split('#')[0];
@@ -371,11 +442,15 @@ const SiteUI = (() => {
     m.querySelector('.sm-copy').addEventListener('click', () => {
       const t = m.querySelector('.sm-t'), live = m.querySelector('.sm-live');
       copyText(d.url).then(() => {
+        track('share', { method: 'copy', content_type: shareType(btn) });
         t.textContent = 'コピーしました'; t.parentNode.classList.add('sm-done'); live.textContent = 'リンクをコピーしました';
         setTimeout(() => { t.textContent = 'リンクをコピー'; t.parentNode.classList.remove('sm-done'); live.textContent = ''; }, 1600);
       }, () => { t.textContent = 'コピーできませんでした'; setTimeout(() => { t.textContent = 'リンクをコピー'; }, 1600); });
     });
-    m.querySelectorAll('.sm-a').forEach(a => a.addEventListener('click', () => setTimeout(() => closeMenus(), 0)));
+    m.querySelectorAll('.sm-a').forEach(a => a.addEventListener('click', () => {
+      track('share', { method: /line\.me/.test(a.href) ? 'line' : 'x', content_type: shareType(btn) });
+      setTimeout(() => closeMenus(), 0);
+    }));
     closeMenus(m);
     m.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
@@ -391,7 +466,9 @@ const SiteUI = (() => {
       e.preventDefault();
       if (touch && navigator.share) {
         const d = shareData(btn);
-        navigator.share({ title: document.title, text: d.text, url: d.url }).catch((err) => { if (!err || err.name !== 'AbortError') openMenu(btn); });
+        navigator.share({ title: document.title, text: d.text, url: d.url })
+          .then(() => track('share', { method: 'os', content_type: shareType(btn) }))
+          .catch((err) => { if (!err || err.name !== 'AbortError') openMenu(btn); });
       } else {
         openMenu(btn);
       }
@@ -408,7 +485,8 @@ const SiteUI = (() => {
   document.querySelectorAll('details').forEach(initDetails);
   initToTop();
   initShare();
-  return { slide, reduced, initDetails };
+  initTrackClicks();
+  return { slide, reduced, initDetails, track, scoreBand };
 })();
 </script><!--/UI_JS-->
 </body>

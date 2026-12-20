@@ -13,6 +13,7 @@
   /*__BOOKS__*/…/*__/BOOKS__*/          アプリ内の書籍データ（const BOOKS=[...]）
   /*__CONFETTI__*/…/*__/CONFETTI__*/    アプリ共通の正解の紙吹雪（tools/confetti.js）
   <!--HEAD_META-->…<!--/HEAD_META-->  canonical と OGP（title・description から作る。全ページ）
+  <!--GA4-->…<!--/GA4-->  Googleアナリティクスのタグ（PAGES の全ページ。404.html には入れない。なければ </head> の直前に置く）
   <!--CATALOG-->…<!--/CATALOG-->      トップの試験カタログ（JavaScriptなしで読める静的HTML。問題数はアプリのビルド後に数えて入れる）
   <!--UPCOMING-->…<!--/UPCOMING-->    トップの近日対応予定
   <!--BOOKS_GUIDE-->…<!--/BOOKS_GUIDE-->  参考書ガイド（site/books/）の本文。books.json から試験ごと（catalog.json の順）に作る
@@ -21,7 +22,7 @@
   <!--UI_CSS-->…<!--/UI_CSS-->  <!--UI_JS-->…<!--/UI_JS-->
       全ページ共通の部品（tools/site_ui.css・site_ui.js が原本）：画面上部へ戻るボタン、<details> の開閉の動き、
       ページ内リンクのなめらかなスクロール（アプリ以外。アプリは画面切り替えで先頭へ飛ぶため付けない）
-あわせて site/sitemap.xml を PAGES から作り直す。
+あわせて site/sitemap.xml を PAGES から作り直す（lastmod はページごとに、中身が最後に変わったコミットの日付）。
 
 使い方: python3 tools/stamp_site.py
 """
@@ -35,6 +36,59 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://ukaru.upapp.jp/"
+# Googleアナリティクス（GA4）。公開する全ページ（PAGES）の <head> の <!--GA4--> に同じタグを書き込む（手で貼らない）。
+# 404.html には入れない（PAGES にないページには書かない）。本番のドメインでだけ動くので、localhost や確認用のURLでは何も送らない。
+# 広告の機能は使わない：同意モードの初めの状態は ad_storage・ad_user_data・ad_personalization を denied、
+# analytics_storage を granted にし、config より前に置く。イベント計測（book_click など）はまだ入れていない。
+# 送る内容を変えたら、プライバシーポリシーの「2. アクセス解析（Googleアナリティクス）について」も直す
+GA4_ID = "G-ZD928X36EB"
+GA4_HOST = "ukaru.upapp.jp"
+GA4_CONSENT = ('gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
+               'ad_personalization:"denied",analytics_storage:"granted"});')
+
+
+def ga4_tag():
+    return ("<script>\n"
+            "/* Googleアナリティクス（GA4）。本番のドメインでだけ読み込む。送る内容はプライバシーポリシーの「2.」のとおり */\n"
+            "(function(){\n"
+            "if(location.hostname!==\"" + GA4_HOST + "\")return;\n"
+            "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};\n"
+            + GA4_CONSENT + "\n"
+            "gtag(\"js\",new Date());\n"
+            "gtag(\"config\",\"" + GA4_ID + "\",{page_location:location.origin+location.pathname,"
+            "allow_google_signals:false,allow_ad_personalization_signals:false});\n"
+            "var s=document.createElement(\"script\");s.async=true;"
+            "s.src=\"https://www.googletagmanager.com/gtag/js?id=" + GA4_ID + "\";document.head.appendChild(s);\n"
+            "})();\n</script>")
+
+
+def stamp_ga4(s, rel):
+    """<!--GA4--> がなければ </head> の直前に置いてから、タグを書き込む"""
+    if "<!--GA4-->" not in s:
+        if s.count("</head>") != 1:
+            sys.exit(f"{rel}: </head> が1つでないため GA4 のタグを置けない")
+        s = s.replace("</head>", "<!--GA4--><!--/GA4-->\n</head>")
+    return replace_block(s, "<!--GA4-->", "<!--/GA4-->", ga4_tag(), rel)
+
+
+def check_ga4():
+    """公開する全ページ（ビルド後の site/ 側）に GA4 のタグが1つずつ入っているか（書き漏れ・二重のチェック）"""
+    tag = "<!--GA4-->" + ga4_tag() + "<!--/GA4-->"
+    for rel in [served_file(url) for _, url, _ in PAGES]:
+        s = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        if s.count(tag) != 1 or s.count("googletagmanager.com/gtag/js") != 1:
+            sys.exit(f"{rel}: GA4 のタグがない・古い・二重になっている")
+        if s.index(tag) > s.index("</head>"):
+            sys.exit(f"{rel}: GA4 のタグが <head> の中にない")
+        if s.index(GA4_CONSENT) > s.index('gtag("config"'):
+            sys.exit(f"{rel}: 同意モードの default が config より後にある")
+    # PAGES にないページ（404.html など）には入れない
+    listed = {served_file(url) for _, url, _ in PAGES}
+    for dp, _, fs in os.walk(os.path.join(ROOT, "site")):
+        for fn in fs:
+            rel = os.path.relpath(os.path.join(dp, fn), ROOT)
+            if fn.endswith(".html") and rel not in listed and "googletagmanager.com" in open(os.path.join(dp, fn), encoding="utf-8").read():
+                sys.exit(f"{rel}: 公開ページ（PAGES）以外に GA4 のタグが入っている")
 SHOW_LATEST = 3
 
 # ページ: (ファイル, 公開URL, 種類)
@@ -315,10 +369,65 @@ def books_guide(books, guides, catalog, tag):
     return out, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
 
 
+# サイトマップの lastmod：ページの中身が最後に変わったコミットの日付。
+# 最終更新日（<!--LASTMOD-->）と JSON-LD の dateModified はサイトを更新するたびに全ページで書き換わるので、比べるときに除く。
+# まだコミットしていない変更でページの中身が変わったときは、今回の更新日（site_meta.json の lastModified）にする。
+def _content_only(s):
+    s = re.sub(r"<!--LASTMOD-->.*?<!--/LASTMOD-->", "", s, flags=re.S)
+    return re.sub(r'"dateModified": "[0-9-]+"', "", s)
+
+
+def _git(*args):
+    r = subprocess.run(["git", "-C", ROOT, *args], capture_output=True)
+    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+
+
+def page_lastmod(rel, last):
+    now = _content_only(open(os.path.join(ROOT, rel), encoding="utf-8").read())
+    head = _git("show", f"HEAD:{rel}")
+    if head is None or _content_only(head) != now:
+        return last
+    log = _git("log", "--format=%H %cs", "--", rel) or ""
+    for line in log.splitlines():
+        h, day = line.split()
+        cur = _git("show", f"{h}:{rel}")
+        prev = _git("show", f"{h}^:{rel}")
+        if cur is not None and (prev is None or _content_only(prev) != _content_only(cur)):
+            return day
+    return last
+
+
+def served_file(url):
+    """URL で配信されるファイル（テンプレートから作るアプリも site/ 側のファイル）"""
+    return "site/" + url[len(SITE_URL):] + "index.html"
+
+
+def check_pages():
+    """PAGES の URL を、ページを書き換える前に確かめる（空の canonical・og:url を書き込まないため）"""
+    seen = set()
+    for rel, url, _ in PAGES:
+        # URL が空・本番のドメインでない・ページの場所と合わない・ページが実在しない・重複している場合は止める
+        if not url or not url.startswith(SITE_URL) or url in seen:
+            sys.exit(f"PAGES のURLが不正: {rel} → {url!r}")
+        served = served_file(url)
+        if rel.startswith("site/") and rel != served:
+            sys.exit(f"PAGES のURLとページの場所が合わない: {rel} → {url}（{served} のはず）")
+        for p in {rel, served}:
+            if not os.path.isfile(os.path.join(ROOT, p)):
+                sys.exit(f"PAGES のページが存在しない: {p}")
+        seen.add(url)
+
+
 def sitemap(last):
-    urls = "".join(f"  <url><loc>{esc(url)}</loc><lastmod>{last}</lastmod></url>\n" for _, url, _ in PAGES)
+    check_pages()
+    urls = []
+    for rel, url, _ in PAGES:
+        day = page_lastmod(served_file(url), last)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            sys.exit(f"lastmod の形式が不正: {rel} → {day!r}")
+        urls.append(f"  <url><loc>{esc(url)}</loc><lastmod>{day}</lastmod></url>\n")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(urls) + "</urlset>\n")
 
 
 def main():
@@ -350,6 +459,7 @@ def main():
               '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4.5 4 10.5M10 4.5l6 6M10 4.8V16" '
               'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
     confetti_js = open(os.path.join(ROOT, "tools/confetti.js"), encoding="utf-8").read().strip() + "\n"
+    check_pages()
     for rel, url, exam in PAGES:
         path = os.path.join(ROOT, rel)
         s = open(path, encoding="utf-8").read()
@@ -363,6 +473,11 @@ def main():
         if not re.search(r'<html lang="ja">', s):
             sys.exit(f"{rel}: <html lang=\"ja\"> がない")
         s = replace_block(s, "<!--HEAD_META-->", "<!--/HEAD_META-->", head_meta(title, desc, url, exam is None), rel)
+        s = stamp_ga4(s, rel)
+        for pat in (r'<link rel="canonical" href="([^"]*)"', r'<meta property="og:url" content="([^"]*)"'):
+            found = re.findall(pat, s)
+            if found != [url]:
+                sys.exit(f"{rel}: canonical・og:url が自分のURLと違う・空・複数 {found}")
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "dateModified": last,
               "isPartOf": {"@type": "WebSite", "name": "サクッとドリル", "url": SITE_URL}}
         s = replace_block(s, "<!--PAGE_LD-->", "<!--/PAGE_LD-->",
@@ -394,9 +509,6 @@ def main():
         open(path, "w", encoding="utf-8").write(s)
         print("stamped", rel)
 
-    open(os.path.join(ROOT, "site/sitemap.xml"), "w", encoding="utf-8").write(sitemap(last))
-    print("wrote site/sitemap.xml")
-
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_it_passport.py")], check=True)
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_it_passport_2027.py")], check=True)
     subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/build_ma_kentei.py")], check=True)
@@ -409,6 +521,12 @@ def main():
                       "".join(exam_card(e, counts) for e in catalog["exams"]) + "\n    ", "site/index.html")
     open(top, "w", encoding="utf-8").write(s)
     print("stamped catalog", counts)
+
+    check_ga4()
+
+    # サイトマップはページをすべて書き終えてから作る（lastmod をページの中身から決めるため）
+    open(os.path.join(ROOT, "site/sitemap.xml"), "w", encoding="utf-8").write(sitemap(last))
+    print("wrote site/sitemap.xml")
 
 
 if __name__ == "__main__":

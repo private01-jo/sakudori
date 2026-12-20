@@ -160,6 +160,17 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style><!--/UI_CSS-->
+<!--GA4--><script>
+/* Googleアナリティクス（GA4）。本番のドメインでだけ読み込む。送る内容はプライバシーポリシーの「2.」のとおり */
+(function(){
+if(location.hostname!=="ukaru.upapp.jp")return;
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+gtag("js",new Date());
+gtag("config","G-ZD928X36EB",{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-ZD928X36EB";document.head.appendChild(s);
+})();
+</script><!--/GA4-->
 </head>
 <body>
 <header>
@@ -246,7 +257,11 @@ details[open]:not(.is-closing) > summary::before { transform: rotate(90deg); }
    - 共有ボタン（.share-btn。あとから innerHTML で入れたボタンにも効くよう document で受ける）：
      スマホ（タッチ端末）で navigator.share があれば OS の共有画面。それ以外（主にPC）は「リンクをコピー」「LINEで送る」「Xでポスト」のメニュー。
      SNSの公式ボタンやスクリプトは読み込まず、共有用のURLへのリンクだけ（押すまで外部には何も送らない）。
-     共有するURLは data-share-url、なければ canonical。文は data-share-text、なければ document.title */
+     共有するURLは data-share-url、なければ canonical。文は data-share-text、なければ document.title
+   - アクセス解析（GA4）のイベント：SiteUI.track(name, params)。gtag は本番のドメインでだけ読み込む（stamp_site.py の GA4 タグ）ので、
+     ローカル確認では gtag がなく何もしない。送るのは下のイベントだけで、学習記録の中身・入力された文字・URLのクエリは送らない。
+       book_click（AmazonのリンクのISBN-10と試験）、share（共有の方法と種類）、report_problem（「この問題を報告」と問題ID）は、ここで document で受ける。
+       drill_start（練習・模擬試験の開始）、drill_complete（模擬試験の完了。正答率は10%刻みの帯だけ）は、各アプリが SiteUI.track を呼ぶ */
 const SiteUI = (() => {
   const DUR = 280, EASE = 'cubic-bezier(.2,.7,.2,1)';
   const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -334,6 +349,39 @@ const SiteUI = (() => {
     update();
   }
 
+  // 試験はURLの最初の階層（トップは top）。参考書ガイドでは、リンクがある試験の節（section.exam の id）
+  const PAGE_EXAM = location.pathname.split('/')[1] || 'top';
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', name, Object.assign({ exam: PAGE_EXAM }, params || {})); } catch (e) { /* 計測の失敗で画面を止めない */ }
+  }
+  function scoreBand(pct) {
+    const b = Math.max(0, Math.min(90, Math.floor(pct / 10) * 10));
+    return b + '-' + (b === 90 ? 100 : b + 9);
+  }
+  function initTrackClicks() {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const m = a.href.match(/^https:\/\/www\.amazon\.co\.jp\/dp\/([0-9X]{10})/);
+      if (m) {
+        const box = a.closest('[data-exam], section.exam[id]');
+        track('book_click', { isbn: m[1], exam: box ? (box.dataset.exam || box.id) : PAGE_EXAM });
+        return;
+      }
+      if (a.classList.contains('report')) {
+        // 件名「【サクッとドリル】問題の報告：アプリ名 問題ID」から問題IDだけを取る（本文は送らない）
+        const sub = (a.href.match(/[?&]subject=([^&]*)/) || [])[1];
+        let id = '';
+        try { id = (decodeURIComponent(sub || '').match(/\s(\S+)$/) || [])[1] || ''; } catch (err) { id = ''; }
+        track('report_problem', id ? { question_id: id } : {});
+      }
+    }, true);
+  }
+  function shareType(btn) {
+    return btn.dataset.shareType || (/結果/.test(btn.textContent) ? 'result' : (PAGE_EXAM === 'top' ? 'site' : 'exam'));
+  }
+
   function shareData(btn) {
     const canon = document.querySelector('link[rel="canonical"]');
     const url = btn.dataset.shareUrl || (canon && canon.href) || location.href.split('#')[0];
@@ -377,11 +425,15 @@ const SiteUI = (() => {
     m.querySelector('.sm-copy').addEventListener('click', () => {
       const t = m.querySelector('.sm-t'), live = m.querySelector('.sm-live');
       copyText(d.url).then(() => {
+        track('share', { method: 'copy', content_type: shareType(btn) });
         t.textContent = 'コピーしました'; t.parentNode.classList.add('sm-done'); live.textContent = 'リンクをコピーしました';
         setTimeout(() => { t.textContent = 'リンクをコピー'; t.parentNode.classList.remove('sm-done'); live.textContent = ''; }, 1600);
       }, () => { t.textContent = 'コピーできませんでした'; setTimeout(() => { t.textContent = 'リンクをコピー'; }, 1600); });
     });
-    m.querySelectorAll('.sm-a').forEach(a => a.addEventListener('click', () => setTimeout(() => closeMenus(), 0)));
+    m.querySelectorAll('.sm-a').forEach(a => a.addEventListener('click', () => {
+      track('share', { method: /line\.me/.test(a.href) ? 'line' : 'x', content_type: shareType(btn) });
+      setTimeout(() => closeMenus(), 0);
+    }));
     closeMenus(m);
     m.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
@@ -397,7 +449,9 @@ const SiteUI = (() => {
       e.preventDefault();
       if (touch && navigator.share) {
         const d = shareData(btn);
-        navigator.share({ title: document.title, text: d.text, url: d.url }).catch((err) => { if (!err || err.name !== 'AbortError') openMenu(btn); });
+        navigator.share({ title: document.title, text: d.text, url: d.url })
+          .then(() => track('share', { method: 'os', content_type: shareType(btn) }))
+          .catch((err) => { if (!err || err.name !== 'AbortError') openMenu(btn); });
       } else {
         openMenu(btn);
       }
@@ -414,7 +468,8 @@ const SiteUI = (() => {
   document.querySelectorAll('details').forEach(initDetails);
   initToTop();
   initShare();
-  return { slide, reduced, initDetails };
+  initTrackClicks();
+  return { slide, reduced, initDetails, track, scoreBand };
 })();
 </script><!--/UI_JS-->
 </body>
